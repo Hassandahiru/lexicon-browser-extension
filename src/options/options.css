@@ -1,0 +1,962 @@
+/* Lexicon Chrome Extension - Clean Desktop Options Page */
+
+/* ==========================================================================
+   Reset and Base
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+}
+
+.lexicon-app {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    color: #2c3e50;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.lexicon-app-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 24px 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.lexicon-app-header__content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lexicon-app-header__title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.lexicon-app-header__icon {
+    font-size: 36px;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.lexicon-app-header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.lexicon-app-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Search Container */
+.lexicon-search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    padding: 12px 20px;
+    min-width: 350px;
+    backdrop-filter: blur(10px);
+}
+
+.lexicon-search-icon {
+    color: rgba(255, 255, 255, 0.8);
+    margin-right: 12px;
+    font-size: 20px;
+}
+
+.lexicon-search-input {
+    background: none;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 16px;
+    flex: 1;
+    padding: 0;
+}
+
+.lexicon-search-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.lexicon-search-clear {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.lexicon-search-clear:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Add Word Button */
+.lexicon-app-header .md-btn--filled {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(10px);
+}
+
+.lexicon-app-header .md-btn--filled:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Stats Dashboard
+   ========================================================================== */
+.lexicon-stats-dashboard {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+.lexicon-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.lexicon-stats-card {
+    background: white;
+    border-radius: 16px;
+    padding: 32px 24px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.lexicon-stats-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.lexicon-stats-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.lexicon-stats-card__header .material-icons {
+    font-size: 28px;
+    color: #667eea;
+}
+
+.lexicon-stats-card__header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #64748b;
+    margin: 0;
+}
+
+.lexicon-stats-card__number {
+    font-size: 48px;
+    font-weight: 700;
+    color: #667eea;
+    margin-bottom: 8px;
+    line-height: 1;
+}
+
+.lexicon-stats-card__subtitle {
+    font-size: 14px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   Navigation Tabs
+   ========================================================================== */
+.lexicon-nav-tabs {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    display: flex;
+    padding: 8px;
+    margin: 0 auto 40px auto;
+    max-width: 1400px;
+    margin-left: 40px;
+    margin-right: 40px;
+}
+
+.lexicon-nav-tab {
+    background: none;
+    border: none;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 12px;
+    flex: 1;
+    justify-content: center;
+    position: relative;
+}
+
+.lexicon-nav-tab:hover {
+    background: #f8fafc;
+    color: #334155;
+}
+
+.lexicon-nav-tab.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.lexicon-nav-tab .material-icons {
+    font-size: 22px;
+}
+
+.lexicon-nav-tab__badge {
+    background: #e2e8f0;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 12px;
+    min-width: 24px;
+    text-align: center;
+}
+
+.lexicon-nav-tab.active .lexicon-nav-tab__badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+/* ==========================================================================
+   Main Content
+   ========================================================================== */
+.lexicon-app-main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px 40px 40px;
+}
+
+.lexicon-tab-content {
+    display: none;
+}
+
+.lexicon-tab-content.active {
+    display: block;
+}
+
+/* ==========================================================================
+   Words Tab
+   ========================================================================== */
+.lexicon-filters-bar {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.lexicon-filter-chips {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.lexicon-filter-chip {
+    background: #f1f5f9;
+    color: #64748b;
+    border: 2px solid transparent;
+    border-radius: 25px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lexicon-filter-chip:hover {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.lexicon-filter-chip.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: #667eea;
+}
+
+.lexicon-filter-chip__count {
+    background: rgba(100, 116, 139, 0.2);
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 20px;
+    text-align: center;
+}
+
+.lexicon-filter-chip.active .lexicon-filter-chip__count {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.lexicon-view-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.lexicon-category-filter {
+    min-width: 180px;
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    background: white;
+    font-size: 14px;
+    color: #334155;
+}
+
+.lexicon-view-toggle {
+    display: flex;
+    background: #f1f5f9;
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.lexicon-view-btn {
+    background: none;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    color: #64748b;
+    transition: all 0.2s ease;
+    border-radius: 8px;
+}
+
+.lexicon-view-btn.active {
+    background: white;
+    color: #667eea;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   Words Grid
+   ========================================================================== */
+.lexicon-words-container {
+    margin-bottom: 40px;
+}
+
+.lexicon-words-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+}
+
+.lexicon-word-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.lexicon-word-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    border-color: #667eea;
+}
+
+.lexicon-word-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.lexicon-word-card__term {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 4px 0;
+    line-height: 1.2;
+}
+
+.lexicon-word-card__phonetic {
+    font-size: 14px;
+    color: #64748b;
+    font-style: italic;
+}
+
+.lexicon-word-card__actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.lexicon-word-card__actions .md-btn--text {
+    padding: 8px;
+    border-radius: 8px;
+    color: #64748b;
+    transition: all 0.2s ease;
+}
+
+.lexicon-word-card__actions .md-btn--text:hover {
+    background: #f1f5f9;
+    color: #667eea;
+}
+
+.lexicon-word-card__definition {
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.lexicon-word-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.lexicon-word-card__date {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lexicon-word-card__category {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Empty State
+   ========================================================================== */
+.lexicon-empty-state {
+    text-align: center;
+    padding: 80px 40px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+}
+
+.lexicon-empty-state .material-icons {
+    font-size: 64px;
+    color: #cbd5e1;
+    margin-bottom: 24px;
+}
+
+.lexicon-empty-state h3 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 12px;
+}
+
+.lexicon-empty-state p {
+    color: #64748b;
+    font-size: 16px;
+    margin-bottom: 32px;
+}
+
+/* ==========================================================================
+   Categories Tab
+   ========================================================================== */
+.lexicon-categories-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+}
+
+.lexicon-categories-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+.lexicon-categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.lexicon-category-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.lexicon-category-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.lexicon-category-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.lexicon-category-card__name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.lexicon-category-card__count {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.lexicon-category-card__description {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   Review Tab
+   ========================================================================== */
+.lexicon-review-header {
+    text-align: center;
+    margin-bottom: 48px;
+    background: white;
+    padding: 48px;
+    border-radius: 16px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+}
+
+.lexicon-review-header h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 12px;
+}
+
+.lexicon-review-header p {
+    font-size: 18px;
+    color: #64748b;
+    margin: 0;
+}
+
+.lexicon-review-content {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.lexicon-review-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-bottom: 40px;
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+}
+
+.lexicon-review-stat {
+    text-align: center;
+}
+
+.lexicon-review-stat__number {
+    display: block;
+    font-size: 48px;
+    font-weight: 700;
+    color: #667eea;
+    margin-bottom: 8px;
+    line-height: 1;
+}
+
+.lexicon-review-stat__label {
+    font-size: 16px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.lexicon-start-review {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.lexicon-start-review:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+/* ==========================================================================
+   Settings Tab
+   ========================================================================== */
+.lexicon-settings-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.lexicon-settings-section {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+}
+
+.lexicon-settings-section h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 24px;
+}
+
+.lexicon-settings-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.lexicon-settings-actions .md-btn {
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.lexicon-settings-actions .md-btn--outlined {
+    border: 2px solid #e2e8f0;
+    color: #64748b;
+    background: white;
+}
+
+.lexicon-settings-actions .md-btn--outlined:hover {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.lexicon-settings-actions .md-btn--text {
+    color: #ef4444;
+}
+
+.lexicon-settings-actions .md-btn--text:hover {
+    background: #fef2f2;
+}
+
+/* ==========================================================================
+   Modal Styles
+   ========================================================================== */
+.lexicon-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.lexicon-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lexicon-modal__backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.lexicon-modal__content {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.lexicon-modal.active .lexicon-modal__content {
+    transform: scale(1);
+}
+
+.lexicon-modal--large .lexicon-modal__content {
+    max-width: 900px;
+}
+
+.lexicon-modal__header {
+    padding: 32px 32px 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lexicon-modal__header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+.lexicon-modal__close {
+    background: #f1f5f9;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    padding: 12px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lexicon-modal__close:hover {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.lexicon-modal__body {
+    padding: 32px;
+}
+
+.lexicon-modal__form {
+    padding: 32px;
+}
+
+.lexicon-modal__actions {
+    padding: 0 32px 32px 32px;
+    display: flex;
+    gap: 16px;
+    justify-content: flex-end;
+}
+
+/* ==========================================================================
+   Form Controls
+   ========================================================================== */
+.md-text-field {
+    margin-bottom: 24px;
+}
+
+.md-text-field__label {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.md-input {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 16px;
+    background: white;
+    color: #1e293b;
+    transition: all 0.2s ease;
+}
+
+.md-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.md-input--error {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.md-text-field__error {
+    color: #ef4444;
+    font-size: 14px;
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.md-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.md-btn--filled {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.md-btn--filled:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+.md-btn--outlined {
+    background: white;
+    border: 2px solid #e2e8f0;
+    color: #64748b;
+}
+
+.md-btn--outlined:hover {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.md-btn--text {
+    background: none;
+    color: #64748b;
+}
+
+.md-btn--text:hover {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+/* ==========================================================================
+   Loading States
+   ========================================================================== */
+.loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   Typography Classes
+   ========================================================================== */
+.md-headline-4 {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.md-headline-5 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.md-headline-6 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.md-body-1 {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.md-body-2 {
+    font-size: 14px;
+    line-height: 1.4;
+}

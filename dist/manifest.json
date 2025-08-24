@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Lexicon - Vocabulary Builder",
+  "version": "1.0.0",
+  "description": "Smart vocabulary learning with AI-powered sentence generation and contextual word discovery",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://api.dictionaryapi.dev/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "src/service-worker/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content-script/content-script.js"],
+      "css": ["src/content-script/content-script.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Lexicon Vocabulary Builder",
+    "default_icon": {
+      "16": "src/assets/icons/icon16.png",
+      "32": "src/assets/icons/icon32.png",
+      "48": "src/assets/icons/icon48.png",
+      "128": "src/assets/icons/icon128.png"
+    }
+  },
+  "options_page": "src/options/options.html",
+  "icons": {
+    "16": "src/assets/icons/icon16.png",
+    "32": "src/assets/icons/icon32.png",
+    "48": "src/assets/icons/icon48.png",
+    "128": "src/assets/icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/ui/styles/*.css",
+        "src/assets/icons/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

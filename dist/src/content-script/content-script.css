@@ -1,0 +1,59 @@
+/* Lexicon Chrome Extension - Content Script Styles */
+
+/* Styles for future content script features */
+.lexicon-highlight {
+    background-color: rgba(33, 150, 243, 0.2);
+    padding: 1px 2px;
+    border-radius: 2px;
+    transition: background-color 0.2s ease;
+}
+
+.lexicon-highlight:hover {
+    background-color: rgba(33, 150, 243, 0.3);
+}
+
+.lexicon-tooltip {
+    position: absolute;
+    background: #333;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    z-index: 10000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.lexicon-tooltip.show {
+    opacity: 1;
+}
+
+.lexicon-floating-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #2196F3;
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    transition: all 0.3s ease;
+}
+
+.lexicon-floating-button:hover {
+    background: #1976D2;
+    transform: scale(1.1);
+}
+
+.lexicon-floating-button.show {
+    display: flex;
+}
