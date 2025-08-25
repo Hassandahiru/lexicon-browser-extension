@@ -266,7 +266,7 @@ class LexiconPopup {
             `;
         } else {
             this.addWordBtn.innerHTML = `
-                <span class="material-icons">add</span>
+                <span class="lexicon-icon">+</span>
                 Add Word
             `;
         }

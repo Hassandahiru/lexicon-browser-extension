@@ -46,7 +46,12 @@ body {
   gap: 8px;
 }
 
-.lexicon-header__title .material-icons {
+.lexicon-icon {
+  font-size: 18px;
+  display: inline-block;
+}
+
+.lexicon-header__title .lexicon-icon {
   font-size: 24px;
 }
 
@@ -65,6 +70,11 @@ body {
   cursor: pointer;
   transition: all 0.2s ease;
   opacity: 0.8;
+  min-width: 36px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .lexicon-header__action:hover {
@@ -72,7 +82,7 @@ body {
   background: rgba(255, 255, 255, 0.1);
 }
 
-.lexicon-header__action .material-icons {
+.lexicon-header__action .lexicon-icon {
   font-size: 20px;
 }
 
@@ -207,7 +217,7 @@ body {
   width: 100%;
 }
 
-.lexicon-btn .material-icons {
+.lexicon-btn .lexicon-icon {
   font-size: 16px;
 }
 
@@ -294,7 +304,7 @@ body {
   color: #9ca3af;
 }
 
-.lexicon-empty-recent .material-icons {
+.lexicon-empty-recent .lexicon-icon {
   font-size: 32px;
   margin-bottom: 8px;
   opacity: 0.5;
@@ -328,10 +338,18 @@ body {
   text-align: center;
 }
 
-.lexicon-success .material-icons {
-  font-size: 48px;
+.lexicon-success-icon {
+  font-size: 48px !important;
   color: #10b981;
   margin-bottom: 16px;
+  border-radius: 50%;
+  background: #d1fae5;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px auto;
 }
 
 .lexicon-success h3 {

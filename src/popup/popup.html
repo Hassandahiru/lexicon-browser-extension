@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lexicon - Vocabulary Builder</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
     <link rel="stylesheet" href="../ui/styles/material-theme.css">
     <link rel="stylesheet" href="../ui/styles/animations.css">
     <link rel="stylesheet" href="popup.css">
@@ -15,11 +14,11 @@
         <header class="lexicon-header">
             <div class="lexicon-header__content">
                 <div class="lexicon-header__title">
-                    <span class="material-icons">auto_stories</span>
+                    <span class="lexicon-icon">📚</span>
                     <h1>Lexicon</h1>
                 </div>
                 <button class="lexicon-header__action" id="openFullApp" title="Open full app">
-                    <span class="material-icons">open_in_new</span>
+                    <span class="lexicon-icon">↗</span>
                 </button>
             </div>
         </header>
@@ -40,7 +39,7 @@
                             autofocus
                         >
                         <button type="submit" class="lexicon-btn lexicon-btn--primary" id="addWordBtn">
-                            <span class="material-icons">add</span>
+                            <span class="lexicon-icon">+</span>
                             Add Word
                         </button>
                     </div>
@@ -76,7 +75,7 @@
                     <!-- Recent words will be inserted here -->
                 </div>
                 <div class="lexicon-empty-recent hidden" id="emptyRecent">
-                    <span class="material-icons">library_books</span>
+                    <span class="lexicon-icon">📖</span>
                     <p>No words added yet</p>
                 </div>
             </section>
@@ -84,7 +83,7 @@
             <!-- Actions -->
             <section class="lexicon-section">
                 <button class="lexicon-btn lexicon-btn--outline lexicon-btn--full" id="viewAllBtn">
-                    <span class="material-icons">list</span>
+                    <span class="lexicon-icon">📝</span>
                     View All Words
                 </button>
             </section>
@@ -94,7 +93,7 @@
         <div class="lexicon-modal hidden" id="successModal">
             <div class="lexicon-modal__content">
                 <div class="lexicon-success">
-                    <span class="material-icons">check_circle</span>
+                    <span class="lexicon-icon lexicon-success-icon">✓</span>
                     <h3>Word Added!</h3>
                     <p id="successMessage">Successfully added to your vocabulary</p>
                 </div>

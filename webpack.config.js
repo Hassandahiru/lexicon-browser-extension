@@ -85,6 +85,11 @@ module.exports = (env, argv) => {
             from: 'src/options/options.css',
             to: 'src/options/options.css',
             noErrorOnMissing: true
+          },
+          {
+            from: 'src/popup/popup.css',
+            to: 'src/popup/popup.css',
+            noErrorOnMissing: true
           }
         ]
       })
