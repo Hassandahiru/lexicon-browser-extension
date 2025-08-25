@@ -1,2 +1,355 @@
-/*! For license information please see service-worker.js.LICENSE.txt */
-(()=>{"use strict";var e;function t(e){return t="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},t(e)}function n(){var e,t,r="function"==typeof Symbol?Symbol:{},a=r.iterator||"@@iterator",i=r.toStringTag||"@@toStringTag";function c(n,r,a,i){var c=r&&r.prototype instanceof l?r:l,s=Object.create(c.prototype);return o(s,"_invoke",function(n,o,r){var a,i,c,l=0,s=r||[],d=!1,f={p:0,n:0,v:e,a:p,f:p.bind(e,4),d:function(t,n){return a=t,i=0,c=e,f.n=n,u}};function p(n,o){for(i=n,c=o,t=0;!d&&l&&!r&&t<s.length;t++){var r,a=s[t],p=f.p,h=a[2];n>3?(r=h===o)&&(c=a[(i=a[4])?5:(i=3,3)],a[4]=a[5]=e):a[0]<=p&&((r=n<2&&p<a[1])?(i=0,f.v=o,f.n=a[1]):p<h&&(r=n<3||a[0]>o||o>h)&&(a[4]=n,a[5]=o,f.n=h,i=0))}if(r||n>1)return u;throw d=!0,o}return function(r,s,h){if(l>1)throw TypeError("Generator is already running");for(d&&1===s&&p(s,h),i=s,c=h;(t=i<2?e:c)||!d;){a||(i?i<3?(i>1&&(f.n=-1),p(i,c)):f.n=c:f.v=c);try{if(l=2,a){if(i||(r="next"),t=a[r]){if(!(t=t.call(a,c)))throw TypeError("iterator result is not an object");if(!t.done)return t;c=t.value,i<2&&(i=0)}else 1===i&&(t=a.return)&&t.call(a),i<2&&(c=TypeError("The iterator does not provide a '"+r+"' method"),i=1);a=e}else if((t=(d=f.n<0)?c:n.call(o,f))!==u)break}catch(t){a=e,i=1,c=t}finally{l=1}}return{value:t,done:d}}}(n,a,i),!0),s}var u={};function l(){}function s(){}function d(){}t=Object.getPrototypeOf;var f=[][a]?t(t([][a]())):(o(t={},a,function(){return this}),t),p=d.prototype=l.prototype=Object.create(f);function h(e){return Object.setPrototypeOf?Object.setPrototypeOf(e,d):(e.__proto__=d,o(e,i,"GeneratorFunction")),e.prototype=Object.create(p),e}return s.prototype=d,o(p,"constructor",d),o(d,"constructor",s),s.displayName="GeneratorFunction",o(d,i,"GeneratorFunction"),o(p),o(p,i,"Generator"),o(p,a,function(){return this}),o(p,"toString",function(){return"[object Generator]"}),(n=function(){return{w:c,m:h}})()}function o(e,t,n,r){var a=Object.defineProperty;try{a({},"",{})}catch(e){a=0}o=function(e,t,n,r){function i(t,n){o(e,t,function(e){return this._invoke(t,n,e)})}t?a?a(e,t,{value:n,enumerable:!r,configurable:!r,writable:!r}):e[t]=n:(i("next",0),i("throw",1),i("return",2))},o(e,t,n,r)}function r(e,t,n,o,r,a,i){try{var c=e[a](i),u=c.value}catch(e){return void n(e)}c.done?t(u):Promise.resolve(u).then(o,r)}function a(e){return function(){var t=this,n=arguments;return new Promise(function(o,a){var i=e.apply(t,n);function c(e){r(i,o,a,c,u,"next",e)}function u(e){r(i,o,a,c,u,"throw",e)}c(void 0)})}}function i(e,t){for(var n=0;n<t.length;n++){var o=t[n];o.enumerable=o.enumerable||!1,o.configurable=!0,"value"in o&&(o.writable=!0),Object.defineProperty(e,c(o.key),o)}}function c(e){var n=function(e){if("object"!=t(e)||!e)return e;var n=e[Symbol.toPrimitive];if(void 0!==n){var o=n.call(e,"string");if("object"!=t(o))return o;throw new TypeError("@@toPrimitive must return a primitive value.")}return String(e)}(e);return"symbol"==t(n)?n:n+""}var u=new(function(){return e=function e(){!function(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}(this,e),this.initializeServiceWorker(),this.setupEventListeners()},t=[{key:"initializeServiceWorker",value:function(){console.log("Lexicon service worker initialized"),this.createContextMenus()}},{key:"setupEventListeners",value:function(){var e=this;chrome.runtime.onInstalled.addListener(function(t){e.handleInstallation(t)}),chrome.contextMenus.onClicked.addListener(function(t,n){e.handleContextMenuClick(t,n)}),chrome.runtime.onMessage.addListener(function(t,n,o){return e.handleMessage(t,n,o),!0}),chrome.tabs.onUpdated.addListener(function(t,n,o){e.handleTabUpdate(t,n,o)})}},{key:"handleInstallation",value:function(e){console.log("Extension installed/updated:",e.reason),"install"===e.reason?this.setupDefaultData():"update"===e.reason&&console.log("Extension updated from version:",e.previousVersion)}},{key:"setupDefaultData",value:(u=a(n().m(function e(){return n().w(function(e){for(;;)switch(e.n){case 0:try{console.log("Setting up default data for new installation")}catch(e){console.error("Error setting up default data:",e)}case 1:return e.a(2)}},e)})),function(){return u.apply(this,arguments)})},{key:"createContextMenus",value:function(){chrome.contextMenus.removeAll(function(){chrome.contextMenus.create({id:"addToVocabulary",title:'Add "%s" to Lexicon',contexts:["selection"],documentUrlPatterns:["http://*/*","https://*/*"]}),chrome.contextMenus.create({id:"lookupWord",title:'Look up "%s" in Lexicon',contexts:["selection"],documentUrlPatterns:["http://*/*","https://*/*"]})})}},{key:"handleContextMenuClick",value:function(e,t){var n=e.selectionText;if(n)switch(e.menuItemId){case"addToVocabulary":this.addWordFromContextMenu(n,t);break;case"lookupWord":this.lookupWordFromContextMenu(n,t)}}},{key:"addWordFromContextMenu",value:(c=a(n().m(function e(t,o){var r;return n().w(function(e){for(;;)switch(e.p=e.n){case 0:return e.p=0,e.n=1,chrome.tabs.sendMessage(o.id,{action:"addWordFromContext",word:t.toLowerCase().trim()});case 1:e.v,chrome.notifications.create({type:"basic",iconUrl:"src/assets/icons/icon48.png",title:"Lexicon",message:'Added "'.concat(t,'" to your vocabulary!')}),e.n=3;break;case 2:e.p=2,r=e.v,console.error("Error adding word from context menu:",r);case 3:return e.a(2)}},e,null,[[0,2]])})),function(e,t){return c.apply(this,arguments)})},{key:"lookupWordFromContextMenu",value:(r=a(n().m(function e(t,o){return n().w(function(e){for(;;)switch(e.n){case 0:try{console.log("Looking up word: ".concat(t))}catch(e){console.error("Error looking up word:",e)}case 1:return e.a(2)}},e)})),function(e,t){return r.apply(this,arguments)})},{key:"handleMessage",value:function(e,t,n){switch(e.action){case"addWord":this.handleAddWordRequest(e,t,n);break;case"getTabInfo":this.handleGetTabInfo(t,n);break;default:console.log("Unknown message in service worker:",e),n({error:"Unknown action"})}}},{key:"handleAddWordRequest",value:(o=a(n().m(function e(t,o,r){var a;return n().w(function(e){for(;;)switch(e.n){case 0:try{a=t.word,console.log("Service worker received add word request:",a),r({success:!0,word:a})}catch(e){console.error("Error handling add word request:",e),r({error:e.message})}case 1:return e.a(2)}},e)})),function(e,t,n){return o.apply(this,arguments)})},{key:"handleGetTabInfo",value:function(e,t){e.tab?t({tabId:e.tab.id,url:e.tab.url,title:e.tab.title}):t({error:"No tab information available"})}},{key:"handleTabUpdate",value:function(e,t,n){"complete"===t.status&&n.url&&console.log("Tab loaded:",n.url)}},{key:"setupPeriodicTasks",value:function(){}},{key:"handleAlarm",value:function(e){switch(console.log("Alarm triggered:",e.name),e.name){case"vocabularyReview":this.triggerVocabularyReview();break;case"cacheCleanup":this.cleanupCache()}}},{key:"triggerVocabularyReview",value:function(){console.log("Vocabulary review time")}},{key:"cleanupCache",value:function(){console.log("Cleaning up cache")}}],t&&i(e.prototype,t),Object.defineProperty(e,"prototype",{writable:!1}),e;var e,t,o,r,c,u}());null===(e=chrome.alarms)||void 0===e||e.onAlarm.addListener(function(e){u.handleAlarm(e)})})();
+/******/ (() => { // webpackBootstrap
+/******/ 	"use strict";
+/******/ 	// The require scope
+/******/ 	var __webpack_require__ = {};
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	(() => {
+/******/ 		// define getter functions for harmony exports
+/******/ 		__webpack_require__.d = (exports, definition) => {
+/******/ 			for(var key in definition) {
+/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 				}
+/******/ 			}
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	(() => {
+/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	(() => {
+/******/ 		// define __esModule on exports
+/******/ 		__webpack_require__.r = (exports) => {
+/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 			}
+/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/************************************************************************/
+var __webpack_exports__ = {};
+/*!******************************************!*\
+  !*** ./src/background/service-worker.js ***!
+  \******************************************/
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+var _chrome$alarms;
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+// Lexicon Chrome Extension - Service Worker
+var LexiconServiceWorker = /*#__PURE__*/function () {
+  function LexiconServiceWorker() {
+    _classCallCheck(this, LexiconServiceWorker);
+    this.initializeServiceWorker();
+    this.setupEventListeners();
+  }
+  return _createClass(LexiconServiceWorker, [{
+    key: "initializeServiceWorker",
+    value: function initializeServiceWorker() {
+      console.log('Lexicon service worker initialized');
+      this.createContextMenus();
+    }
+  }, {
+    key: "setupEventListeners",
+    value: function setupEventListeners() {
+      var _this = this;
+      // Extension installation/update
+      chrome.runtime.onInstalled.addListener(function (details) {
+        _this.handleInstallation(details);
+      });
+
+      // Context menu clicks
+      chrome.contextMenus.onClicked.addListener(function (info, tab) {
+        _this.handleContextMenuClick(info, tab);
+      });
+
+      // Messages from content script or popup
+      chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
+        _this.handleMessage(message, sender, sendResponse);
+        return true; // Keep message channel open for async response
+      });
+
+      // Tab updates (for future features)
+      chrome.tabs.onUpdated.addListener(function (tabId, changeInfo, tab) {
+        _this.handleTabUpdate(tabId, changeInfo, tab);
+      });
+    }
+  }, {
+    key: "handleInstallation",
+    value: function handleInstallation(details) {
+      console.log('Extension installed/updated:', details.reason);
+      if (details.reason === 'install') {
+        // First time installation
+        this.setupDefaultData();
+      } else if (details.reason === 'update') {
+        // Extension update
+        console.log('Extension updated from version:', details.previousVersion);
+      }
+    }
+  }, {
+    key: "setupDefaultData",
+    value: function () {
+      var _setupDefaultData = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+        return _regenerator().w(function (_context) {
+          while (1) switch (_context.n) {
+            case 0:
+              try {
+                // Create default bucket if it doesn't exist
+                // This would interact with the database service
+                console.log('Setting up default data for new installation');
+              } catch (error) {
+                console.error('Error setting up default data:', error);
+              }
+            case 1:
+              return _context.a(2);
+          }
+        }, _callee);
+      }));
+      function setupDefaultData() {
+        return _setupDefaultData.apply(this, arguments);
+      }
+      return setupDefaultData;
+    }()
+  }, {
+    key: "createContextMenus",
+    value: function createContextMenus() {
+      // Remove existing context menus
+      chrome.contextMenus.removeAll(function () {
+        // Add word to vocabulary context menu
+        chrome.contextMenus.create({
+          id: 'addToVocabulary',
+          title: 'Add "%s" to Lexicon',
+          contexts: ['selection'],
+          documentUrlPatterns: ['http://*/*', 'https://*/*']
+        });
+
+        // Look up word context menu
+        chrome.contextMenus.create({
+          id: 'lookupWord',
+          title: 'Look up "%s" in Lexicon',
+          contexts: ['selection'],
+          documentUrlPatterns: ['http://*/*', 'https://*/*']
+        });
+      });
+    }
+  }, {
+    key: "handleContextMenuClick",
+    value: function handleContextMenuClick(info, tab) {
+      var selectedText = info.selectionText;
+      if (!selectedText) return;
+      switch (info.menuItemId) {
+        case 'addToVocabulary':
+          this.addWordFromContextMenu(selectedText, tab);
+          break;
+        case 'lookupWord':
+          this.lookupWordFromContextMenu(selectedText, tab);
+          break;
+      }
+    }
+  }, {
+    key: "addWordFromContextMenu",
+    value: function () {
+      var _addWordFromContextMenu = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(word, tab) {
+        var response, _t;
+        return _regenerator().w(function (_context2) {
+          while (1) switch (_context2.p = _context2.n) {
+            case 0:
+              _context2.p = 0;
+              _context2.n = 1;
+              return chrome.tabs.sendMessage(tab.id, {
+                action: 'addWordFromContext',
+                word: word.toLowerCase().trim()
+              });
+            case 1:
+              response = _context2.v;
+              // Show notification
+              chrome.notifications.create({
+                type: 'basic',
+                iconUrl: 'src/assets/icons/icon48.png',
+                title: 'Lexicon',
+                message: "Added \"".concat(word, "\" to your vocabulary!")
+              });
+              _context2.n = 3;
+              break;
+            case 2:
+              _context2.p = 2;
+              _t = _context2.v;
+              console.error('Error adding word from context menu:', _t);
+            case 3:
+              return _context2.a(2);
+          }
+        }, _callee2, null, [[0, 2]]);
+      }));
+      function addWordFromContextMenu(_x, _x2) {
+        return _addWordFromContextMenu.apply(this, arguments);
+      }
+      return addWordFromContextMenu;
+    }()
+  }, {
+    key: "lookupWordFromContextMenu",
+    value: function () {
+      var _lookupWordFromContextMenu = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(word, tab) {
+        return _regenerator().w(function (_context3) {
+          while (1) switch (_context3.n) {
+            case 0:
+              try {
+                // Open popup or send message to lookup word
+                console.log("Looking up word: ".concat(word));
+
+                // Future: Could open a small popup window with word definition
+              } catch (error) {
+                console.error('Error looking up word:', error);
+              }
+            case 1:
+              return _context3.a(2);
+          }
+        }, _callee3);
+      }));
+      function lookupWordFromContextMenu(_x3, _x4) {
+        return _lookupWordFromContextMenu.apply(this, arguments);
+      }
+      return lookupWordFromContextMenu;
+    }()
+  }, {
+    key: "handleMessage",
+    value: function handleMessage(message, sender, sendResponse) {
+      switch (message.action) {
+        case 'addWord':
+          this.handleAddWordRequest(message, sender, sendResponse);
+          break;
+        case 'getTabInfo':
+          this.handleGetTabInfo(sender, sendResponse);
+          break;
+        default:
+          console.log('Unknown message in service worker:', message);
+          sendResponse({
+            error: 'Unknown action'
+          });
+      }
+    }
+  }, {
+    key: "handleAddWordRequest",
+    value: function () {
+      var _handleAddWordRequest = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4(message, sender, sendResponse) {
+        var word;
+        return _regenerator().w(function (_context4) {
+          while (1) switch (_context4.n) {
+            case 0:
+              try {
+                word = message.word;
+                console.log('Service worker received add word request:', word);
+
+                // Future: Could handle the word addition logic here
+                // For now, just acknowledge the request
+                sendResponse({
+                  success: true,
+                  word: word
+                });
+              } catch (error) {
+                console.error('Error handling add word request:', error);
+                sendResponse({
+                  error: error.message
+                });
+              }
+            case 1:
+              return _context4.a(2);
+          }
+        }, _callee4);
+      }));
+      function handleAddWordRequest(_x5, _x6, _x7) {
+        return _handleAddWordRequest.apply(this, arguments);
+      }
+      return handleAddWordRequest;
+    }()
+  }, {
+    key: "handleGetTabInfo",
+    value: function handleGetTabInfo(sender, sendResponse) {
+      if (sender.tab) {
+        sendResponse({
+          tabId: sender.tab.id,
+          url: sender.tab.url,
+          title: sender.tab.title
+        });
+      } else {
+        sendResponse({
+          error: 'No tab information available'
+        });
+      }
+    }
+  }, {
+    key: "handleTabUpdate",
+    value: function handleTabUpdate(tabId, changeInfo, tab) {
+      // Future: Could be used for features like:
+      // - Highlighting known words when page loads
+      // - Tracking reading progress
+      // - Auto-detecting new vocabulary
+
+      if (changeInfo.status === 'complete' && tab.url) {
+        console.log('Tab loaded:', tab.url);
+      }
+    }
+
+    // Future: Periodic background tasks
+  }, {
+    key: "setupPeriodicTasks",
+    value: function setupPeriodicTasks() {
+      // Could be used for:
+      // - Vocabulary review reminders
+      // - Data sync
+      // - Cache cleanup
+    }
+
+    // Future: Handle alarms for scheduled tasks
+  }, {
+    key: "handleAlarm",
+    value: function handleAlarm(alarm) {
+      console.log('Alarm triggered:', alarm.name);
+      switch (alarm.name) {
+        case 'vocabularyReview':
+          this.triggerVocabularyReview();
+          break;
+        case 'cacheCleanup':
+          this.cleanupCache();
+          break;
+      }
+    }
+  }, {
+    key: "triggerVocabularyReview",
+    value: function triggerVocabularyReview() {
+      // Future: Trigger vocabulary review notification
+      console.log('Vocabulary review time');
+    }
+  }, {
+    key: "cleanupCache",
+    value: function cleanupCache() {
+      // Future: Clean up cached data
+      console.log('Cleaning up cache');
+    }
+  }]);
+}(); // Initialize service worker
+var lexiconServiceWorker = new LexiconServiceWorker();
+
+// Handle alarms (if implemented)
+(_chrome$alarms = chrome.alarms) === null || _chrome$alarms === void 0 || _chrome$alarms.onAlarm.addListener(function (alarm) {
+  lexiconServiceWorker.handleAlarm(alarm);
+});
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (LexiconServiceWorker);
+/******/ })()
+;
+//# sourceMappingURL=service-worker.js.map

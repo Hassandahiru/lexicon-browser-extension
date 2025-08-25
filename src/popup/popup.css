@@ -5,6 +5,10 @@
   width: 340px;
   min-height: 400px;
   background: var(--md-surface);
+  border: 1px solid var(--md-surface-3);
+  border-radius: var(--md-radius-lg);
+  box-shadow: var(--md-elevation-3);
+  overflow: hidden;
 }
 
 /* Header Styles */
@@ -112,12 +116,19 @@
 
 /* Main Content */
 .lexicon-popup-main {
-  padding: var(--md-spacing-4);
+  padding: var(--md-spacing-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-5);
 }
 
 /* Add Word Form */
 .lexicon-add-word-form {
-  margin-bottom: var(--md-spacing-6);
+  background: var(--md-surface-1);
+  border: 1px solid var(--md-surface-3);
+  border-radius: var(--md-radius-lg);
+  padding: var(--md-spacing-5);
+  margin-bottom: 0;
 }
 
 .lexicon-add-word-actions {
@@ -132,16 +143,23 @@
   gap: var(--md-spacing-2);
   min-width: 140px;
   justify-content: center;
+  height: 44px;
+  font-weight: 600;
 }
 
 /* Recent Words */
 .lexicon-recent-words {
-  margin-bottom: var(--md-spacing-6);
+  background: var(--md-surface-1);
+  border: 1px solid var(--md-surface-3);
+  border-radius: var(--md-radius-lg);
+  padding: var(--md-spacing-5);
+  margin-bottom: 0;
 }
 
 .lexicon-recent-words h3 {
-  margin-bottom: var(--md-spacing-3);
+  margin-bottom: var(--md-spacing-4);
   color: var(--md-on-surface);
+  font-weight: 600;
 }
 
 .lexicon-recent-list {
@@ -156,15 +174,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--md-spacing-2) var(--md-spacing-3);
-  background: var(--md-surface-1);
+  padding: var(--md-spacing-3) var(--md-spacing-4);
+  background: var(--md-surface);
+  border: 1px solid var(--md-surface-3);
   border-radius: var(--md-radius-md);
   cursor: pointer;
-  transition: background-color var(--md-duration-short) var(--md-easing-standard);
+  transition: all var(--md-duration-short) var(--md-easing-standard);
 }
 
 .lexicon-recent-item:hover {
   background: var(--md-surface-2);
+  border-color: var(--md-primary-200);
+  transform: translateY(-1px);
 }
 
 .lexicon-recent-item__word {
@@ -179,8 +200,10 @@
 
 /* Stats */
 .lexicon-popup-stats {
-  border-top: 1px solid var(--md-surface-3);
-  padding-top: var(--md-spacing-4);
+  background: var(--md-surface-1);
+  border: 1px solid var(--md-surface-3);
+  border-radius: var(--md-radius-lg);
+  padding: var(--md-spacing-5);
 }
 
 .lexicon-popup-stats__grid {
@@ -192,8 +215,9 @@
 
 .lexicon-popup-stats__item {
   text-align: center;
-  padding: var(--md-spacing-3);
-  background: var(--md-surface-1);
+  padding: var(--md-spacing-4);
+  background: var(--md-surface);
+  border: 1px solid var(--md-surface-3);
   border-radius: var(--md-radius-md);
   cursor: pointer;
   transition: all var(--md-duration-short) var(--md-easing-standard);
@@ -201,7 +225,9 @@
 
 .lexicon-popup-stats__item:hover {
   background: var(--md-surface-2);
-  transform: translateY(-1px);
+  border-color: var(--md-primary-200);
+  transform: translateY(-2px);
+  box-shadow: var(--md-elevation-1);
 }
 
 .lexicon-popup-stats__number {
@@ -225,6 +251,9 @@
   align-items: center;
   justify-content: center;
   gap: var(--md-spacing-2);
+  height: 48px;
+  font-weight: 600;
+  border: 1px solid var(--md-primary-500);
 }
 
 /* Success Message */

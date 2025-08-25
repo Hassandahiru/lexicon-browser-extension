@@ -80,6 +80,11 @@ module.exports = (env, argv) => {
             from: 'src/content/content-script.css',
             to: 'src/content-script/content-script.css',
             noErrorOnMissing: true
+          },
+          {
+            from: 'src/options/options.css',
+            to: 'src/options/options.css',
+            noErrorOnMissing: true
           }
         ]
       })
