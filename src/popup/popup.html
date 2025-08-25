@@ -3,98 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lexicon - Add Word</title>
+    <title>Lexicon - Vocabulary Builder</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
     <link rel="stylesheet" href="../ui/styles/material-theme.css">
     <link rel="stylesheet" href="../ui/styles/animations.css">
     <link rel="stylesheet" href="popup.css">
 </head>
-<body class="lexicon-popup">
-    <div class="md-surface-container lexicon-popup" data-md-elevation="2">
-        <header class="lexicon-popup-header">
-            <div class="lexicon-popup-header__content">
-                <div class="lexicon-popup-header__title">
-                    <span class="material-icons lexicon-popup-header__icon">auto_stories</span>
-                    <h1 class="md-headline-6">Add New Word</h1>
+<body>
+    <div class="lexicon-popup">
+        <!-- Header -->
+        <header class="lexicon-header">
+            <div class="lexicon-header__content">
+                <div class="lexicon-header__title">
+                    <span class="material-icons">auto_stories</span>
+                    <h1>Lexicon</h1>
                 </div>
-                <div class="lexicon-popup-header__actions">
-                    <button class="md-btn md-btn--icon" id="openFullAppBtn" title="Open Lexicon" data-md-ripple>
-                        <span class="material-icons">open_in_new</span>
-                    </button>
-                </div>
+                <button class="lexicon-header__action" id="openFullApp" title="Open full app">
+                    <span class="material-icons">open_in_new</span>
+                </button>
             </div>
         </header>
 
-        <main class="lexicon-popup-main">
-            <form class="lexicon-add-word-form" id="addWordForm">
-                <div class="md-text-field md-text-field--outlined">
-                    <label class="md-text-field__label" for="wordInput">Word</label>
-                    <input 
-                        type="text" 
-                        id="wordInput" 
-                        class="md-input" 
-                        placeholder="e.g., Ubiquitous"
-                        autocomplete="off"
-                        autofocus
-                    >
-                    <div class="md-text-field__error" id="wordInputError"></div>
-                </div>
-
-                <div class="md-text-field md-text-field--outlined">
-                    <label class="md-text-field__label" for="bucketInput">Category (Optional)</label>
-                    <select id="bucketInput" class="md-input">
-                        <option value="">General</option>
-                        </select>
-                </div>
-
-                <div class="lexicon-add-word-actions">
-                    <button type="submit" class="md-btn md-btn--filled md-btn--lg" id="addWordBtn" data-md-ripple>
-                        <span class="loading-spinner hidden" id="addWordLoader"></span>
-                        <span class="material-icons" id="addWordIcon">add</span>
-                        <span id="addWordText">Add Word</span>
-                    </button>
-                </div>
-            </form>
-
-            <div class="lexicon-recent-words md-card" data-md-elevation="1">
-                <h3 class="md-title-medium md-on-surface-text-high">Recent Words</h3>
-                <div class="lexicon-recent-list" id="recentWordsList">
+        <!-- Main Content -->
+        <main class="lexicon-main">
+            <!-- Add Word Section -->
+            <section class="lexicon-section">
+                <h2>Add New Word</h2>
+                <form class="lexicon-form" id="addWordForm">
+                    <div class="lexicon-input-group">
+                        <input 
+                            type="text" 
+                            id="wordInput" 
+                            class="lexicon-input" 
+                            placeholder="Enter word..."
+                            autocomplete="off"
+                            autofocus
+                        >
+                        <button type="submit" class="lexicon-btn lexicon-btn--primary" id="addWordBtn">
+                            <span class="material-icons">add</span>
+                            Add Word
+                        </button>
                     </div>
-            </div>
+                    <select id="bucketSelect" class="lexicon-select">
+                        <option value="">Select category (optional)</option>
+                    </select>
+                    <div class="lexicon-error" id="errorMessage"></div>
+                </form>
+            </section>
 
-            <div class="lexicon-popup-stats md-card" data-md-elevation="1">
-                <div class="lexicon-popup-stats__grid">
-                    <div class="lexicon-popup-stats__item" id="openFullAppStats" data-md-ripple>
-                        <span class="lexicon-popup-stats__number md-primary-text-high" id="totalWordsCount">0</span>
-                        <span class="lexicon-popup-stats__label md-on-surface-text-medium">Total Words</span>
+            <!-- Quick Stats -->
+            <section class="lexicon-section">
+                <div class="lexicon-stats">
+                    <div class="lexicon-stat-item">
+                        <span class="lexicon-stat-number" id="totalWords">0</span>
+                        <span class="lexicon-stat-label">Total Words</span>
                     </div>
-                    <div class="lexicon-popup-stats__item" data-md-ripple>
-                        <span class="lexicon-popup-stats__number md-primary-text-high" id="todayCount">0</span>
-                        <span class="lexicon-popup-stats__label md-on-surface-text-medium">Added Today</span>
+                    <div class="lexicon-stat-item">
+                        <span class="lexicon-stat-number" id="todayWords">0</span>
+                        <span class="lexicon-stat-label">Added Today</span>
+                    </div>
+                    <div class="lexicon-stat-item">
+                        <span class="lexicon-stat-number" id="thisWeek">0</span>
+                        <span class="lexicon-stat-label">This Week</span>
                     </div>
                 </div>
-                <button class="md-btn md-btn--outlined lexicon-full-app-btn" id="viewAllWordsBtn" data-md-ripple>
+            </section>
+
+            <!-- Recent Words -->
+            <section class="lexicon-section" id="recentSection">
+                <h3>Recent Words</h3>
+                <div class="lexicon-recent-list" id="recentList">
+                    <!-- Recent words will be inserted here -->
+                </div>
+                <div class="lexicon-empty-recent hidden" id="emptyRecent">
+                    <span class="material-icons">library_books</span>
+                    <p>No words added yet</p>
+                </div>
+            </section>
+
+            <!-- Actions -->
+            <section class="lexicon-section">
+                <button class="lexicon-btn lexicon-btn--outline lexicon-btn--full" id="viewAllBtn">
                     <span class="material-icons">list</span>
                     View All Words
                 </button>
-            </div>
+            </section>
         </main>
 
-        <div class="lexicon-success lexicon-modal" id="successMessage">
-            <div class="lexicon-modal__backdrop"></div>
-            <div class="lexicon-modal__content lexicon-modal__content--small md-surface-container" data-md-elevation="4">
-                <div class="lexicon-success__content">
-                    <span class="material-icons lexicon-success__icon">check_circle</span>
-                    <div class="lexicon-success__text">
-                        <h3 class="md-headline-6">Word Added!</h3>
-                        <p class="md-body-2" id="successText">Successfully added to your vocabulary.</p>
-                    </div>
+        <!-- Success Modal -->
+        <div class="lexicon-modal hidden" id="successModal">
+            <div class="lexicon-modal__content">
+                <div class="lexicon-success">
+                    <span class="material-icons">check_circle</span>
+                    <h3>Word Added!</h3>
+                    <p id="successMessage">Successfully added to your vocabulary</p>
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="lexicon-notifications" id="notificationContainer">
+        <!-- Loading Overlay -->
+        <div class="lexicon-loading hidden" id="loadingOverlay">
+            <div class="lexicon-spinner"></div>
         </div>
+    </div>
 
     <script src="popup.js"></script>
 </body>
