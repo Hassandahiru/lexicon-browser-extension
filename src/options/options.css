@@ -591,6 +591,95 @@
   max-width: 400px;
 }
 
+.lexicon-notification {
+  background: var(--md-surface);
+  border: 1px solid var(--md-surface-3);
+  border-radius: var(--md-radius-lg);
+  padding: var(--md-spacing-4);
+  box-shadow: var(--md-elevation-3);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--md-spacing-3);
+  min-width: 300px;
+  animation: slideInRight 0.3s ease-out;
+}
+
+.lexicon-notification--success {
+  border-left: 4px solid #10b981;
+}
+
+.lexicon-notification--error {
+  border-left: 4px solid #ef4444;
+}
+
+.lexicon-notification--warning {
+  border-left: 4px solid #f59e0b;
+}
+
+.lexicon-notification--info {
+  border-left: 4px solid var(--md-primary-500);
+}
+
+.lexicon-notification__icon {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+.lexicon-notification--success .lexicon-notification__icon {
+  color: #10b981;
+}
+
+.lexicon-notification--error .lexicon-notification__icon {
+  color: #ef4444;
+}
+
+.lexicon-notification--warning .lexicon-notification__icon {
+  color: #f59e0b;
+}
+
+.lexicon-notification--info .lexicon-notification__icon {
+  color: var(--md-primary-500);
+}
+
+.lexicon-notification__content {
+  flex: 1;
+}
+
+.lexicon-notification__message {
+  color: var(--md-on-surface);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.lexicon-notification__close {
+  background: none;
+  border: none;
+  color: var(--md-on-surface-variant);
+  cursor: pointer;
+  padding: var(--md-spacing-1);
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.lexicon-notification__close:hover {
+  background: var(--md-surface-2);
+  color: var(--md-on-surface);
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
 /* --- Utility Classes --- */
 .hidden {
   display: none !important;

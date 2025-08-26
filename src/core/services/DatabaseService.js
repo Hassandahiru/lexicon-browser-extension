@@ -105,6 +105,10 @@ class DatabaseService extends Dexie {
     return await this.buckets.get(id);
   }
 
+  async getBucketByName(name) {
+    return await this.buckets.where('name').equals(name).first();
+  }
+
   async updateBucket(id, updates) {
     return await this.buckets.update(id, updates);
   }
