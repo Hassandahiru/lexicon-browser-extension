@@ -26,6 +26,7 @@ class LexiconOptions {
         this.wordsTabCount = document.getElementById('wordsTabCount');
         this.categoriesTabCount = document.getElementById('categoriesTabCount');
         this.reviewTabCount = document.getElementById('reviewTabCount');
+        this.sentencesTabCount = document.getElementById('sentencesTabCount');
         
         // Navigation
         this.navTabs = document.querySelectorAll('.lexicon-nav-tab');
@@ -104,9 +105,15 @@ class LexiconOptions {
             const buckets = await dbService.getAllBuckets();
             const dueForReview = words.filter(word => this.isDueForReview(word)).length;
             
+            // Count generated sentences (assuming sentences are stored with words or separately)
+            const totalSentences = words.reduce((count, word) => {
+                return count + (word.sentences ? word.sentences.length : 0);
+            }, 0);
+            
             if (this.wordsTabCount) this.wordsTabCount.textContent = words.length;
             if (this.categoriesTabCount) this.categoriesTabCount.textContent = buckets.length;
             if (this.reviewTabCount) this.reviewTabCount.textContent = dueForReview;
+            if (this.sentencesTabCount) this.sentencesTabCount.textContent = totalSentences;
             
         } catch (error) {
             console.error('Error loading tab counts:', error);
@@ -129,6 +136,57 @@ class LexiconOptions {
         this.tabContents.forEach(content => {
             content.classList.toggle('active', content.id === `${tabId}Tab`);
         });
+        
+        // Load specific tab content
+        if (tabId === 'sentences') {
+            this.loadSentencesTab();
+        }
+    }
+
+    async loadSentencesTab() {
+        try {
+            const words = await dbService.getAllWords();
+            const sentencesGrid = document.getElementById('sentencesGrid');
+            const emptyState = document.getElementById('sentencesEmptyState');
+            
+            if (!sentencesGrid) return;
+            
+            // Collect all sentences from words
+            const allSentences = [];
+            words.forEach(word => {
+                if (word.sentences && word.sentences.length > 0) {
+                    word.sentences.forEach(sentence => {
+                        allSentences.push({
+                            word: word.term,
+                            sentence: sentence,
+                            bucket: word.bucket
+                        });
+                    });
+                }
+            });
+            
+            if (allSentences.length === 0) {
+                sentencesGrid.innerHTML = '';
+                emptyState?.classList.remove('hidden');
+                return;
+            }
+            
+            emptyState?.classList.add('hidden');
+            
+            // Display sentences
+            sentencesGrid.innerHTML = allSentences.map(item => `
+                <div class="lexicon-sentence-card">
+                    <div class="lexicon-sentence-header">
+                        <span class="lexicon-sentence-word">${item.word}</span>
+                        ${item.bucket ? `<span class="lexicon-sentence-bucket">${item.bucket}</span>` : ''}
+                    </div>
+                    <div class="lexicon-sentence-text">"${item.sentence}"</div>
+                </div>
+            `).join('');
+            
+        } catch (error) {
+            console.error('Error loading sentences:', error);
+        }
     }
 
     // Export functionality
