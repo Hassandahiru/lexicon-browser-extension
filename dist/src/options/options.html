@@ -62,7 +62,7 @@
             <div class="lexicon-stats-card">
                 <div class="lexicon-stats-card__header">
                     <span class="material-icons">folder</span>
-                    <h3 class="md-headline-6">Categories</h3>
+                    <h3 class="md-headline-6">Buckets</h3>
                 </div>
                 <div class="lexicon-stats-card__number" id="totalBuckets">0</div>
                 <div class="lexicon-stats-card__subtitle">Organized collections</div>
@@ -87,14 +87,19 @@
             <span class="lexicon-nav-tab__badge" id="wordsTabCount">0</span>
         </button>
         <button class="lexicon-nav-tab" data-tab="categories">
-            <span class="material-icons">bucket_check</span>
+            <span class="material-icons">folder</span>
             Buckets
             <span class="lexicon-nav-tab__badge" id="categoriesTabCount">0</span>
         </button>
         <button class="lexicon-nav-tab" data-tab="review">
             <span class="material-icons">quiz</span>
-            Sentences
+            Review
             <span class="lexicon-nav-tab__badge" id="reviewTabCount">0</span>
+        </button>
+        <button class="lexicon-nav-tab" data-tab="sentences">
+            <span class="material-icons">format_quote</span>
+            Sentences
+            <span class="lexicon-nav-tab__badge" id="sentencesTabCount">0</span>
         </button>
         <button class="lexicon-nav-tab" data-tab="settings">
             <span class="material-icons">settings</span>
@@ -130,7 +135,7 @@
                 
                 <div class="lexicon-view-controls">
                     <select class="md-input lexicon-category-filter" id="categoryFilter">
-                        <option value="">All Categories</option>
+                        <option value="">All Buckets</option>
                     </select>
                     <div class="lexicon-view-toggle">
                         <button class="lexicon-view-btn active" data-view="grid" title="Grid view">
@@ -206,6 +211,27 @@
                     <span class="material-icons">play_arrow</span>
                     Start Review Session
                 </button>
+            </div>
+        </div>
+
+        <!-- Sentences Tab -->
+        <div class="lexicon-tab-content" id="sentencesTab">
+            <div class="lexicon-sentences-header">
+                <h2 class="md-headline-5">Generated Sentences</h2>
+                <p class="md-body-1">AI-generated example sentences for your vocabulary words</p>
+            </div>
+            
+            <div class="lexicon-sentences-content">
+                <div class="lexicon-sentences-grid" id="sentencesGrid">
+                    <!-- Sentences will be loaded here -->
+                </div>
+                
+                <!-- Empty State -->
+                <div class="lexicon-empty-state hidden" id="sentencesEmptyState">
+                    <span class="material-icons">format_quote</span>
+                    <h3 class="md-headline-6">No sentences generated yet</h3>
+                    <p class="md-body-2">Generate example sentences for your words to see them here.</p>
+                </div>
             </div>
         </div>
 
