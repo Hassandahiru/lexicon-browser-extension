@@ -176,15 +176,15 @@
         <!-- Categories Tab -->
         <div class="lexicon-tab-content" id="categoriesTab">
             <div class="lexicon-categories-header">
-                <h2 class="md-headline-5">Manage Categories</h2>
-                <button class="md-btn md-btn--filled" id="createCategoryBtn">
+                <h2 class="md-headline-5">Manage Buckets</h2>
+                <button class="md-btn md-btn--filled" id="createBucketBtn">
                     <span class="material-icons">add</span>
-                    Create Category
+                    Create Bucket
                 </button>
             </div>
             
             <div class="lexicon-categories-grid" id="categoriesGrid">
-                <!-- Categories will be loaded here -->
+                <!-- Buckets will be loaded here -->
             </div>
         </div>
 
@@ -390,6 +390,55 @@
                     </button>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Create Bucket Modal -->
+    <div class="lexicon-modal" id="createBucketModal">
+        <div class="lexicon-modal__backdrop"></div>
+        <div class="lexicon-modal__content">
+            <div class="lexicon-modal__header">
+                <h2 class="md-headline-5">Create New Bucket</h2>
+                <button class="lexicon-modal__close" id="closeBucketModal">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            
+            <form class="lexicon-modal__form" id="createBucketForm">
+                <div class="md-text-field">
+                    <label class="md-text-field__label" for="bucketNameInput">Bucket Name</label>
+                    <input 
+                        type="text" 
+                        id="bucketNameInput" 
+                        class="md-input" 
+                        placeholder="Enter bucket name..."
+                        required
+                        maxlength="50"
+                    >
+                    <div class="md-text-field__error" id="bucketNameError"></div>
+                </div>
+
+                <div class="md-text-field">
+                    <label class="md-text-field__label" for="bucketDescInput">Description (Optional)</label>
+                    <textarea 
+                        id="bucketDescInput" 
+                        class="md-input" 
+                        placeholder="Brief description of this bucket..."
+                        rows="3"
+                        maxlength="200"
+                    ></textarea>
+                </div>
+
+                <div class="lexicon-modal__actions">
+                    <button type="button" class="md-btn md-btn--text" id="cancelCreateBucket">
+                        Cancel
+                    </button>
+                    <button type="submit" class="md-btn md-btn--filled" id="submitCreateBucket">
+                        <span class="loading-spinner hidden" id="bucketCreateLoader"></span>
+                        <span id="bucketCreateText">Create Bucket</span>
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 

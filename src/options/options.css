@@ -432,6 +432,83 @@
   gap: var(--md-spacing-4);
 }
 
+.lexicon-bucket-card {
+  background: var(--md-surface);
+  border: 1px solid var(--md-surface-3);
+  border-radius: var(--md-radius-lg);
+  padding: var(--md-spacing-4);
+  transition: all 0.2s ease;
+}
+
+.lexicon-bucket-card:hover {
+  border-color: var(--md-primary-200);
+  box-shadow: var(--md-elevation-1);
+  transform: translateY(-2px);
+}
+
+.lexicon-bucket-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--md-spacing-3);
+}
+
+.lexicon-bucket-name {
+  margin: 0;
+  color: var(--md-on-surface);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.lexicon-bucket-actions {
+  display: flex;
+  gap: var(--md-spacing-1);
+}
+
+.lexicon-bucket-edit,
+.lexicon-bucket-delete {
+  background: none;
+  border: none;
+  padding: var(--md-spacing-1);
+  border-radius: var(--md-radius-sm);
+  cursor: pointer;
+  color: var(--md-on-surface-variant);
+  transition: all 0.2s ease;
+}
+
+.lexicon-bucket-edit:hover {
+  background: var(--md-primary-100);
+  color: var(--md-primary-600);
+}
+
+.lexicon-bucket-delete:hover {
+  background: var(--md-error-100);
+  color: var(--md-error-600);
+}
+
+.lexicon-bucket-desc {
+  color: var(--md-on-surface-variant);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  margin-bottom: var(--md-spacing-3);
+}
+
+.lexicon-bucket-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--md-on-surface-variant);
+}
+
+.lexicon-bucket-count {
+  background: var(--md-primary-100);
+  color: var(--md-primary-700);
+  padding: 4px 8px;
+  border-radius: var(--md-radius-sm);
+  font-weight: 500;
+}
+
 /* --- Review Tab --- */
 .lexicon-review-header {
   text-align: center;

@@ -97,6 +97,10 @@ class DatabaseService extends Dexie {
     return await this.buckets.get(id);
   }
 
+  async addBucket(bucketData) {
+    return await this.createBucket(bucketData);
+  }
+
   async getAllBuckets() {
     return await this.buckets.orderBy('createdAt').toArray();
   }

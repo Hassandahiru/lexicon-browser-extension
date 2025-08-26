@@ -32,6 +32,16 @@ class LexiconOptions {
         this.navTabs = document.querySelectorAll('.lexicon-nav-tab');
         this.tabContents = document.querySelectorAll('.lexicon-tab-content');
         
+        // Bucket creation elements
+        this.createBucketBtn = document.getElementById('createBucketBtn');
+        this.createBucketModal = document.getElementById('createBucketModal');
+        this.createBucketForm = document.getElementById('createBucketForm');
+        this.closeBucketModal = document.getElementById('closeBucketModal');
+        this.cancelCreateBucket = document.getElementById('cancelCreateBucket');
+        this.bucketNameInput = document.getElementById('bucketNameInput');
+        this.bucketDescInput = document.getElementById('bucketDescInput');
+        this.categoriesGrid = document.getElementById('categoriesGrid');
+        
         // Hidden file input for import
         this.createFileInput();
         
@@ -58,6 +68,19 @@ class LexiconOptions {
         // Navigation tabs
         this.navTabs.forEach(tab => {
             tab.addEventListener('click', () => this.switchTab(tab.dataset.tab));
+        });
+        
+        // Bucket creation
+        this.createBucketBtn?.addEventListener('click', () => this.showCreateBucketModal());
+        this.closeBucketModal?.addEventListener('click', () => this.hideCreateBucketModal());
+        this.cancelCreateBucket?.addEventListener('click', () => this.hideCreateBucketModal());
+        this.createBucketForm?.addEventListener('submit', (e) => this.handleCreateBucket(e));
+        
+        // Close modal on backdrop click
+        this.createBucketModal?.addEventListener('click', (e) => {
+            if (e.target === this.createBucketModal) {
+                this.hideCreateBucketModal();
+            }
         });
         
         console.log('Options event listeners attached');
@@ -140,6 +163,8 @@ class LexiconOptions {
         // Load specific tab content
         if (tabId === 'sentences') {
             this.loadSentencesTab();
+        } else if (tabId === 'categories') {
+            this.loadBucketsTab();
         }
     }
 
@@ -187,6 +212,157 @@ class LexiconOptions {
         } catch (error) {
             console.error('Error loading sentences:', error);
         }
+    }
+
+    async loadBucketsTab() {
+        try {
+            const buckets = await dbService.getAllBuckets();
+            
+            if (!this.categoriesGrid) return;
+            
+            if (buckets.length === 0) {
+                this.categoriesGrid.innerHTML = `
+                    <div class="lexicon-empty-state">
+                        <span class="material-icons">folder</span>
+                        <h3 class="md-headline-6">No buckets created yet</h3>
+                        <p class="md-body-2">Create your first bucket to organize your vocabulary.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Display buckets
+            this.categoriesGrid.innerHTML = buckets.map(bucket => `
+                <div class="lexicon-bucket-card" data-bucket-id="${bucket.id}">
+                    <div class="lexicon-bucket-header">
+                        <h4 class="lexicon-bucket-name">${bucket.name}</h4>
+                        <div class="lexicon-bucket-actions">
+                            <button class="lexicon-bucket-edit" data-bucket-id="${bucket.id}" title="Edit bucket">
+                                <span class="material-icons">edit</span>
+                            </button>
+                            <button class="lexicon-bucket-delete" data-bucket-id="${bucket.id}" title="Delete bucket">
+                                <span class="material-icons">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                    ${bucket.description ? `<p class="lexicon-bucket-desc">${bucket.description}</p>` : ''}
+                    <div class="lexicon-bucket-stats">
+                        <span class="lexicon-bucket-count" id="bucket-count-${bucket.id}">Loading...</span>
+                        <span class="lexicon-bucket-date">Created ${this.formatDate(bucket.createdAt)}</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Load word counts for each bucket
+            this.loadBucketCounts(buckets);
+            
+        } catch (error) {
+            console.error('Error loading buckets:', error);
+        }
+    }
+
+    async loadBucketCounts(buckets) {
+        for (const bucket of buckets) {
+            try {
+                const words = await dbService.getWordsByBucket(bucket.id);
+                const countElement = document.getElementById(`bucket-count-${bucket.id}`);
+                if (countElement) {
+                    countElement.textContent = `${words.length} word${words.length !== 1 ? 's' : ''}`;
+                }
+            } catch (error) {
+                console.error('Error loading bucket count:', error);
+            }
+        }
+    }
+
+    showCreateBucketModal() {
+        if (this.createBucketModal) {
+            this.createBucketModal.classList.add('show');
+            this.bucketNameInput?.focus();
+        }
+    }
+
+    hideCreateBucketModal() {
+        if (this.createBucketModal) {
+            this.createBucketModal.classList.remove('show');
+            this.clearBucketForm();
+        }
+    }
+
+    clearBucketForm() {
+        if (this.bucketNameInput) this.bucketNameInput.value = '';
+        if (this.bucketDescInput) this.bucketDescInput.value = '';
+        this.clearBucketError();
+    }
+
+    clearBucketError() {
+        const errorElement = document.getElementById('bucketNameError');
+        if (errorElement) errorElement.textContent = '';
+    }
+
+    async handleCreateBucket(event) {
+        event.preventDefault();
+        
+        const name = this.bucketNameInput?.value?.trim();
+        if (!name) {
+            this.showBucketError('Please enter a bucket name');
+            return;
+        }
+
+        this.setBucketLoading(true);
+        this.clearBucketError();
+
+        try {
+            // Check if bucket name already exists
+            const existing = await dbService.getBucketByName(name);
+            if (existing) {
+                throw new Error('A bucket with this name already exists');
+            }
+
+            // Create the bucket
+            await dbService.createBucket({
+                name: name,
+                description: this.bucketDescInput?.value?.trim() || ''
+            });
+
+            this.showNotification('Bucket created successfully!', 'success');
+            this.hideCreateBucketModal();
+            
+            // Reload data
+            await this.loadInitialData();
+            this.loadBucketsTab();
+
+        } catch (error) {
+            console.error('Error creating bucket:', error);
+            this.showBucketError(error.message || 'Failed to create bucket. Please try again.');
+        } finally {
+            this.setBucketLoading(false);
+        }
+    }
+
+    setBucketLoading(loading) {
+        const button = document.getElementById('submitCreateBucket');
+        const loader = document.getElementById('bucketCreateLoader');
+        const text = document.getElementById('bucketCreateText');
+        
+        if (!button) return;
+        
+        button.disabled = loading;
+        loader?.classList.toggle('hidden', !loading);
+        if (text) text.textContent = loading ? 'Creating...' : 'Create Bucket';
+    }
+
+    showBucketError(message) {
+        const errorElement = document.getElementById('bucketNameError');
+        if (errorElement) {
+            errorElement.textContent = message;
+        }
+    }
+
+    formatDate(dateString) {
+        if (!dateString) return '';
+        const date = new Date(dateString);
+        return date.toLocaleDateString();
     }
 
     // Export functionality
