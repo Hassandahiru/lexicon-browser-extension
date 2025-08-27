@@ -15,13 +15,13 @@
     "https://*/*"
   ],
   "background": {
-    "service_worker": "src/service-worker/service-worker.js"
+    "service_worker": "src/background/service-worker.js"
   },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["src/content-script/content-script.js"],
-      "css": ["src/content-script/content-script.css"],
+      "js": ["src/content/content-script.js"],
+      "css": ["src/content/content-script.css"],
       "run_at": "document_end"
     }
   ],

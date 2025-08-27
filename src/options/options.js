@@ -131,6 +131,9 @@ class LexiconOptions {
             console.log('Loading tab counts...');
             await this.loadTabCounts();
             
+            console.log('Checking for search term from context menu...');
+            await this.handleContextMenuSearch();
+            
             console.log('Initial data loaded successfully');
         } catch (error) {
             console.error('Error loading initial data:', error);
@@ -942,6 +945,9 @@ class LexiconOptions {
             
             // Reload data
             await this.loadInitialData();
+            
+            // Refresh context menus with updated buckets
+            this.refreshContextMenus();
             this.loadBucketsTab();
 
         } catch (error) {
@@ -1025,6 +1031,9 @@ class LexiconOptions {
                 // Reload data
                 await this.loadInitialData();
                 this.loadBucketsTab();
+                
+                // Refresh context menus with updated buckets
+                this.refreshContextMenus();
             }
             
         } catch (error) {
@@ -1288,6 +1297,46 @@ class LexiconOptions {
         notification.querySelector('.lexicon-notification__close').addEventListener('click', () => {
             notification.remove();
         });
+    }
+
+    refreshContextMenus() {
+        // Send message to service worker to refresh context menus
+        try {
+            chrome.runtime.sendMessage({ action: 'refreshContextMenus' });
+        } catch (error) {
+            console.error('Error refreshing context menus:', error);
+        }
+    }
+
+    async handleContextMenuSearch() {
+        try {
+            // Check for search term from context menu
+            const result = await chrome.storage.local.get(['lexiconSearchTerm', 'lexiconOpenTimestamp']);
+            
+            if (result.lexiconSearchTerm && result.lexiconOpenTimestamp) {
+                // Check if this is a recent search (within last 5 seconds)
+                const now = Date.now();
+                if (now - result.lexiconOpenTimestamp < 5000) {
+                    console.log('Setting search term from context menu:', result.lexiconSearchTerm);
+                    
+                    // Set the search input
+                    if (this.searchInput) {
+                        this.searchInput.value = result.lexiconSearchTerm;
+                        this.handleSearch();
+                    }
+                    
+                    // Switch to words tab if not already there
+                    if (this.currentTab !== 'words') {
+                        this.showTab('words');
+                    }
+                    
+                    // Clear the search term from storage
+                    await chrome.storage.local.remove(['lexiconSearchTerm', 'lexiconOpenTimestamp']);
+                }
+            }
+        } catch (error) {
+            console.error('Error handling context menu search:', error);
+        }
     }
 }
 

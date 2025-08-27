@@ -7593,18 +7593,22 @@ var LexiconOptions = /*#__PURE__*/function () {
               _context.n = 2;
               return this.loadTabCounts();
             case 2:
-              console.log('Initial data loaded successfully');
-              _context.n = 4;
-              break;
+              console.log('Checking for search term from context menu...');
+              _context.n = 3;
+              return this.handleContextMenuSearch();
             case 3:
-              _context.p = 3;
+              console.log('Initial data loaded successfully');
+              _context.n = 5;
+              break;
+            case 4:
+              _context.p = 4;
               _t = _context.v;
               console.error('Error loading initial data:', _t);
               console.error('Error details:', _t.stack);
-            case 4:
+            case 5:
               return _context.a(2);
           }
-        }, _callee, this, [[0, 3]]);
+        }, _callee, this, [[0, 4]]);
       }));
       function loadInitialData() {
         return _loadInitialData.apply(this, arguments);
@@ -8716,6 +8720,8 @@ var LexiconOptions = /*#__PURE__*/function () {
               _context13.n = 12;
               return this.loadInitialData();
             case 12:
+              // Refresh context menus with updated buckets
+              this.refreshContextMenus();
               this.loadBucketsTab();
               _context13.n = 14;
               break;
@@ -8848,6 +8854,9 @@ var LexiconOptions = /*#__PURE__*/function () {
               return this.loadInitialData();
             case 5:
               this.loadBucketsTab();
+
+              // Refresh context menus with updated buckets
+              this.refreshContextMenus();
             case 6:
               _context15.n = 8;
               break;
@@ -9311,6 +9320,74 @@ var LexiconOptions = /*#__PURE__*/function () {
         notification.remove();
       });
     }
+  }, {
+    key: "refreshContextMenus",
+    value: function refreshContextMenus() {
+      // Send message to service worker to refresh context menus
+      try {
+        chrome.runtime.sendMessage({
+          action: 'refreshContextMenus'
+        });
+      } catch (error) {
+        console.error('Error refreshing context menus:', error);
+      }
+    }
+  }, {
+    key: "handleContextMenuSearch",
+    value: function () {
+      var _handleContextMenuSearch = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee21() {
+        var result, now, _t25;
+        return _regenerator().w(function (_context21) {
+          while (1) switch (_context21.p = _context21.n) {
+            case 0:
+              _context21.p = 0;
+              _context21.n = 1;
+              return chrome.storage.local.get(['lexiconSearchTerm', 'lexiconOpenTimestamp']);
+            case 1:
+              result = _context21.v;
+              if (!(result.lexiconSearchTerm && result.lexiconOpenTimestamp)) {
+                _context21.n = 2;
+                break;
+              }
+              // Check if this is a recent search (within last 5 seconds)
+              now = Date.now();
+              if (!(now - result.lexiconOpenTimestamp < 5000)) {
+                _context21.n = 2;
+                break;
+              }
+              console.log('Setting search term from context menu:', result.lexiconSearchTerm);
+
+              // Set the search input
+              if (this.searchInput) {
+                this.searchInput.value = result.lexiconSearchTerm;
+                this.handleSearch();
+              }
+
+              // Switch to words tab if not already there
+              if (this.currentTab !== 'words') {
+                this.showTab('words');
+              }
+
+              // Clear the search term from storage
+              _context21.n = 2;
+              return chrome.storage.local.remove(['lexiconSearchTerm', 'lexiconOpenTimestamp']);
+            case 2:
+              _context21.n = 4;
+              break;
+            case 3:
+              _context21.p = 3;
+              _t25 = _context21.v;
+              console.error('Error handling context menu search:', _t25);
+            case 4:
+              return _context21.a(2);
+          }
+        }, _callee21, this, [[0, 3]]);
+      }));
+      function handleContextMenuSearch() {
+        return _handleContextMenuSearch.apply(this, arguments);
+      }
+      return handleContextMenuSearch;
+    }()
   }]);
 }(); // Initialize options page when DOM is ready
 document.addEventListener('DOMContentLoaded', function () {
