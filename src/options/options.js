@@ -41,6 +41,7 @@ class LexiconOptions {
         // Words tab elements
         this.quickAddWordInput = document.getElementById('quickAddWordInput');
         this.quickAddWordBtn = document.getElementById('quickAddWordBtn');
+        this.quickBucketSelect = document.getElementById('quickBucketSelect');
         this.wordsGrid = document.getElementById('wordsGrid');
         this.emptyState = document.getElementById('emptyState');
         this.loadingState = document.getElementById('loadingState');
@@ -313,6 +314,22 @@ class LexiconOptions {
                     this.categoryFilter.appendChild(option);
                 });
             }
+            
+            // Also populate the quick bucket select
+            if (this.quickBucketSelect) {
+                // Clear existing options except the first one
+                while (this.quickBucketSelect.children.length > 1) {
+                    this.quickBucketSelect.removeChild(this.quickBucketSelect.lastChild);
+                }
+                
+                // Add bucket options
+                buckets.forEach(bucket => {
+                    const option = document.createElement('option');
+                    option.value = bucket.id;
+                    option.textContent = bucket.name;
+                    this.quickBucketSelect.appendChild(option);
+                });
+            }
         } catch (error) {
             console.error('Error loading buckets for filter:', error);
         }
@@ -337,8 +354,18 @@ class LexiconOptions {
         this.emptyState?.classList.add('hidden');
         console.log('Creating word pills...');
 
+        // Get buckets for name resolution
+        const buckets = await dbService.getAllBuckets();
+        const bucketMap = new Map(buckets.map(bucket => [bucket.id, bucket.name]));
+
+        // Add bucket names to words
+        const wordsWithBucketNames = words.map(word => ({
+            ...word,
+            bucketName: word.bucket ? bucketMap.get(word.bucket) : null
+        }));
+
         // Create word pills
-        this.wordsGrid.innerHTML = words.map(word => this.createWordPill(word)).join('');
+        this.wordsGrid.innerHTML = wordsWithBucketNames.map(word => this.createWordPill(word)).join('');
 
         // Add click event listeners to word pills
         this.wordsGrid.querySelectorAll('.lexicon-word-pill').forEach(pill => {
@@ -402,32 +429,22 @@ class LexiconOptions {
 
     toggleWordDefinition(pillElement) {
         const definitionsEl = pillElement.querySelector('.lexicon-pill-definitions');
-        const isExpanded = definitionsEl.style.display !== 'none';
+        
+        if (!definitionsEl) {
+            console.error('Definitions element not found in pill');
+            return;
+        }
+        
+        const isExpanded = definitionsEl.style.display !== 'none' && definitionsEl.style.display !== '';
         
         if (isExpanded) {
-            // Collapse with smooth animation
-            definitionsEl.style.maxHeight = definitionsEl.scrollHeight + 'px';
-            definitionsEl.offsetHeight; // Force reflow
-            definitionsEl.style.maxHeight = '0';
-            definitionsEl.style.opacity = '0';
-            setTimeout(() => {
-                definitionsEl.style.display = 'none';
-                definitionsEl.style.maxHeight = '';
-                definitionsEl.style.opacity = '';
-                pillElement.classList.remove('expanded');
-            }, 300);
+            // Collapse
+            definitionsEl.style.display = 'none';
+            pillElement.classList.remove('expanded');
         } else {
-            // Expand with smooth animation
+            // Expand
             definitionsEl.style.display = 'block';
-            definitionsEl.style.maxHeight = '0';
-            definitionsEl.style.opacity = '0';
-            definitionsEl.offsetHeight; // Force reflow
-            definitionsEl.style.maxHeight = definitionsEl.scrollHeight + 'px';
-            definitionsEl.style.opacity = '1';
             pillElement.classList.add('expanded');
-            setTimeout(() => {
-                definitionsEl.style.maxHeight = '';
-            }, 300);
         }
     }
 
@@ -490,6 +507,12 @@ class LexiconOptions {
             return;
         }
         
+        // Prevent double-execution
+        if (this.isAddingWord) {
+            console.log('Word addition already in progress, ignoring duplicate call');
+            return;
+        }
+        
         const word = this.quickAddWordInput.value.trim();
         if (!word) {
             console.log('No word entered');
@@ -498,14 +521,16 @@ class LexiconOptions {
         
         console.log(`Attempting to add word: "${word}"`);
         
-        // Disable button during processing
+        // Set flag and disable button during processing
+        this.isAddingWord = true;
         this.quickAddWordBtn.disabled = true;
         this.quickAddWordBtn.textContent = 'Adding...';
         
         try {
             console.log('Checking if word exists...');
             // Check if word already exists (case-insensitive)
-            const existingWord = await dbService.getWordByTerm(word.toLowerCase());
+            const normalizedWord = word.toLowerCase().trim();
+            const existingWord = await dbService.getWordByTerm(normalizedWord);
             console.log('Existing word check result:', existingWord);
             if (existingWord) {
                 throw new Error('This word is already in your vocabulary');
@@ -522,8 +547,14 @@ class LexiconOptions {
             const wordData = dictionaryService.toWordModelFormat(definition);
             // Ensure consistent lowercase storage
             if (wordData && wordData.term) {
-                wordData.term = wordData.term.toLowerCase();
+                wordData.term = normalizedWord; // Use our normalized term instead
             }
+            
+            // Set bucket if selected
+            if (this.quickBucketSelect?.value) {
+                wordData.bucket = parseInt(this.quickBucketSelect.value);
+            }
+            
             console.log('Word data formatted:', wordData);
             
             console.log('Adding word to database...');
@@ -547,7 +578,8 @@ class LexiconOptions {
             console.error('Error adding word:', error);
             this.showNotification(error.message || 'Failed to add word. Please try again.', 'error');
         } finally {
-            // Re-enable button
+            // Reset flag and re-enable button
+            this.isAddingWord = false;
             this.quickAddWordBtn.disabled = false;
             this.quickAddWordBtn.textContent = 'Add';
         }
@@ -557,7 +589,9 @@ class LexiconOptions {
         if (!this.searchInput) return;
         
         const searchTerm = this.searchInput.value.toLowerCase().trim();
-        this.clearSearch.style.display = searchTerm ? 'block' : 'none';
+        if (this.clearSearch) {
+            this.clearSearch.style.display = searchTerm ? 'block' : 'none';
+        }
         
         // Filter words based on search term
         this.filterWords();
@@ -566,7 +600,9 @@ class LexiconOptions {
     clearSearchInput() {
         if (this.searchInput) {
             this.searchInput.value = '';
-            this.clearSearch.style.display = 'none';
+            if (this.clearSearch) {
+                this.clearSearch.style.display = 'none';
+            }
             this.filterWords();
         }
     }

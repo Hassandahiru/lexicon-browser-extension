@@ -73,7 +73,7 @@
   border: 1px solid var(--md-surface-4);
   border-radius: var(--md-radius-full);
   padding: 2px;
-  min-width: 320px;
+  min-width: 450px;
   transition: all 0.2s ease;
 }
 
@@ -120,6 +120,34 @@
 .lexicon-add-word-btn:active {
   transform: translateY(0);
   box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+}
+
+.lexicon-bucket-select {
+  background: #6366f1;
+  color: white;
+  border: none;
+  border-radius: var(--md-radius-full);
+  padding: var(--md-spacing-3) var(--md-spacing-5);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-left: var(--md-spacing-1);
+  min-width: 120px;
+  max-width: 140px;
+  white-space: nowrap;
+}
+
+.lexicon-bucket-select:hover {
+  background: #5855eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.lexicon-bucket-select:focus {
+  outline: none;
+  background: #5855eb;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
 }
 
 /* --- Stats Dashboard --- */
@@ -421,7 +449,7 @@
   background: var(--md-surface);
   border: 1px solid var(--md-surface-3);
   border-radius: var(--md-radius-full);
-  transition: all 0.3s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
   cursor: pointer;
@@ -436,6 +464,7 @@
 .lexicon-word-pill.expanded {
   border-color: var(--md-primary-300);
   box-shadow: 0 6px 20px rgba(99, 102, 241, 0.15);
+  border-radius: var(--md-radius-lg);
 }
 
 .lexicon-pill-main {
@@ -507,8 +536,9 @@
   padding: 0 var(--md-spacing-4) var(--md-spacing-4) var(--md-spacing-4);
   border-top: 1px solid var(--md-surface-3);
   background: var(--md-surface-1);
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
+  display: none;
 }
 
 .lexicon-definition-item {
