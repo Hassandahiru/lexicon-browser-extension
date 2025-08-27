@@ -11,15 +11,22 @@ class DictionaryService {
     }
 
     const normalizedTerm = term.toLowerCase().trim();
+    console.log('DictionaryService: Fetching definition for term:', normalizedTerm);
     
     // Check cache first
     const cached = this.getCachedDefinition(normalizedTerm);
     if (cached) {
+      console.log('DictionaryService: Found cached definition for:', normalizedTerm);
       return cached;
     }
 
     try {
-      const response = await fetch(`${this.baseUrl}/${encodeURIComponent(normalizedTerm)}`);
+      const url = `${this.baseUrl}/${encodeURIComponent(normalizedTerm)}`;
+      console.log('DictionaryService: Making fetch request to:', url);
+      
+      const response = await fetch(url);
+      console.log('DictionaryService: Fetch response status:', response.status);
+      console.log('DictionaryService: Fetch response ok:', response.ok);
       
       if (!response.ok) {
         if (response.status === 404) {
@@ -29,12 +36,14 @@ class DictionaryService {
       }
 
       const data = await response.json();
+      console.log('DictionaryService: API response data:', data);
       
       if (!Array.isArray(data) || data.length === 0) {
         throw new Error(`No definition found for "${term}"`);
       }
 
       const processedData = this.processApiResponse(data);
+      console.log('DictionaryService: Processed data:', processedData);
       
       // Cache the result
       this.cacheDefinition(normalizedTerm, processedData);
@@ -42,6 +51,7 @@ class DictionaryService {
       return processedData;
 
     } catch (error) {
+      console.error('DictionaryService: Error during fetch:', error);
       if (error.message.includes('fetch')) {
         throw new Error('Network error: Please check your internet connection');
       }

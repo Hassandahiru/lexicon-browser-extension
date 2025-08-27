@@ -4,10 +4,15 @@ import dictionaryService from '../core/services/DictionaryService.js';
 
 class LexiconOptions {
     constructor() {
+        console.log('=== LexiconOptions constructor called ===');
         this.initializeElements();
         this.attachEventListeners();
         this.loadInitialData();
         this.setupAutoBackup();
+        
+        // Load the default active tab (Words)
+        console.log('Loading default Words tab...');
+        this.loadWordsTab();
     }
 
     initializeElements() {
@@ -110,18 +115,33 @@ class LexiconOptions {
 
     async loadInitialData() {
         try {
+            console.log('=== loadInitialData() called ===');
+            console.log('dbService available:', !!dbService);
+            
+            console.log('Loading stats...');
             await this.loadStats();
+            
+            console.log('Loading tab counts...');
             await this.loadTabCounts();
-            console.log('Initial data loaded');
+            
+            console.log('Initial data loaded successfully');
         } catch (error) {
             console.error('Error loading initial data:', error);
+            console.error('Error details:', error.stack);
         }
     }
 
     async loadStats() {
         try {
+            console.log('loadStats: Fetching words...');
             const words = await dbService.getAllWords();
+            console.log('loadStats: Words result:', words);
+            console.log('loadStats: Words count:', words ? words.length : 'null/undefined');
+            
+            console.log('loadStats: Fetching buckets...');
             const buckets = await dbService.getAllBuckets();
+            console.log('loadStats: Buckets result:', buckets);
+            console.log('loadStats: Buckets count:', buckets ? buckets.length : 'null/undefined');
             
             const totalWordsCount = words.length;
             const reviewedCount = words.filter(word => word.reviewCount > 0).length;
@@ -172,6 +192,8 @@ class LexiconOptions {
     }
 
     switchTab(tabId) {
+        console.log('=== switchTab() called with tabId:', tabId);
+        
         // Update active tab
         this.navTabs.forEach(tab => {
             tab.classList.toggle('active', tab.dataset.tab === tabId);
@@ -182,12 +204,18 @@ class LexiconOptions {
             content.classList.toggle('active', content.id === `${tabId}Tab`);
         });
         
+        console.log('Tab content elements found:', this.tabContents.length);
+        console.log('Looking for content ID:', `${tabId}Tab`);
+        
         // Load specific tab content
         if (tabId === 'words') {
+            console.log('Loading words tab...');
             this.loadWordsTab();
         } else if (tabId === 'sentences') {
+            console.log('Loading sentences tab...');
             this.loadSentencesTab();
         } else if (tabId === 'categories') {
+            console.log('Loading buckets tab...');
             this.loadBucketsTab();
         }
     }
@@ -240,15 +268,30 @@ class LexiconOptions {
 
     async loadWordsTab() {
         try {
+            console.log('=== loadWordsTab() called ===');
             this.showLoading(true);
+            
+            console.log('Fetching words from database...');
             const words = await dbService.getAllWords();
+            console.log('Words fetched from DB:', words);
+            console.log('Number of words:', words ? words.length : 'null/undefined');
+            
+            console.log('Loading buckets for filter...');
             await this.loadBucketsForFilter();
+            
+            console.log('Calling displayWords...');
             await this.displayWords(words);
+            
+            console.log('Updating word counts...');
             this.updateWordCounts(words);
+            
+            console.log('=== loadWordsTab() completed successfully ===');
         } catch (error) {
             console.error('Error loading words:', error);
+            console.error('Error stack:', error.stack);
             this.showError('Failed to load words');
         } finally {
+            console.log('Setting loading to false...');
             this.showLoading(false);
         }
     }
@@ -326,7 +369,7 @@ class LexiconOptions {
         const bucket = word.bucket ? `<span class="lexicon-pill-bucket">${word.bucketName || 'Bucket'}</span>` : '';
         
         // Get all definitions for the expanded view
-        const allDefinitions = definitions.map((def, index) => `
+        const allDefinitions = definitions.map((def) => `
             <div class="lexicon-definition-item">
                 <span class="lexicon-definition-pos">${def.partOfSpeech || 'definition'}</span>
                 <span class="lexicon-definition-text">${def.definition}</span>
@@ -830,7 +873,7 @@ class LexiconOptions {
     // Export functionality
     async exportData() {
         try {
-            this.showLoading(this.exportDataBtn, true);
+            this.showButtonLoading(this.exportDataBtn, true);
             
             const words = await dbService.getAllWords();
             const buckets = await dbService.getAllBuckets();
@@ -865,7 +908,7 @@ class LexiconOptions {
             console.error('Export error:', error);
             this.showNotification('Export failed. Please try again.', 'error');
         } finally {
-            this.showLoading(this.exportDataBtn, false);
+            this.showButtonLoading(this.exportDataBtn, false);
         }
     }
 
@@ -879,7 +922,7 @@ class LexiconOptions {
         if (!file) return;
 
         try {
-            this.showLoading(this.importDataBtn, true);
+            this.showButtonLoading(this.importDataBtn, true);
             
             const text = await file.text();
             const data = JSON.parse(text);
@@ -947,7 +990,7 @@ class LexiconOptions {
             console.error('Import error:', error);
             this.showNotification('Import failed. Please check the file format.', 'error');
         } finally {
-            this.showLoading(this.importDataBtn, false);
+            this.showButtonLoading(this.importDataBtn, false);
             this.fileInput.value = ''; // Clear file input
         }
     }
@@ -962,7 +1005,7 @@ class LexiconOptions {
         if (userInput !== 'DELETE') return;
         
         try {
-            this.showLoading(this.clearDataBtn, true);
+            this.showButtonLoading(this.clearDataBtn, true);
             
             await dbService.clearAllData();
             
@@ -973,7 +1016,7 @@ class LexiconOptions {
             console.error('Clear data error:', error);
             this.showNotification('Failed to clear data. Please try again.', 'error');
         } finally {
-            this.showLoading(this.clearDataBtn, false);
+            this.showButtonLoading(this.clearDataBtn, false);
         }
     }
 
@@ -1028,7 +1071,7 @@ class LexiconOptions {
     }
 
     // Utility functions
-    showLoading(button, loading) {
+    showButtonLoading(button, loading) {
         if (!button) return;
         
         button.disabled = loading;
