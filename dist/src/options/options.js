@@ -6060,14 +6060,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var dexie__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! dexie */ "./node_modules/dexie/import-wrapper.mjs");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
@@ -6117,23 +6117,29 @@ var DatabaseService = /*#__PURE__*/function (_Dexie) {
     key: "addWord",
     value: function () {
       var _addWord = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(wordData) {
-        var existingWord, id, _t;
+        var normalizedTerm, existingWord, normalizedWordData, id, _t;
         return _regenerator().w(function (_context) {
           while (1) switch (_context.p = _context.n) {
             case 0:
               _context.p = 0;
+              // Check for existing word before adding (case-insensitive)
+              normalizedTerm = wordData.term.toLowerCase().trim();
               _context.n = 1;
-              return this.words.where('term').equals(wordData.term).first();
+              return this.words.where('term').equals(normalizedTerm).first();
             case 1:
               existingWord = _context.v;
               if (!existingWord) {
                 _context.n = 2;
                 break;
               }
-              throw new Error("Word \"".concat(wordData.term, "\" already exists"));
+              throw new Error("Word \"".concat(wordData.term, "\" already exists in your vocabulary"));
             case 2:
+              // Ensure we store the normalized term
+              normalizedWordData = _objectSpread(_objectSpread({}, wordData), {}, {
+                term: normalizedTerm
+              });
               _context.n = 3;
-              return this.words.add(wordData);
+              return this.words.add(normalizedWordData);
             case 3:
               id = _context.v;
               _context.n = 4;
@@ -7532,6 +7538,11 @@ var LexiconOptions = /*#__PURE__*/function () {
         return _this.handleCreateBucket(e);
       });
 
+      // Add click-away functionality for definitions dropdown
+      document.addEventListener('click', function (e) {
+        return _this.handleDocumentClick(e);
+      });
+
       // Close modal on backdrop click
       (_this$createBucketMod = this.createBucketModal) === null || _this$createBucketMod === void 0 || _this$createBucketMod.addEventListener('click', function (e) {
         if (e.target === _this.createBucketModal) {
@@ -7547,7 +7558,10 @@ var LexiconOptions = /*#__PURE__*/function () {
         return _this.handleQuickAddWord();
       });
       (_this$quickAddWordInp = this.quickAddWordInput) === null || _this$quickAddWordInp === void 0 || _this$quickAddWordInp.addEventListener('keypress', function (e) {
-        if (e.key === 'Enter') _this.handleQuickAddWord();
+        if (e.key === 'Enter') {
+          e.preventDefault(); // Prevent form submission if inside a form
+          _this.handleQuickAddWord();
+        }
       });
       (_this$searchInput = this.searchInput) === null || _this$searchInput === void 0 || _this$searchInput.addEventListener('input', function () {
         return _this.handleSearch();
@@ -7996,7 +8010,7 @@ var LexiconOptions = /*#__PURE__*/function () {
       var allDefinitions = definitions.map(function (def) {
         return "\n            <div class=\"lexicon-definition-item\">\n                <span class=\"lexicon-definition-pos\">".concat(def.partOfSpeech || 'definition', "</span>\n                <span class=\"lexicon-definition-text\">").concat(def.definition, "</span>\n                ").concat(def.example ? "<div class=\"lexicon-definition-example\">\"".concat(def.example, "\"</div>") : '', "\n            </div>\n        ");
       }).join('');
-      return "\n            <div class=\"lexicon-word-pill\" data-word-id=\"".concat(word.id, "\">\n                <div class=\"lexicon-pill-main\">\n                    <div class=\"lexicon-pill-content\">\n                        <span class=\"lexicon-pill-term\">").concat(word.term, "</span>\n                        <span class=\"lexicon-pill-phonetic\">").concat(phoneticText, "</span>\n                        ").concat(bucket, "\n                    </div>\n                    <button class=\"lexicon-word-delete\" title=\"Delete word\">\n                        <span class=\"material-icons\">close</span>\n                    </button>\n                </div>\n                <div class=\"lexicon-pill-definitions\" style=\"display: none;\">\n                    ").concat(allDefinitions || "<div class=\"lexicon-definition-item\"><span class=\"lexicon-definition-text\">".concat(primaryDef, "</span></div>"), "\n                    <div class=\"lexicon-pill-meta\">\n                        <span class=\"lexicon-pill-date\">Added ").concat(this.formatDate(word.dateAdded), "</span>\n                        ").concat(word.synonyms && word.synonyms.length > 0 ? "<span class=\"lexicon-pill-synonyms\">Synonyms: ".concat(word.synonyms.slice(0, 3).join(', '), "</span>") : '', "\n                    </div>\n                </div>\n            </div>\n        ");
+      return "\n            <div class=\"lexicon-word-pill\" data-word-id=\"".concat(word.id, "\">\n                <div class=\"lexicon-pill-main\">\n                    <div class=\"lexicon-pill-content\">\n                        <span class=\"lexicon-pill-term\">").concat(word.term, "</span>\n                        <span class=\"lexicon-pill-phonetic\">").concat(phoneticText, "</span>\n                        ").concat(bucket, "\n                    </div>\n                    <button class=\"lexicon-word-delete\" title=\"Delete word\">\n                        <span class=\"material-icons\">close</span>\n                    </button>\n                </div>\n                <div class=\"lexicon-pill-definitions\">\n                    ").concat(allDefinitions || "<div class=\"lexicon-definition-item\"><span class=\"lexicon-definition-text\">".concat(primaryDef, "</span></div>"), "\n                    <div class=\"lexicon-pill-meta\">\n                        <span class=\"lexicon-pill-date\">Added ").concat(this.formatDate(word.dateAdded), "</span>\n                        ").concat(word.synonyms && word.synonyms.length > 0 ? "<span class=\"lexicon-pill-synonyms\">Synonyms: ".concat(word.synonyms.slice(0, 3).join(', '), "</span>") : '', "\n                    </div>\n                </div>\n            </div>\n        ");
     }
   }, {
     key: "toggleWordDefinition",
@@ -8006,27 +8020,26 @@ var LexiconOptions = /*#__PURE__*/function () {
         console.error('Definitions element not found in pill');
         return;
       }
-      var isExpanded = definitionsEl.style.display === 'block';
-      if (isExpanded) {
-        // Collapse - trigger animation then hide
-        definitionsEl.style.transform = 'translateY(-8px)';
-        definitionsEl.style.opacity = '0';
-        setTimeout(function () {
-          definitionsEl.style.display = 'none';
-        }, 200); // Match transition duration
 
-        pillElement.classList.remove('expanded');
-      } else {
-        // Expand - show then trigger animation
-        definitionsEl.style.display = 'block';
+      // Close other expanded pills first
+      document.querySelectorAll('.lexicon-word-pill.expanded').forEach(function (otherPill) {
+        if (otherPill !== pillElement) {
+          otherPill.classList.remove('expanded');
+        }
+      });
 
-        // Force reflow to ensure display change takes effect
-        definitionsEl.offsetHeight;
-        requestAnimationFrame(function () {
-          definitionsEl.style.transform = 'translateY(0)';
-          definitionsEl.style.opacity = '1';
+      // Simply toggle the expanded class - CSS handles the animation
+      pillElement.classList.toggle('expanded');
+    }
+  }, {
+    key: "handleDocumentClick",
+    value: function handleDocumentClick(e) {
+      // Check if click is outside all word pills
+      if (!e.target.closest('.lexicon-word-pill')) {
+        // Close all expanded pills
+        document.querySelectorAll('.lexicon-word-pill.expanded').forEach(function (pill) {
+          pill.classList.remove('expanded');
         });
-        pillElement.classList.add('expanded');
       }
     }
   }, {
@@ -8120,10 +8133,11 @@ var LexiconOptions = /*#__PURE__*/function () {
     key: "handleQuickAddWord",
     value: function () {
       var _handleQuickAddWord = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee9() {
-        var word, _this$quickBucketSele, normalizedWord, existingWord, definition, wordData, addedWord, _t8, _t9;
+        var word, _this$quickBucketSele, normalizedWord, definition, wordData, addedWord, _t8, _t9;
         return _regenerator().w(function (_context9) {
           while (1) switch (_context9.p = _context9.n) {
             case 0:
+              console.log('=== handleQuickAddWord called ===');
               if (!(!this.quickAddWordInput || !this.quickAddWordBtn)) {
                 _context9.n = 1;
                 break;
@@ -8136,6 +8150,7 @@ var LexiconOptions = /*#__PURE__*/function () {
                 break;
               }
               console.log('Word addition already in progress, ignoring duplicate call');
+              console.log('Current flag state:', this.isAddingWord);
               return _context9.a(2);
             case 2:
               word = this.quickAddWordInput.value.trim();
@@ -8152,33 +8167,24 @@ var LexiconOptions = /*#__PURE__*/function () {
               this.isAddingWord = true;
               this.quickAddWordBtn.disabled = true;
               this.quickAddWordBtn.textContent = 'Adding...';
+              this.quickAddWordInput.blur(); // Remove focus to prevent Enter key issues
               _context9.p = 4;
-              console.log('Checking if word exists...');
-              // Check if word already exists (case-insensitive)
+              console.log('=== WORD ADDITION PROCESS STARTED ===');
+              console.log('Processing word...');
               normalizedWord = word.toLowerCase().trim();
+              console.log('Normalized word:', normalizedWord);
+              console.log('Fetching definition from dictionary API...');
+              // Fetch definition from dictionary API
               _context9.n = 5;
-              return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getWordByTerm(normalizedWord);
+              return _core_services_DictionaryService_js__WEBPACK_IMPORTED_MODULE_1__["default"].fetchDefinition(word);
             case 5:
-              existingWord = _context9.v;
-              console.log('Existing word check result:', existingWord);
-              if (!existingWord) {
+              definition = _context9.v;
+              if (definition) {
                 _context9.n = 6;
                 break;
               }
-              throw new Error('This word is already in your vocabulary');
-            case 6:
-              console.log('Fetching definition from dictionary API...');
-              // Fetch definition from dictionary API
-              _context9.n = 7;
-              return _core_services_DictionaryService_js__WEBPACK_IMPORTED_MODULE_1__["default"].fetchDefinition(word);
-            case 7:
-              definition = _context9.v;
-              if (definition) {
-                _context9.n = 8;
-                break;
-              }
               throw new Error('Word not found in dictionary. Please check spelling.');
-            case 8:
+            case 6:
               console.log('Definition fetched successfully');
               wordData = _core_services_DictionaryService_js__WEBPACK_IMPORTED_MODULE_1__["default"].toWordModelFormat(definition); // Ensure consistent lowercase storage
               if (wordData && wordData.term) {
@@ -8191,53 +8197,62 @@ var LexiconOptions = /*#__PURE__*/function () {
               }
               console.log('Word data formatted:', wordData);
               console.log('Adding word to database...');
+              console.log('Final word data being added:', wordData);
+
               // Add word to database
-              _context9.n = 9;
+              _context9.n = 7;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].addWord(wordData);
-            case 9:
+            case 7:
               addedWord = _context9.v;
               console.log('Word added to database successfully:', addedWord);
 
               // Clear input
               this.quickAddWordInput.value = '';
+              console.log('Input cleared');
 
               // Show success notification
               console.log('Showing success notification');
               this.showNotification("\"".concat(word, "\" added to your vocabulary!"), 'success');
+              console.log('Success notification shown');
               console.log('Reloading data...');
               // Reload data
-              _context9.p = 10;
-              _context9.n = 11;
+              _context9.p = 8;
+              _context9.n = 9;
               return this.loadInitialData();
-            case 11:
+            case 9:
               this.loadWordsTab();
               console.log('Data reloaded successfully');
+              _context9.n = 11;
+              break;
+            case 10:
+              _context9.p = 10;
+              _t8 = _context9.v;
+              console.error('Error reloading data after word addition:', _t8);
+              // Don't show error notification since word was added successfully
+            case 11:
               _context9.n = 13;
               break;
             case 12:
               _context9.p = 12;
-              _t8 = _context9.v;
-              console.error('Error reloading data after word addition:', _t8);
-              // Don't show error notification since word was added successfully
-            case 13:
-              _context9.n = 15;
-              break;
-            case 14:
-              _context9.p = 14;
               _t9 = _context9.v;
-              console.error('Error adding word:', _t9);
+              console.error('=== ERROR IN WORD ADDITION ===');
+              console.error('Error details:', _t9);
+              console.error('Error message:', _t9.message);
+              console.log('Showing error notification');
               this.showNotification(_t9.message || 'Failed to add word. Please try again.', 'error');
-            case 15:
-              _context9.p = 15;
+            case 13:
+              _context9.p = 13;
+              console.log('=== WORD ADDITION PROCESS FINISHED ===');
               // Reset flag and re-enable button
               this.isAddingWord = false;
               this.quickAddWordBtn.disabled = false;
               this.quickAddWordBtn.textContent = 'Add';
-              return _context9.f(15);
-            case 16:
+              console.log('Button re-enabled and flag reset');
+              return _context9.f(13);
+            case 14:
               return _context9.a(2);
           }
-        }, _callee9, this, [[10, 12], [4, 14, 15, 16]]);
+        }, _callee9, this, [[8, 10], [4, 12, 13, 14]]);
       }));
       function handleQuickAddWord() {
         return _handleQuickAddWord.apply(this, arguments);
@@ -9254,7 +9269,13 @@ var LexiconOptions = /*#__PURE__*/function () {
   }]);
 }(); // Initialize options page when DOM is ready
 document.addEventListener('DOMContentLoaded', function () {
-  new LexiconOptions();
+  if (!window.lexiconOptionsInitialized) {
+    window.lexiconOptionsInitialized = true;
+    new LexiconOptions();
+    console.log('LexiconOptions initialized');
+  } else {
+    console.log('LexiconOptions already initialized, skipping');
+  }
 });
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (LexiconOptions);
 })();

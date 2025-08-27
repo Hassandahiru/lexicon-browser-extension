@@ -7,12 +7,12 @@
 /* CSS Custom Properties for Material Design Tokens - Lexicon Brand Colors */
 :root {
   /* Lexicon Brand Colors */
-  --lexicon-cream: #F5F1EB;
-  --lexicon-teal: #16C3A9;
-  --lexicon-coral: #FF4757;
-  --lexicon-orange: #FF8C42;
-  --lexicon-blue: #3A86FF;
-  --lexicon-navy: #1A1A2E;
+  --lexicon-cream: #FEF7ED;
+  --lexicon-teal: #1E9A8A;
+  --lexicon-coral: #FF6B6B;
+  --lexicon-orange: #FB923C;
+  --lexicon-blue: #3B82F6;
+  --lexicon-navy: #1E40AF;
 
   /* Primary Colors (Blue from logo) */
   --md-primary-50: #EBF4FF;

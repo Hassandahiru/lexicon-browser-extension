@@ -195,11 +195,8 @@ class LexiconPopup {
         this.clearError();
 
         try {
-            // Check if word already exists
-            const existingWord = await dbService.getWordByTerm(word);
-            if (existingWord) {
-                throw new Error('This word is already in your vocabulary');
-            }
+            console.log('Processing word for addition...');
+            const normalizedWord = word.toLowerCase().trim();
 
             // Fetch definition from dictionary API
             const definition = await dictionaryService.fetchDefinition(word);
@@ -208,6 +205,11 @@ class LexiconPopup {
             }
 
             const wordData = dictionaryService.toWordModelFormat(definition);
+            
+            // Ensure consistent lowercase storage
+            if (wordData && wordData.term) {
+                wordData.term = normalizedWord;
+            }
             
             // Set bucket if selected
             if (this.bucketSelect?.value) {

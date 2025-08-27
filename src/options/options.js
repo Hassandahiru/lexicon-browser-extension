@@ -94,6 +94,9 @@ class LexiconOptions {
         this.cancelCreateBucket?.addEventListener('click', () => this.hideCreateBucketModal());
         this.createBucketForm?.addEventListener('submit', (e) => this.handleCreateBucket(e));
         
+        // Add click-away functionality for definitions dropdown
+        document.addEventListener('click', (e) => this.handleDocumentClick(e));
+        
         // Close modal on backdrop click
         this.createBucketModal?.addEventListener('click', (e) => {
             if (e.target === this.createBucketModal) {
@@ -105,7 +108,10 @@ class LexiconOptions {
         this.addFirstWord?.addEventListener('click', () => this.showAddWordModal());
         this.quickAddWordBtn?.addEventListener('click', () => this.handleQuickAddWord());
         this.quickAddWordInput?.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') this.handleQuickAddWord();
+            if (e.key === 'Enter') {
+                e.preventDefault(); // Prevent form submission if inside a form
+                this.handleQuickAddWord();
+            }
         });
         this.searchInput?.addEventListener('input', () => this.handleSearch());
         this.clearSearch?.addEventListener('click', () => this.clearSearchInput());
@@ -416,7 +422,7 @@ class LexiconOptions {
                         <span class="material-icons">close</span>
                     </button>
                 </div>
-                <div class="lexicon-pill-definitions" style="display: none;">
+                <div class="lexicon-pill-definitions">
                     ${allDefinitions || `<div class="lexicon-definition-item"><span class="lexicon-definition-text">${primaryDef}</span></div>`}
                     <div class="lexicon-pill-meta">
                         <span class="lexicon-pill-date">Added ${this.formatDate(word.dateAdded)}</span>
@@ -435,31 +441,24 @@ class LexiconOptions {
             return;
         }
         
-        const isExpanded = definitionsEl.style.display === 'block';
+        // Close other expanded pills first
+        document.querySelectorAll('.lexicon-word-pill.expanded').forEach(otherPill => {
+            if (otherPill !== pillElement) {
+                otherPill.classList.remove('expanded');
+            }
+        });
         
-        if (isExpanded) {
-            // Collapse - trigger animation then hide
-            definitionsEl.style.transform = 'translateY(-8px)';
-            definitionsEl.style.opacity = '0';
-            
-            setTimeout(() => {
-                definitionsEl.style.display = 'none';
-            }, 200); // Match transition duration
-            
-            pillElement.classList.remove('expanded');
-        } else {
-            // Expand - show then trigger animation
-            definitionsEl.style.display = 'block';
-            
-            // Force reflow to ensure display change takes effect
-            definitionsEl.offsetHeight;
-            
-            requestAnimationFrame(() => {
-                definitionsEl.style.transform = 'translateY(0)';
-                definitionsEl.style.opacity = '1';
+        // Simply toggle the expanded class - CSS handles the animation
+        pillElement.classList.toggle('expanded');
+    }
+
+    handleDocumentClick(e) {
+        // Check if click is outside all word pills
+        if (!e.target.closest('.lexicon-word-pill')) {
+            // Close all expanded pills
+            document.querySelectorAll('.lexicon-word-pill.expanded').forEach(pill => {
+                pill.classList.remove('expanded');
             });
-            
-            pillElement.classList.add('expanded');
         }
     }
 
@@ -517,6 +516,7 @@ class LexiconOptions {
     }
 
     async handleQuickAddWord() {
+        console.log('=== handleQuickAddWord called ===');
         if (!this.quickAddWordInput || !this.quickAddWordBtn) {
             console.error('Quick add word elements not found');
             return;
@@ -525,6 +525,7 @@ class LexiconOptions {
         // Prevent double-execution
         if (this.isAddingWord) {
             console.log('Word addition already in progress, ignoring duplicate call');
+            console.log('Current flag state:', this.isAddingWord);
             return;
         }
         
@@ -540,16 +541,13 @@ class LexiconOptions {
         this.isAddingWord = true;
         this.quickAddWordBtn.disabled = true;
         this.quickAddWordBtn.textContent = 'Adding...';
+        this.quickAddWordInput.blur(); // Remove focus to prevent Enter key issues
         
         try {
-            console.log('Checking if word exists...');
-            // Check if word already exists (case-insensitive)
+            console.log('=== WORD ADDITION PROCESS STARTED ===');
+            console.log('Processing word...');
             const normalizedWord = word.toLowerCase().trim();
-            const existingWord = await dbService.getWordByTerm(normalizedWord);
-            console.log('Existing word check result:', existingWord);
-            if (existingWord) {
-                throw new Error('This word is already in your vocabulary');
-            }
+            console.log('Normalized word:', normalizedWord);
 
             console.log('Fetching definition from dictionary API...');
             // Fetch definition from dictionary API
@@ -573,16 +571,20 @@ class LexiconOptions {
             console.log('Word data formatted:', wordData);
             
             console.log('Adding word to database...');
+            console.log('Final word data being added:', wordData);
+            
             // Add word to database
             const addedWord = await dbService.addWord(wordData);
             console.log('Word added to database successfully:', addedWord);
             
             // Clear input
             this.quickAddWordInput.value = '';
+            console.log('Input cleared');
             
             // Show success notification
             console.log('Showing success notification');
             this.showNotification(`"${word}" added to your vocabulary!`, 'success');
+            console.log('Success notification shown');
             
             console.log('Reloading data...');
             // Reload data
@@ -596,13 +598,18 @@ class LexiconOptions {
             }
             
         } catch (error) {
-            console.error('Error adding word:', error);
+            console.error('=== ERROR IN WORD ADDITION ===');
+            console.error('Error details:', error);
+            console.error('Error message:', error.message);
+            console.log('Showing error notification');
             this.showNotification(error.message || 'Failed to add word. Please try again.', 'error');
         } finally {
+            console.log('=== WORD ADDITION PROCESS FINISHED ===');
             // Reset flag and re-enable button
             this.isAddingWord = false;
             this.quickAddWordBtn.disabled = false;
             this.quickAddWordBtn.textContent = 'Add';
+            console.log('Button re-enabled and flag reset');
         }
     }
 
@@ -1251,7 +1258,13 @@ class LexiconOptions {
 
 // Initialize options page when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
-    new LexiconOptions();
+    if (!window.lexiconOptionsInitialized) {
+        window.lexiconOptionsInitialized = true;
+        new LexiconOptions();
+        console.log('LexiconOptions initialized');
+    } else {
+        console.log('LexiconOptions already initialized, skipping');
+    }
 });
 
 export default LexiconOptions;

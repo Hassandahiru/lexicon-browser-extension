@@ -31,12 +31,16 @@ class DatabaseService extends Dexie {
   // Word operations
   async addWord(wordData) {
     try {
-      const existingWord = await this.words.where('term').equals(wordData.term).first();
+      // Check for existing word before adding (case-insensitive)
+      const normalizedTerm = wordData.term.toLowerCase().trim();
+      const existingWord = await this.words.where('term').equals(normalizedTerm).first();
       if (existingWord) {
-        throw new Error(`Word "${wordData.term}" already exists`);
+        throw new Error(`Word "${wordData.term}" already exists in your vocabulary`);
       }
       
-      const id = await this.words.add(wordData);
+      // Ensure we store the normalized term
+      const normalizedWordData = { ...wordData, term: normalizedTerm };
+      const id = await this.words.add(normalizedWordData);
       return await this.words.get(id);
     } catch (error) {
       console.error('Error adding word:', error);
