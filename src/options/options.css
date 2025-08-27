@@ -86,7 +86,7 @@
   border: 1px solid var(--md-surface-4);
   border-radius: var(--md-radius-full);
   padding: 2px;
-  min-width: 520px;
+  min-width: 580px;
   transition: all 0.2s ease;
 }
 
@@ -111,12 +111,7 @@
 }
 
 .lexicon-add-word-btn {
-  background: linear-gradient(135deg, 
-    var(--lexicon-blue) 0%,
-    rgba(59, 130, 246, 0.9) 30%,
-    rgba(90, 150, 255, 0.95) 70%,
-    var(--lexicon-blue) 100%
-  );
+  background: #60A5FA;
   color: white;
   border: none;
   border-radius: var(--md-radius-full);
@@ -127,18 +122,13 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   white-space: nowrap;
   margin-left: var(--md-spacing-1);
-  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.2), 
+  box-shadow: 0 4px 16px rgba(96, 165, 250, 0.2), 
               0 1px 4px rgba(0, 0, 0, 0.1),
               inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .lexicon-add-word-btn:hover {
-  background: linear-gradient(135deg, 
-    #2563EB 0%,
-    rgba(37, 99, 235, 0.9) 30%,
-    rgba(75, 130, 255, 0.95) 70%,
-    #2563EB 100%
-  );
+  background: #3B82F6;
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3),
               0 2px 8px rgba(0, 0, 0, 0.15),
@@ -147,6 +137,7 @@
 
 .lexicon-add-word-btn:active {
   transform: translateY(-1px);
+  background: #2563EB;
   box-shadow: 0 4px 16px rgba(59, 130, 246, 0.2),
               0 1px 4px rgba(0, 0, 0, 0.1),
               inset 0 1px 0 rgba(255, 255, 255, 0.2);
@@ -204,56 +195,35 @@
   border-top-right-radius: var(--md-radius-full);
   border-bottom-right-radius: var(--md-radius-full);
   margin: 0;
-  background: linear-gradient(45deg, 
-    var(--lexicon-blue) 0%,
-    rgba(75, 130, 255, 0.95) 30%,
-    rgba(59, 130, 246, 0.9) 70%,
-    #1E40AF 100%
-  );
+  background: #1E40AF url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
   border-left: 1px solid rgba(255, 255, 255, 0.2);
   appearance: none;
-  background-image: linear-gradient(45deg, 
-    var(--lexicon-blue) 0%,
-    rgba(75, 130, 255, 0.95) 30%,
-    rgba(59, 130, 246, 0.9) 70%,
-    #1E40AF 100%
-  ), url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
   background-repeat: no-repeat;
-  background-position: 0 0, right 12px center;
-  background-size: 100% 100%, 16px;
+  background-position: right 12px center;
+  background-size: 16px;
   padding-right: 36px;
-  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.2),
+  box-shadow: 0 4px 16px rgba(30, 64, 175, 0.2),
               0 1px 4px rgba(0, 0, 0, 0.1),
               inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .lexicon-split-pill .lexicon-bucket-select:hover {
-  background-image: linear-gradient(45deg, 
-    #1D4ED8 0%,
-    rgba(60, 120, 240, 0.95) 30%,
-    rgba(45, 110, 230, 0.9) 70%,
-    #1E3A8A 100%
-  ), url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+  background: #1D4ED8 url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
   background-repeat: no-repeat;
-  background-position: 0 0, right 12px center;
-  background-size: 100% 100%, 16px;
+  background-position: right 12px center;
+  background-size: 16px;
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.25),
+  box-shadow: 0 6px 20px rgba(29, 78, 216, 0.25),
               0 2px 6px rgba(0, 0, 0, 0.1),
               inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .lexicon-split-pill .lexicon-bucket-select:focus {
-  background-image: linear-gradient(45deg, 
-    #1D4ED8 0%,
-    rgba(60, 120, 240, 0.95) 30%,
-    rgba(45, 110, 230, 0.9) 70%,
-    #1E3A8A 100%
-  ), url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+  background: #1D4ED8 url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
   background-repeat: no-repeat;
-  background-position: 0 0, right 12px center;
-  background-size: 100% 100%, 16px;
-  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.25),
+  background-position: right 12px center;
+  background-size: 16px;
+  box-shadow: 0 6px 20px rgba(29, 78, 216, 0.25),
               0 2px 6px rgba(0, 0, 0, 0.1),
               inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
@@ -404,6 +374,30 @@
   );
   box-shadow: 0 4px 16px rgba(255, 107, 107, 0.25),
               inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Back button in tab header */
+.lexicon-back-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: var(--md-radius-sm);
+  padding: 4px;
+  margin-left: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lexicon-back-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.lexicon-back-btn .material-icons {
+  font-size: 1.2rem;
+  color: white;
 }
 
 .lexicon-nav-tab__badge {

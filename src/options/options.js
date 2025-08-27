@@ -787,11 +787,17 @@ class LexiconOptions {
                 }
             });
             
-            // Show bucket name in the words tab header
+            // Show bucket name in the words tab header with back button
             const wordsHeader = document.querySelector('[data-tab="words"]');
             if (wordsHeader) {
-                const originalText = wordsHeader.textContent.replace(/ - .*$/, ''); // Remove any existing bucket name
-                wordsHeader.innerHTML = `<span class="material-icons">book</span>${originalText} - ${bucket.name}`;
+                const originalText = wordsHeader.textContent.replace(/ - .*$/, '').replace(/←.*$/, '').trim(); // Remove any existing bucket name or back button
+                wordsHeader.innerHTML = `
+                    <span class="material-icons">book</span>
+                    ${originalText} - ${bucket.name}
+                    <button class="lexicon-back-btn" onclick="window.lexiconOptions.showAllWords()" title="Back to all words">
+                        <span class="material-icons">arrow_back</span>
+                    </button>
+                `;
             }
             
             // Show notification
@@ -800,6 +806,29 @@ class LexiconOptions {
         } catch (error) {
             console.error('Error showing bucket words:', error);
             this.showNotification('Failed to load bucket words', 'error');
+        }
+    }
+
+    async showAllWords() {
+        try {
+            // Switch to words tab if not already active
+            this.switchTab('words');
+            
+            // Reset the header to original state
+            const wordsHeader = document.querySelector('[data-tab="words"]');
+            if (wordsHeader) {
+                wordsHeader.innerHTML = `<span class="material-icons">book</span>Words`;
+            }
+            
+            // Load all words
+            this.loadWordsTab();
+            
+            // Show notification
+            this.showNotification('Showing all words', 'info');
+            
+        } catch (error) {
+            console.error('Error showing all words:', error);
+            this.showNotification('Failed to load all words', 'error');
         }
     }
 
@@ -1260,7 +1289,7 @@ class LexiconOptions {
 document.addEventListener('DOMContentLoaded', () => {
     if (!window.lexiconOptionsInitialized) {
         window.lexiconOptionsInitialized = true;
-        new LexiconOptions();
+        window.lexiconOptions = new LexiconOptions();
         console.log('LexiconOptions initialized');
     } else {
         console.log('LexiconOptions already initialized, skipping');
