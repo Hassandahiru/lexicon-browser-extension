@@ -435,15 +435,30 @@ class LexiconOptions {
             return;
         }
         
-        const isExpanded = definitionsEl.style.display !== 'none' && definitionsEl.style.display !== '';
+        const isExpanded = definitionsEl.style.display === 'block';
         
         if (isExpanded) {
-            // Collapse
-            definitionsEl.style.display = 'none';
+            // Collapse - trigger animation then hide
+            definitionsEl.style.transform = 'translateY(-8px)';
+            definitionsEl.style.opacity = '0';
+            
+            setTimeout(() => {
+                definitionsEl.style.display = 'none';
+            }, 200); // Match transition duration
+            
             pillElement.classList.remove('expanded');
         } else {
-            // Expand
+            // Expand - show then trigger animation
             definitionsEl.style.display = 'block';
+            
+            // Force reflow to ensure display change takes effect
+            definitionsEl.offsetHeight;
+            
+            requestAnimationFrame(() => {
+                definitionsEl.style.transform = 'translateY(0)';
+                definitionsEl.style.opacity = '1';
+            });
+            
             pillElement.classList.add('expanded');
         }
     }
@@ -559,20 +574,26 @@ class LexiconOptions {
             
             console.log('Adding word to database...');
             // Add word to database
-            await dbService.addWord(wordData);
-            console.log('Word added to database successfully');
+            const addedWord = await dbService.addWord(wordData);
+            console.log('Word added to database successfully:', addedWord);
             
             // Clear input
             this.quickAddWordInput.value = '';
             
             // Show success notification
+            console.log('Showing success notification');
             this.showNotification(`"${word}" added to your vocabulary!`, 'success');
             
             console.log('Reloading data...');
             // Reload data
-            await this.loadInitialData();
-            this.loadWordsTab();
-            console.log('Data reloaded successfully');
+            try {
+                await this.loadInitialData();
+                this.loadWordsTab();
+                console.log('Data reloaded successfully');
+            } catch (reloadError) {
+                console.error('Error reloading data after word addition:', reloadError);
+                // Don't show error notification since word was added successfully
+            }
             
         } catch (error) {
             console.error('Error adding word:', error);
@@ -699,9 +720,79 @@ class LexiconOptions {
                     this.deleteBucket(bucketId);
                 });
             });
+
+            // Add click listeners to bucket cards to view words
+            this.categoriesGrid.querySelectorAll('.lexicon-bucket-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    // Don't trigger if clicking on action buttons
+                    if (e.target.closest('.lexicon-bucket-edit') || e.target.closest('.lexicon-bucket-delete')) {
+                        return;
+                    }
+                    const bucketId = parseInt(card.dataset.bucketId);
+                    this.showBucketWords(bucketId);
+                });
+            });
             
         } catch (error) {
             console.error('Error loading buckets:', error);
+        }
+    }
+
+    async showBucketWords(bucketId) {
+        try {
+            // Switch to words tab first
+            this.switchTab('words');
+            
+            // Get the bucket and words
+            const bucket = await dbService.getBucket(bucketId);
+            const words = await dbService.getWordsByBucket(bucketId);
+            
+            // Update the words tab to show only bucket words
+            if (!this.wordsGrid) return;
+            
+            if (words.length === 0) {
+                this.wordsGrid.innerHTML = `
+                    <div class="lexicon-empty-state">
+                        <span class="material-icons">folder_open</span>
+                        <h3 class="md-headline-6">No words in "${bucket.name}" yet</h3>
+                        <p class="md-body-2">Add words to this bucket to see them here.</p>
+                        <button class="lexicon-btn lexicon-btn--primary" onclick="this.closest('.lexicon-empty-state').nextElementSibling?.querySelector('#quickAddWordInput')?.focus()">
+                            Add First Word
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Create pills for bucket words
+            this.wordsGrid.innerHTML = words.map(word => this.createWordPill(word)).join('');
+            
+            // Add event listeners for the word pills
+            this.wordsGrid.querySelectorAll('.lexicon-word-pill').forEach(pill => {
+                pill.addEventListener('click', () => this.toggleWordDefinition(pill));
+                
+                const deleteBtn = pill.querySelector('.lexicon-pill-delete');
+                if (deleteBtn) {
+                    deleteBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        this.deleteWord(parseInt(pill.dataset.wordId));
+                    });
+                }
+            });
+            
+            // Show bucket name in the words tab header
+            const wordsHeader = document.querySelector('[data-tab="words"]');
+            if (wordsHeader) {
+                const originalText = wordsHeader.textContent.replace(/ - .*$/, ''); // Remove any existing bucket name
+                wordsHeader.innerHTML = `<span class="material-icons">book</span>${originalText} - ${bucket.name}`;
+            }
+            
+            // Show notification
+            this.showNotification(`Showing ${words.length} words from "${bucket.name}"`, 'info');
+            
+        } catch (error) {
+            console.error('Error showing bucket words:', error);
+            this.showNotification('Failed to load bucket words', 'error');
         }
     }
 

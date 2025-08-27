@@ -44,10 +44,10 @@
 }
 
 .lexicon-app-header__logo {
-  height: 65px;
+  height: 84px;
   width: auto;
   object-fit: contain;
-  max-width: 235px;
+  max-width: 305px;
 }
 
 .lexicon-app-header__title h1 {
@@ -148,6 +148,42 @@
   outline: none;
   background: #5855eb;
   box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+/* --- Split Pill Layout --- */
+.lexicon-split-pill {
+  display: flex;
+  border-radius: var(--md-radius-full);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-left: var(--md-spacing-1);
+}
+
+.lexicon-split-pill .lexicon-add-word-btn {
+  flex: 0 0 60%;
+  border-radius: 0;
+  border-top-left-radius: var(--md-radius-full);
+  border-bottom-left-radius: var(--md-radius-full);
+  margin: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.lexicon-split-pill .lexicon-bucket-select {
+  flex: 0 0 40%;
+  border-radius: 0;
+  border-top-right-radius: var(--md-radius-full);
+  border-bottom-right-radius: var(--md-radius-full);
+  margin: 0;
+  background: #4f46e5;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.lexicon-split-pill .lexicon-bucket-select:hover {
+  background: #4338ca;
+}
+
+.lexicon-split-pill .lexicon-bucket-select:focus {
+  background: #4338ca;
 }
 
 /* --- Stats Dashboard --- */
@@ -533,12 +569,15 @@
 }
 
 .lexicon-pill-definitions {
-  padding: 0 var(--md-spacing-4) var(--md-spacing-4) var(--md-spacing-4);
+  padding: var(--md-spacing-3) var(--md-spacing-4) var(--md-spacing-4) var(--md-spacing-4);
   border-top: 1px solid var(--md-surface-3);
   background: var(--md-surface-1);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
   display: none;
+  transform: translateY(-8px);
+  opacity: 0;
 }
 
 .lexicon-definition-item {
@@ -915,16 +954,16 @@
   border-radius: var(--md-radius-lg);
   box-shadow: var(--md-elevation-5);
   width: 400px;
-  max-width: 90vw;
-  max-height: 80vh;
+  max-width: 95vw;
+  max-height: 85vh;
   overflow-y: auto;
   z-index: 1001;
-  margin: 2rem;
+  margin: 1rem;
 }
 
 .lexicon-modal--large .lexicon-modal__content {
   width: 600px;
-  max-width: 95%;
+  max-width: 97%;
 }
 
 .lexicon-modal__header {

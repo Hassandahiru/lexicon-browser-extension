@@ -1,1 +1,470 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lexicon - Vocabulary Manager</title><link rel="stylesheet" href="../ui/styles/material-theme.css"><link rel="stylesheet" href="../ui/styles/animations.css"><link rel="stylesheet" href="options.css"><script defer="defer" src="../../src/options/options.js"></script></head><body class="lexicon-app"><header class="lexicon-app-header"><div class="lexicon-app-header__content"><div class="lexicon-app-header__title"><img src="../assets/logo/create_a_logo_from_the_word__lexicon__in_small_cases_in_a_slightly_playful_way.-removebg-preview.png" alt="Lexicon" class="lexicon-app-header__logo"></div><div class="lexicon-app-header__actions"><div class="lexicon-add-word-container"><input id="quickAddWordInput" class="lexicon-add-word-input" placeholder="Add a new word..." autocomplete="off"> <select id="quickBucketSelect" class="lexicon-bucket-select"><option value="">No bucket</option></select> <button class="lexicon-add-word-btn" id="quickAddWordBtn">Add</button></div></div></div></header><section class="lexicon-stats-dashboard"><div class="lexicon-stats-grid"><div class="lexicon-stats-card"><div class="lexicon-stats-card__header"><span class="material-icons">library_books</span><h3 class="md-headline-6">Total Words</h3></div><div class="lexicon-stats-card__number" id="totalWords">0</div><div class="lexicon-stats-card__subtitle">In your vocabulary</div></div><div class="lexicon-stats-card"><div class="lexicon-stats-card__header"><span class="material-icons">check_circle</span><h3 class="md-headline-6">Reviewed</h3></div><div class="lexicon-stats-card__number" id="reviewedWords">0</div><div class="lexicon-stats-card__subtitle" id="reviewProgress">0% complete</div></div><div class="lexicon-stats-card"><div class="lexicon-stats-card__header"><span class="material-icons">folder</span><h3 class="md-headline-6">Buckets</h3></div><div class="lexicon-stats-card__number" id="totalBuckets">0</div><div class="lexicon-stats-card__subtitle">Organized collections</div></div><div class="lexicon-stats-card"><div class="lexicon-stats-card__header"><span class="material-icons">today</span><h3 class="md-headline-6">This Week</h3></div><div class="lexicon-stats-card__number" id="weeklyWords">0</div><div class="lexicon-stats-card__subtitle">Words added</div></div></div></section><nav class="lexicon-nav-tabs"><button class="lexicon-nav-tab active" data-tab="words"><span class="material-icons">list</span> Words <span class="lexicon-nav-tab__badge" id="wordsTabCount">0</span></button> <button class="lexicon-nav-tab" data-tab="categories"><span class="material-icons">folder</span> Buckets <span class="lexicon-nav-tab__badge" id="categoriesTabCount">0</span></button> <button class="lexicon-nav-tab" data-tab="review"><span class="material-icons">quiz</span> Review <span class="lexicon-nav-tab__badge" id="reviewTabCount">0</span></button> <button class="lexicon-nav-tab" data-tab="sentences"><span class="material-icons">format_quote</span> Sentences <span class="lexicon-nav-tab__badge" id="sentencesTabCount">0</span></button> <button class="lexicon-nav-tab" data-tab="settings"><span class="material-icons">settings</span> Settings</button></nav><main class="lexicon-app-main"><div class="lexicon-tab-content active" id="wordsTab"><div class="lexicon-filters-bar"><div class="lexicon-filter-chips"><button class="lexicon-filter-chip active" data-filter="all">All Words <span class="lexicon-filter-chip__count" id="allCount">0</span></button> <button class="lexicon-filter-chip" data-filter="recent">Recent <span class="lexicon-filter-chip__count" id="recentCount">0</span></button> <button class="lexicon-filter-chip" data-filter="bookmarks"><span class="material-icons">bookmark</span> Bookmarked <span class="lexicon-filter-chip__count" id="bookmarksCount">0</span></button> <button class="lexicon-filter-chip" data-filter="review">Need Review <span class="lexicon-filter-chip__count" id="needReviewCount">0</span></button></div><div class="lexicon-view-controls"><div class="lexicon-search-box"><span class="material-icons lexicon-search-icon">search</span> <input id="searchInput" class="lexicon-search-input" placeholder="Search words..." autocomplete="off"></div><select class="md-input lexicon-category-filter" id="categoryFilter"><option value="">All Buckets</option></select><div class="lexicon-view-toggle"><button class="lexicon-view-btn active" data-view="grid" title="Grid view"><span class="material-icons">grid_view</span></button> <button class="lexicon-view-btn" data-view="list" title="List view"><span class="material-icons">view_list</span></button></div></div></div><div class="lexicon-words-container" id="wordsContainer"><div class="lexicon-words-grid" id="wordsGrid"></div><div class="lexicon-empty-state hidden" id="emptyState"><span class="material-icons">auto_stories</span><h3 class="md-headline-6">No words found</h3><p class="md-body-2">Try adjusting your filters or add some words to get started.</p><button class="md-btn md-btn--filled" id="addFirstWord"><span class="material-icons">add</span> Add Your First Word</button></div><div class="lexicon-loading-state" id="loadingState"><div class="loading-spinner"></div><p class="md-body-2">Loading your vocabulary...</p></div></div></div><div class="lexicon-tab-content" id="categoriesTab"><div class="lexicon-categories-header"><h2 class="md-headline-5">Manage Buckets</h2><button class="md-btn md-btn--filled" id="createBucketBtn"><span class="material-icons">add</span> Create Bucket</button></div><div class="lexicon-categories-grid" id="categoriesGrid"></div></div><div class="lexicon-tab-content" id="reviewTab"><div class="lexicon-review-header"><h2 class="md-headline-5">Review Your Words</h2><p class="md-body-1">Practice and reinforce your vocabulary knowledge</p></div><div class="lexicon-review-content"><div class="lexicon-review-stats"><div class="lexicon-review-stat"><span class="lexicon-review-stat__number" id="dueForReview">0</span> <span class="lexicon-review-stat__label">Due for Review</span></div><div class="lexicon-review-stat"><span class="lexicon-review-stat__number" id="reviewStreak">0</span> <span class="lexicon-review-stat__label">Day Streak</span></div></div><button class="md-btn md-btn--filled lexicon-start-review" id="startReviewBtn"><span class="material-icons">play_arrow</span> Start Review Session</button></div></div><div class="lexicon-tab-content" id="sentencesTab"><div class="lexicon-sentences-header"><h2 class="md-headline-5">Generated Sentences</h2><p class="md-body-1">AI-generated example sentences for your vocabulary words</p></div><div class="lexicon-sentences-content"><div class="lexicon-sentences-grid" id="sentencesGrid"></div><div class="lexicon-empty-state hidden" id="sentencesEmptyState"><span class="material-icons">format_quote</span><h3 class="md-headline-6">No sentences generated yet</h3><p class="md-body-2">Generate example sentences for your words to see them here.</p></div></div></div><div class="lexicon-tab-content" id="settingsTab"><div class="lexicon-settings-content"><h2 class="md-headline-5">Settings</h2><div class="lexicon-settings-section"><h3 class="md-headline-6">Data Management</h3><div class="lexicon-settings-actions"><button class="md-btn md-btn--outlined" id="exportDataBtn"><span class="material-icons">download</span> Export Data</button> <button class="md-btn md-btn--outlined" id="importDataBtn"><span class="material-icons">upload</span> Import Data</button> <button class="md-btn md-btn--text" id="clearDataBtn"><span class="material-icons">delete_forever</span> Clear All Data</button></div></div><div class="lexicon-settings-section"><h3 class="md-headline-6">About</h3><p class="md-body-2">Lexicon Vocabulary Builder v1.0.0</p><p class="md-body-2">Build and expand your vocabulary with AI-powered learning tools.</p></div></div></div></main><div class="lexicon-modal lexicon-modal--large" id="wordDetailModal"><div class="lexicon-modal__backdrop"></div><div class="lexicon-modal__content"><div class="lexicon-modal__header"><div class="lexicon-word-detail-header"><div class="lexicon-word-detail-title"><h2 class="md-headline-4" id="wordDetailTerm"></h2><span class="lexicon-word-phonetic" id="wordDetailPhonetic"></span></div><div class="lexicon-word-detail-actions"><button class="md-btn md-btn--text" id="playPronunciation" title="Play pronunciation"><span class="material-icons">volume_up</span></button> <button class="md-btn md-btn--text" id="toggleBookmark" title="Toggle bookmark"><span class="material-icons" id="bookmarkIcon">bookmark_border</span></button> <button class="lexicon-modal__close" id="closeWordDetail"><span class="material-icons">close</span></button></div></div></div><div class="lexicon-modal__body"><div class="lexicon-word-definitions" id="wordDefinitions"></div><div class="lexicon-word-sentences" id="wordSentences"><div class="lexicon-sentences-header"><h3 class="md-headline-6">Example Sentences</h3><button class="md-btn md-btn--outlined" id="generateSentenceBtn"><span class="material-icons">auto_fix_high</span> Generate New</button></div><div class="lexicon-sentences-list" id="sentencesList"></div></div><div class="lexicon-word-metadata"><div class="lexicon-metadata-grid"><div class="lexicon-metadata-item"><span class="lexicon-metadata-label">Added</span> <span class="lexicon-metadata-value" id="wordDateAdded"></span></div><div class="lexicon-metadata-item"><span class="lexicon-metadata-label">Last Reviewed</span> <span class="lexicon-metadata-value" id="wordLastReviewed"></span></div><div class="lexicon-metadata-item"><span class="lexicon-metadata-label">Review Count</span> <span class="lexicon-metadata-value" id="wordReviewCount"></span></div><div class="lexicon-metadata-item"><span class="lexicon-metadata-label">Difficulty</span> <span class="lexicon-metadata-value" id="wordDifficulty"></span></div></div></div><div class="lexicon-modal__actions"><button class="md-btn md-btn--text" id="deleteWord"><span class="material-icons">delete</span> Delete</button> <button class="md-btn md-btn--filled" id="markReviewed"><span class="material-icons">check_circle</span> Mark as Reviewed</button></div></div></div></div><div class="lexicon-modal" id="addWordModal"><div class="lexicon-modal__backdrop"></div><div class="lexicon-modal__content lexicon-modal__content--large"><div class="lexicon-modal__header"><h2 class="md-headline-5">Add New Word</h2><button class="lexicon-modal__close" id="closeAddWordModal"><span class="material-icons">close</span></button></div><form class="lexicon-modal__form" id="addWordForm"><div class="md-text-field"><label class="md-text-field__label" for="wordTermInput">Word</label> <input id="wordTermInput" class="md-input" placeholder="Enter word to add..." required autocomplete="off"><div class="md-text-field__error" id="wordTermError"></div></div><div class="md-text-field"><label class="md-text-field__label" for="wordBucketSelect">Bucket (Optional)</label> <select id="wordBucketSelect" class="md-input"><option value="">No bucket</option></select></div><div class="lexicon-word-definitions" id="wordDefinitionsContainer"></div><div class="lexicon-modal__actions"><button type="button" class="md-btn md-btn--text" id="cancelAddWord">Cancel</button> <button type="button" class="md-btn md-btn--outlined" id="fetchDefinitionsBtn"><span class="loading-spinner hidden" id="definitionLoader"></span> <span id="fetchDefinitionsText">Get Definitions</span></button> <button type="submit" class="md-btn md-btn--filled" id="submitAddWord" disabled="disabled"><span class="loading-spinner hidden" id="addWordLoader"></span> <span id="addWordText">Add Word</span></button></div></form></div></div><div class="lexicon-modal" id="createBucketModal"><div class="lexicon-modal__backdrop"></div><div class="lexicon-modal__content"><div class="lexicon-modal__header"><h2 class="md-headline-5">Create New Bucket</h2><button class="lexicon-modal__close" id="closeBucketModal"><span class="material-icons">close</span></button></div><form class="lexicon-modal__form" id="createBucketForm"><div class="md-text-field"><label class="md-text-field__label" for="bucketNameInput">Bucket Name</label> <input id="bucketNameInput" class="md-input" placeholder="Enter bucket name..." required maxlength="50"><div class="md-text-field__error" id="bucketNameError"></div></div><div class="md-text-field"><label class="md-text-field__label" for="bucketDescInput">Description (Optional)</label> <textarea id="bucketDescInput" class="md-input" placeholder="Brief description of this bucket..." rows="3" maxlength="200"></textarea></div><div class="lexicon-modal__actions"><button type="button" class="md-btn md-btn--text" id="cancelCreateBucket">Cancel</button> <button type="submit" class="md-btn md-btn--filled" id="submitCreateBucket"><span class="loading-spinner hidden" id="bucketCreateLoader"></span> <span id="bucketCreateText">Create Bucket</span></button></div></form></div></div><div class="lexicon-notifications" id="notificationContainer"></div><script src="options.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lexicon - Vocabulary Manager</title>
+    <link rel="stylesheet" href="../ui/styles/material-theme.css">
+    <link rel="stylesheet" href="../ui/styles/animations.css">
+    <link rel="stylesheet" href="options.css">
+<script defer src="../../src/options/options.js"></script></head>
+<body class="lexicon-app">
+    <!-- Header -->
+    <header class="lexicon-app-header">
+        <div class="lexicon-app-header__content">
+            <div class="lexicon-app-header__title">
+                <img src="../assets/logo/create_a_logo_from_the_word__lexicon__in_small_cases_in_a_slightly_playful_way.-removebg-preview.png" alt="Lexicon" class="lexicon-app-header__logo">
+            </div>
+            <div class="lexicon-app-header__actions">
+                <div class="lexicon-add-word-container">
+                    <input 
+                        type="text" 
+                        id="quickAddWordInput" 
+                        class="lexicon-add-word-input" 
+                        placeholder="Add a new word..."
+                        autocomplete="off"
+                    >
+                    <div class="lexicon-split-pill">
+                        <button class="lexicon-add-word-btn" id="quickAddWordBtn">
+                            Add Word
+                        </button>
+                        <select id="quickBucketSelect" class="lexicon-bucket-select">
+                            <option value="">Select Bucket</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Dashboard -->
+    <section class="lexicon-stats-dashboard">
+        <div class="lexicon-stats-grid">
+            <div class="lexicon-stats-card">
+                <div class="lexicon-stats-card__header">
+                    <span class="material-icons">library_books</span>
+                    <h3 class="md-headline-6">Total Words</h3>
+                </div>
+                <div class="lexicon-stats-card__number" id="totalWords">0</div>
+                <div class="lexicon-stats-card__subtitle">In your vocabulary</div>
+            </div>
+            
+            <div class="lexicon-stats-card">
+                <div class="lexicon-stats-card__header">
+                    <span class="material-icons">check_circle</span>
+                    <h3 class="md-headline-6">Reviewed</h3>
+                </div>
+                <div class="lexicon-stats-card__number" id="reviewedWords">0</div>
+                <div class="lexicon-stats-card__subtitle" id="reviewProgress">0% complete</div>
+            </div>
+            
+            <div class="lexicon-stats-card">
+                <div class="lexicon-stats-card__header">
+                    <span class="material-icons">folder</span>
+                    <h3 class="md-headline-6">Buckets</h3>
+                </div>
+                <div class="lexicon-stats-card__number" id="totalBuckets">0</div>
+                <div class="lexicon-stats-card__subtitle">Organized collections</div>
+            </div>
+            
+            <div class="lexicon-stats-card">
+                <div class="lexicon-stats-card__header">
+                    <span class="material-icons">today</span>
+                    <h3 class="md-headline-6">This Week</h3>
+                </div>
+                <div class="lexicon-stats-card__number" id="weeklyWords">0</div>
+                <div class="lexicon-stats-card__subtitle">Words added</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="lexicon-nav-tabs">
+        <button class="lexicon-nav-tab active" data-tab="words">
+            <span class="material-icons">list</span>
+            Words
+            <span class="lexicon-nav-tab__badge" id="wordsTabCount">0</span>
+        </button>
+        <button class="lexicon-nav-tab" data-tab="categories">
+            <span class="material-icons">folder</span>
+            Buckets
+            <span class="lexicon-nav-tab__badge" id="categoriesTabCount">0</span>
+        </button>
+        <button class="lexicon-nav-tab" data-tab="review">
+            <span class="material-icons">quiz</span>
+            Review
+            <span class="lexicon-nav-tab__badge" id="reviewTabCount">0</span>
+        </button>
+        <button class="lexicon-nav-tab" data-tab="sentences">
+            <span class="material-icons">format_quote</span>
+            Sentences
+            <span class="lexicon-nav-tab__badge" id="sentencesTabCount">0</span>
+        </button>
+        <button class="lexicon-nav-tab" data-tab="settings">
+            <span class="material-icons">settings</span>
+            Settings
+        </button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="lexicon-app-main">
+        <!-- Words Tab -->
+        <div class="lexicon-tab-content active" id="wordsTab">
+            <!-- Filters -->
+            <div class="lexicon-filters-bar">
+                <div class="lexicon-filter-chips">
+                    <button class="lexicon-filter-chip active" data-filter="all">
+                        All Words
+                        <span class="lexicon-filter-chip__count" id="allCount">0</span>
+                    </button>
+                    <button class="lexicon-filter-chip" data-filter="recent">
+                        Recent
+                        <span class="lexicon-filter-chip__count" id="recentCount">0</span>
+                    </button>
+                    <button class="lexicon-filter-chip" data-filter="bookmarks">
+                        <span class="material-icons">bookmark</span>
+                        Bookmarked
+                        <span class="lexicon-filter-chip__count" id="bookmarksCount">0</span>
+                    </button>
+                    <button class="lexicon-filter-chip" data-filter="review">
+                        Need Review
+                        <span class="lexicon-filter-chip__count" id="needReviewCount">0</span>
+                    </button>
+                </div>
+                
+                <div class="lexicon-view-controls">
+                    <div class="lexicon-search-box">
+                        <span class="material-icons lexicon-search-icon">search</span>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            class="lexicon-search-input" 
+                            placeholder="Search words..."
+                            autocomplete="off"
+                        >
+                    </div>
+                    <select class="md-input lexicon-category-filter" id="categoryFilter">
+                        <option value="">All Buckets</option>
+                    </select>
+                    <div class="lexicon-view-toggle">
+                        <button class="lexicon-view-btn active" data-view="grid" title="Grid view">
+                            <span class="material-icons">grid_view</span>
+                        </button>
+                        <button class="lexicon-view-btn" data-view="list" title="List view">
+                            <span class="material-icons">view_list</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Words Grid/List -->
+            <div class="lexicon-words-container" id="wordsContainer">
+                <div class="lexicon-words-grid" id="wordsGrid">
+                    <!-- Words will be dynamically loaded here -->
+                </div>
+                
+                <!-- Empty State -->
+                <div class="lexicon-empty-state hidden" id="emptyState">
+                    <span class="material-icons">auto_stories</span>
+                    <h3 class="md-headline-6">No words found</h3>
+                    <p class="md-body-2">Try adjusting your filters or add some words to get started.</p>
+                    <button class="md-btn md-btn--filled" id="addFirstWord">
+                        <span class="material-icons">add</span>
+                        Add Your First Word
+                    </button>
+                </div>
+
+                <!-- Loading State -->
+                <div class="lexicon-loading-state" id="loadingState">
+                    <div class="loading-spinner"></div>
+                    <p class="md-body-2">Loading your vocabulary...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories Tab -->
+        <div class="lexicon-tab-content" id="categoriesTab">
+            <div class="lexicon-categories-header">
+                <h2 class="md-headline-5">Manage Buckets</h2>
+                <button class="md-btn md-btn--filled" id="createBucketBtn">
+                    <span class="material-icons">add</span>
+                    Create Bucket
+                </button>
+            </div>
+            
+            <div class="lexicon-categories-grid" id="categoriesGrid">
+                <!-- Buckets will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Review Tab -->
+        <div class="lexicon-tab-content" id="reviewTab">
+            <div class="lexicon-review-header">
+                <h2 class="md-headline-5">Review Your Words</h2>
+                <p class="md-body-1">Practice and reinforce your vocabulary knowledge</p>
+            </div>
+            
+            <div class="lexicon-review-content">
+                <div class="lexicon-review-stats">
+                    <div class="lexicon-review-stat">
+                        <span class="lexicon-review-stat__number" id="dueForReview">0</span>
+                        <span class="lexicon-review-stat__label">Due for Review</span>
+                    </div>
+                    <div class="lexicon-review-stat">
+                        <span class="lexicon-review-stat__number" id="reviewStreak">0</span>
+                        <span class="lexicon-review-stat__label">Day Streak</span>
+                    </div>
+                </div>
+                
+                <button class="md-btn md-btn--filled lexicon-start-review" id="startReviewBtn">
+                    <span class="material-icons">play_arrow</span>
+                    Start Review Session
+                </button>
+            </div>
+        </div>
+
+        <!-- Sentences Tab -->
+        <div class="lexicon-tab-content" id="sentencesTab">
+            <div class="lexicon-sentences-header">
+                <h2 class="md-headline-5">Generated Sentences</h2>
+                <p class="md-body-1">AI-generated example sentences for your vocabulary words</p>
+            </div>
+            
+            <div class="lexicon-sentences-content">
+                <div class="lexicon-sentences-grid" id="sentencesGrid">
+                    <!-- Sentences will be loaded here -->
+                </div>
+                
+                <!-- Empty State -->
+                <div class="lexicon-empty-state hidden" id="sentencesEmptyState">
+                    <span class="material-icons">format_quote</span>
+                    <h3 class="md-headline-6">No sentences generated yet</h3>
+                    <p class="md-body-2">Generate example sentences for your words to see them here.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div class="lexicon-tab-content" id="settingsTab">
+            <div class="lexicon-settings-content">
+                <h2 class="md-headline-5">Settings</h2>
+                
+                <div class="lexicon-settings-section">
+                    <h3 class="md-headline-6">Data Management</h3>
+                    <div class="lexicon-settings-actions">
+                        <button class="md-btn md-btn--outlined" id="exportDataBtn">
+                            <span class="material-icons">download</span>
+                            Export Data
+                        </button>
+                        <button class="md-btn md-btn--outlined" id="importDataBtn">
+                            <span class="material-icons">upload</span>
+                            Import Data
+                        </button>
+                        <button class="md-btn md-btn--text" id="clearDataBtn">
+                            <span class="material-icons">delete_forever</span>
+                            Clear All Data
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lexicon-settings-section">
+                    <h3 class="md-headline-6">About</h3>
+                    <p class="md-body-2">Lexicon Vocabulary Builder v1.0.0</p>
+                    <p class="md-body-2">Build and expand your vocabulary with AI-powered learning tools.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <!-- Word Detail Modal -->
+    <div class="lexicon-modal lexicon-modal--large" id="wordDetailModal">
+        <div class="lexicon-modal__backdrop"></div>
+        <div class="lexicon-modal__content">
+            <div class="lexicon-modal__header">
+                <div class="lexicon-word-detail-header">
+                    <div class="lexicon-word-detail-title">
+                        <h2 class="md-headline-4" id="wordDetailTerm"></h2>
+                        <span class="lexicon-word-phonetic" id="wordDetailPhonetic"></span>
+                    </div>
+                    <div class="lexicon-word-detail-actions">
+                        <button class="md-btn md-btn--text" id="playPronunciation" title="Play pronunciation">
+                            <span class="material-icons">volume_up</span>
+                        </button>
+                        <button class="md-btn md-btn--text" id="toggleBookmark" title="Toggle bookmark">
+                            <span class="material-icons" id="bookmarkIcon">bookmark_border</span>
+                        </button>
+                        <button class="lexicon-modal__close" id="closeWordDetail">
+                            <span class="material-icons">close</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lexicon-modal__body">
+                <!-- Definitions -->
+                <div class="lexicon-word-definitions" id="wordDefinitions">
+                    <!-- Definitions will be inserted here -->
+                </div>
+
+                <!-- AI Sentences -->
+                <div class="lexicon-word-sentences" id="wordSentences">
+                    <div class="lexicon-sentences-header">
+                        <h3 class="md-headline-6">Example Sentences</h3>
+                        <button class="md-btn md-btn--outlined" id="generateSentenceBtn">
+                            <span class="material-icons">auto_fix_high</span>
+                            Generate New
+                        </button>
+                    </div>
+                    <div class="lexicon-sentences-list" id="sentencesList">
+                        <!-- Sentences will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Word Metadata -->
+                <div class="lexicon-word-metadata">
+                    <div class="lexicon-metadata-grid">
+                        <div class="lexicon-metadata-item">
+                            <span class="lexicon-metadata-label">Added</span>
+                            <span class="lexicon-metadata-value" id="wordDateAdded"></span>
+                        </div>
+                        <div class="lexicon-metadata-item">
+                            <span class="lexicon-metadata-label">Last Reviewed</span>
+                            <span class="lexicon-metadata-value" id="wordLastReviewed"></span>
+                        </div>
+                        <div class="lexicon-metadata-item">
+                            <span class="lexicon-metadata-label">Review Count</span>
+                            <span class="lexicon-metadata-value" id="wordReviewCount"></span>
+                        </div>
+                        <div class="lexicon-metadata-item">
+                            <span class="lexicon-metadata-label">Difficulty</span>
+                            <span class="lexicon-metadata-value" id="wordDifficulty"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="lexicon-modal__actions">
+                    <button class="md-btn md-btn--text" id="deleteWord">
+                        <span class="material-icons">delete</span>
+                        Delete
+                    </button>
+                    <button class="md-btn md-btn--filled" id="markReviewed">
+                        <span class="material-icons">check_circle</span>
+                        Mark as Reviewed
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Word Modal -->
+    <div class="lexicon-modal" id="addWordModal">
+        <div class="lexicon-modal__backdrop"></div>
+        <div class="lexicon-modal__content lexicon-modal__content--large">
+            <div class="lexicon-modal__header">
+                <h2 class="md-headline-5">Add New Word</h2>
+                <button class="lexicon-modal__close" id="closeAddWordModal">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            
+            <form class="lexicon-modal__form" id="addWordForm">
+                <div class="md-text-field">
+                    <label class="md-text-field__label" for="wordTermInput">Word</label>
+                    <input 
+                        type="text" 
+                        id="wordTermInput" 
+                        class="md-input" 
+                        placeholder="Enter word to add..."
+                        required
+                        autocomplete="off"
+                    >
+                    <div class="md-text-field__error" id="wordTermError"></div>
+                </div>
+
+                <div class="md-text-field">
+                    <label class="md-text-field__label" for="wordBucketSelect">Bucket (Optional)</label>
+                    <select id="wordBucketSelect" class="md-input">
+                        <option value="">No bucket</option>
+                    </select>
+                </div>
+
+                <div class="lexicon-word-definitions" id="wordDefinitionsContainer">
+                    <!-- Definitions will be loaded here -->
+                </div>
+
+                <div class="lexicon-modal__actions">
+                    <button type="button" class="md-btn md-btn--text" id="cancelAddWord">
+                        Cancel
+                    </button>
+                    <button type="button" class="md-btn md-btn--outlined" id="fetchDefinitionsBtn">
+                        <span class="loading-spinner hidden" id="definitionLoader"></span>
+                        <span id="fetchDefinitionsText">Get Definitions</span>
+                    </button>
+                    <button type="submit" class="md-btn md-btn--filled" id="submitAddWord" disabled>
+                        <span class="loading-spinner hidden" id="addWordLoader"></span>
+                        <span id="addWordText">Add Word</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Bucket Modal -->
+    <div class="lexicon-modal" id="createBucketModal">
+        <div class="lexicon-modal__backdrop"></div>
+        <div class="lexicon-modal__content">
+            <div class="lexicon-modal__header">
+                <h2 class="md-headline-5">Create New Bucket</h2>
+                <button class="lexicon-modal__close" id="closeBucketModal">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            
+            <form class="lexicon-modal__form" id="createBucketForm">
+                <div class="md-text-field">
+                    <label class="md-text-field__label" for="bucketNameInput">Bucket Name</label>
+                    <input 
+                        type="text" 
+                        id="bucketNameInput" 
+                        class="md-input" 
+                        placeholder="Enter bucket name..."
+                        required
+                        maxlength="50"
+                    >
+                    <div class="md-text-field__error" id="bucketNameError"></div>
+                </div>
+
+                <div class="md-text-field">
+                    <label class="md-text-field__label" for="bucketDescInput">Description (Optional)</label>
+                    <textarea 
+                        id="bucketDescInput" 
+                        class="md-input" 
+                        placeholder="Brief description of this bucket..."
+                        rows="3"
+                        maxlength="200"
+                    ></textarea>
+                </div>
+
+                <div class="lexicon-modal__actions">
+                    <button type="button" class="md-btn md-btn--text" id="cancelCreateBucket">
+                        Cancel
+                    </button>
+                    <button type="submit" class="md-btn md-btn--filled" id="submitCreateBucket">
+                        <span class="loading-spinner hidden" id="bucketCreateLoader"></span>
+                        <span id="bucketCreateText">Create Bucket</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div class="lexicon-notifications" id="notificationContainer">
+        <!-- Notifications will be inserted here -->
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>
