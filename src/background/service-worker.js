@@ -219,6 +219,9 @@ class LexiconServiceWorker {
             // Refresh context menus in case buckets have changed
             this.createContextMenus();
 
+            // Notify all open extension pages about the word addition
+            this.broadcastWordAddition(newWord);
+
         } catch (error) {
             console.error('Error adding word from context menu:', error);
             chrome.notifications.create({
@@ -273,6 +276,38 @@ class LexiconServiceWorker {
         }
     }
 
+    async broadcastWordAddition(word) {
+        try {
+            // Use runtime messaging to notify all extension contexts
+            chrome.runtime.sendMessage({
+                action: 'wordAdded',
+                word: word
+            }).catch(() => {
+                // Ignore if no receivers (normal if no extension pages are open)
+            });
+
+        } catch (error) {
+            console.error('Error broadcasting word addition:', error);
+        }
+    }
+
+    async broadcastBucketUpdate() {
+        try {
+            // Update context menus first
+            this.createContextMenus();
+
+            // Use runtime messaging to notify all extension contexts
+            chrome.runtime.sendMessage({
+                action: 'bucketsUpdated'
+            }).catch(() => {
+                // Ignore if no receivers (normal if no extension pages are open)
+            });
+
+        } catch (error) {
+            console.error('Error broadcasting bucket update:', error);
+        }
+    }
+
     handleMessage(message, sender, sendResponse) {
         switch (message.action) {
             case 'addWord':
@@ -283,6 +318,7 @@ class LexiconServiceWorker {
                 break;
             case 'refreshContextMenus':
                 this.createContextMenus();
+                this.broadcastBucketUpdate();
                 sendResponse({ success: true });
                 break;
             case 'addWordFromContext':

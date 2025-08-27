@@ -7415,6 +7415,7 @@ var LexiconOptions = /*#__PURE__*/function () {
     console.log('=== LexiconOptions constructor called ===');
     this.initializeElements();
     this.attachEventListeners();
+    this.setupMessageListeners();
     this.loadInitialData();
     this.setupAutoBackup();
 
@@ -7575,40 +7576,152 @@ var LexiconOptions = /*#__PURE__*/function () {
       console.log('Options event listeners attached');
     }
   }, {
-    key: "loadInitialData",
+    key: "setupMessageListeners",
+    value: function setupMessageListeners() {
+      var _this2 = this;
+      // Listen for messages from service worker
+      chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
+        _this2.handleRuntimeMessage(message, sender, sendResponse);
+      });
+      console.log('Message listeners set up');
+    }
+  }, {
+    key: "handleRuntimeMessage",
+    value: function handleRuntimeMessage(message, sender, sendResponse) {
+      switch (message.action) {
+        case 'wordAdded':
+          this.handleWordAdded(message.word);
+          sendResponse({
+            success: true
+          });
+          break;
+        case 'bucketsUpdated':
+          this.handleBucketsUpdated();
+          sendResponse({
+            success: true
+          });
+          break;
+      }
+    }
+  }, {
+    key: "handleWordAdded",
     value: function () {
-      var _loadInitialData = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+      var _handleWordAdded = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(word) {
         var _t;
         return _regenerator().w(function (_context) {
           while (1) switch (_context.p = _context.n) {
             case 0:
               _context.p = 0;
-              console.log('=== loadInitialData() called ===');
-              console.log('dbService available:', !!_core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"]);
-              console.log('Loading stats...');
+              console.log('Word added via context menu:', word);
+
+              // Refresh stats
               _context.n = 1;
               return this.loadStats();
             case 1:
-              console.log('Loading tab counts...');
               _context.n = 2;
               return this.loadTabCounts();
             case 2:
-              console.log('Checking for search term from context menu...');
+              if (!(this.currentTab === 'words')) {
+                _context.n = 3;
+                break;
+              }
               _context.n = 3;
-              return this.handleContextMenuSearch();
+              return this.loadWordsTab();
             case 3:
-              console.log('Initial data loaded successfully');
+              // Show a subtle notification
+              this.showNotification("\"".concat(word.term, "\" added via context menu!"), 'success');
               _context.n = 5;
               break;
             case 4:
               _context.p = 4;
               _t = _context.v;
-              console.error('Error loading initial data:', _t);
-              console.error('Error details:', _t.stack);
+              console.error('Error handling word addition:', _t);
             case 5:
               return _context.a(2);
           }
         }, _callee, this, [[0, 4]]);
+      }));
+      function handleWordAdded(_x) {
+        return _handleWordAdded.apply(this, arguments);
+      }
+      return handleWordAdded;
+    }()
+  }, {
+    key: "handleBucketsUpdated",
+    value: function () {
+      var _handleBucketsUpdated = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
+        var _t2;
+        return _regenerator().w(function (_context2) {
+          while (1) switch (_context2.p = _context2.n) {
+            case 0:
+              _context2.p = 0;
+              console.log('Buckets updated');
+
+              // Refresh stats and tab counts
+              _context2.n = 1;
+              return this.loadStats();
+            case 1:
+              _context2.n = 2;
+              return this.loadTabCounts();
+            case 2:
+              if (!(this.currentTab === 'categories')) {
+                _context2.n = 3;
+                break;
+              }
+              _context2.n = 3;
+              return this.loadBucketsTab();
+            case 3:
+              _context2.n = 5;
+              break;
+            case 4:
+              _context2.p = 4;
+              _t2 = _context2.v;
+              console.error('Error handling bucket updates:', _t2);
+            case 5:
+              return _context2.a(2);
+          }
+        }, _callee2, this, [[0, 4]]);
+      }));
+      function handleBucketsUpdated() {
+        return _handleBucketsUpdated.apply(this, arguments);
+      }
+      return handleBucketsUpdated;
+    }()
+  }, {
+    key: "loadInitialData",
+    value: function () {
+      var _loadInitialData = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
+        var _t3;
+        return _regenerator().w(function (_context3) {
+          while (1) switch (_context3.p = _context3.n) {
+            case 0:
+              _context3.p = 0;
+              console.log('=== loadInitialData() called ===');
+              console.log('dbService available:', !!_core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"]);
+              console.log('Loading stats...');
+              _context3.n = 1;
+              return this.loadStats();
+            case 1:
+              console.log('Loading tab counts...');
+              _context3.n = 2;
+              return this.loadTabCounts();
+            case 2:
+              console.log('Checking for search term from context menu...');
+              _context3.n = 3;
+              return this.handleContextMenuSearch();
+            case 3:
+              console.log('Initial data loaded successfully');
+              _context3.n = 5;
+              break;
+            case 4:
+              _context3.p = 4;
+              _t3 = _context3.v;
+              console.error('Error loading initial data:', _t3);
+              console.error('Error details:', _t3.stack);
+            case 5:
+              return _context3.a(2);
+          }
+        }, _callee3, this, [[0, 4]]);
       }));
       function loadInitialData() {
         return _loadInitialData.apply(this, arguments);
@@ -7618,24 +7731,24 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "loadStats",
     value: function () {
-      var _loadStats = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
-        var words, buckets, totalWordsCount, reviewedCount, reviewPercentage, weekAgo, weeklyCount, _t2;
-        return _regenerator().w(function (_context2) {
-          while (1) switch (_context2.p = _context2.n) {
+      var _loadStats = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
+        var words, buckets, totalWordsCount, reviewedCount, reviewPercentage, weekAgo, weeklyCount, _t4;
+        return _regenerator().w(function (_context4) {
+          while (1) switch (_context4.p = _context4.n) {
             case 0:
-              _context2.p = 0;
+              _context4.p = 0;
               console.log('loadStats: Fetching words...');
-              _context2.n = 1;
+              _context4.n = 1;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getAllWords();
             case 1:
-              words = _context2.v;
+              words = _context4.v;
               console.log('loadStats: Words result:', words);
               console.log('loadStats: Words count:', words ? words.length : 'null/undefined');
               console.log('loadStats: Fetching buckets...');
-              _context2.n = 2;
+              _context4.n = 2;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getAllBuckets();
             case 2:
-              buckets = _context2.v;
+              buckets = _context4.v;
               console.log('loadStats: Buckets result:', buckets);
               console.log('loadStats: Buckets count:', buckets ? buckets.length : 'null/undefined');
               totalWordsCount = words.length;
@@ -7653,16 +7766,16 @@ var LexiconOptions = /*#__PURE__*/function () {
               if (this.reviewProgress) this.reviewProgress.textContent = "".concat(reviewPercentage, "% complete");
               if (this.totalBuckets) this.totalBuckets.textContent = buckets.length;
               if (this.weeklyWords) this.weeklyWords.textContent = weeklyCount;
-              _context2.n = 4;
+              _context4.n = 4;
               break;
             case 3:
-              _context2.p = 3;
-              _t2 = _context2.v;
-              console.error('Error loading stats:', _t2);
+              _context4.p = 3;
+              _t4 = _context4.v;
+              console.error('Error loading stats:', _t4);
             case 4:
-              return _context2.a(2);
+              return _context4.a(2);
           }
-        }, _callee2, this, [[0, 3]]);
+        }, _callee4, this, [[0, 3]]);
       }));
       function loadStats() {
         return _loadStats.apply(this, arguments);
@@ -7672,23 +7785,23 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "loadTabCounts",
     value: function () {
-      var _loadTabCounts = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
-        var _this2 = this;
-        var words, buckets, dueForReview, totalSentences, _t3;
-        return _regenerator().w(function (_context3) {
-          while (1) switch (_context3.p = _context3.n) {
+      var _loadTabCounts = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5() {
+        var _this3 = this;
+        var words, buckets, dueForReview, totalSentences, _t5;
+        return _regenerator().w(function (_context5) {
+          while (1) switch (_context5.p = _context5.n) {
             case 0:
-              _context3.p = 0;
-              _context3.n = 1;
+              _context5.p = 0;
+              _context5.n = 1;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getAllWords();
             case 1:
-              words = _context3.v;
-              _context3.n = 2;
+              words = _context5.v;
+              _context5.n = 2;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getAllBuckets();
             case 2:
-              buckets = _context3.v;
+              buckets = _context5.v;
               dueForReview = words.filter(function (word) {
-                return _this2.isDueForReview(word);
+                return _this3.isDueForReview(word);
               }).length; // Count generated sentences (assuming sentences are stored with words or separately)
               totalSentences = words.reduce(function (count, word) {
                 return count + (word.sentences ? word.sentences.length : 0);
@@ -7697,16 +7810,16 @@ var LexiconOptions = /*#__PURE__*/function () {
               if (this.categoriesTabCount) this.categoriesTabCount.textContent = buckets.length;
               if (this.reviewTabCount) this.reviewTabCount.textContent = dueForReview;
               if (this.sentencesTabCount) this.sentencesTabCount.textContent = totalSentences;
-              _context3.n = 4;
+              _context5.n = 4;
               break;
             case 3:
-              _context3.p = 3;
-              _t3 = _context3.v;
-              console.error('Error loading tab counts:', _t3);
+              _context5.p = 3;
+              _t5 = _context5.v;
+              console.error('Error loading tab counts:', _t5);
             case 4:
-              return _context3.a(2);
+              return _context5.a(2);
           }
-        }, _callee3, this, [[0, 3]]);
+        }, _callee5, this, [[0, 3]]);
       }));
       function loadTabCounts() {
         return _loadTabCounts.apply(this, arguments);
@@ -7752,23 +7865,23 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "loadSentencesTab",
     value: function () {
-      var _loadSentencesTab = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
-        var words, sentencesGrid, emptyState, allSentences, _t4;
-        return _regenerator().w(function (_context4) {
-          while (1) switch (_context4.p = _context4.n) {
+      var _loadSentencesTab = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6() {
+        var words, sentencesGrid, emptyState, allSentences, _t6;
+        return _regenerator().w(function (_context6) {
+          while (1) switch (_context6.p = _context6.n) {
             case 0:
-              _context4.p = 0;
-              _context4.n = 1;
+              _context6.p = 0;
+              _context6.n = 1;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getAllWords();
             case 1:
-              words = _context4.v;
+              words = _context6.v;
               sentencesGrid = document.getElementById('sentencesGrid');
               emptyState = document.getElementById('sentencesEmptyState');
               if (sentencesGrid) {
-                _context4.n = 2;
+                _context6.n = 2;
                 break;
               }
-              return _context4.a(2);
+              return _context6.a(2);
             case 2:
               // Collect all sentences from words
               allSentences = [];
@@ -7784,12 +7897,12 @@ var LexiconOptions = /*#__PURE__*/function () {
                 }
               });
               if (!(allSentences.length === 0)) {
-                _context4.n = 3;
+                _context6.n = 3;
                 break;
               }
               sentencesGrid.innerHTML = '';
               emptyState === null || emptyState === void 0 || emptyState.classList.remove('hidden');
-              return _context4.a(2);
+              return _context6.a(2);
             case 3:
               emptyState === null || emptyState === void 0 || emptyState.classList.add('hidden');
 
@@ -7797,16 +7910,16 @@ var LexiconOptions = /*#__PURE__*/function () {
               sentencesGrid.innerHTML = allSentences.map(function (item) {
                 return "\n                <div class=\"lexicon-sentence-card\">\n                    <div class=\"lexicon-sentence-header\">\n                        <span class=\"lexicon-sentence-word\">".concat(item.word, "</span>\n                        ").concat(item.bucket ? "<span class=\"lexicon-sentence-bucket\">".concat(item.bucket, "</span>") : '', "\n                    </div>\n                    <div class=\"lexicon-sentence-text\">\"").concat(item.sentence, "\"</div>\n                </div>\n            ");
               }).join('');
-              _context4.n = 5;
+              _context6.n = 5;
               break;
             case 4:
-              _context4.p = 4;
-              _t4 = _context4.v;
-              console.error('Error loading sentences:', _t4);
+              _context6.p = 4;
+              _t6 = _context6.v;
+              console.error('Error loading sentences:', _t6);
             case 5:
-              return _context4.a(2);
+              return _context6.a(2);
           }
-        }, _callee4, null, [[0, 4]]);
+        }, _callee6, null, [[0, 4]]);
       }));
       function loadSentencesTab() {
         return _loadSentencesTab.apply(this, arguments);
@@ -7816,49 +7929,49 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "loadWordsTab",
     value: function () {
-      var _loadWordsTab = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5() {
-        var words, _t5;
-        return _regenerator().w(function (_context5) {
-          while (1) switch (_context5.p = _context5.n) {
+      var _loadWordsTab = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7() {
+        var words, _t7;
+        return _regenerator().w(function (_context7) {
+          while (1) switch (_context7.p = _context7.n) {
             case 0:
-              _context5.p = 0;
+              _context7.p = 0;
               console.log('=== loadWordsTab() called ===');
               this.showLoading(true);
               console.log('Fetching words from database...');
-              _context5.n = 1;
+              _context7.n = 1;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getAllWords();
             case 1:
-              words = _context5.v;
+              words = _context7.v;
               console.log('Words fetched from DB:', words);
               console.log('Number of words:', words ? words.length : 'null/undefined');
               console.log('Loading buckets for filter...');
-              _context5.n = 2;
+              _context7.n = 2;
               return this.loadBucketsForFilter();
             case 2:
               console.log('Calling displayWords...');
-              _context5.n = 3;
+              _context7.n = 3;
               return this.displayWords(words);
             case 3:
               console.log('Updating word counts...');
               this.updateWordCounts(words);
               console.log('=== loadWordsTab() completed successfully ===');
-              _context5.n = 5;
+              _context7.n = 5;
               break;
             case 4:
-              _context5.p = 4;
-              _t5 = _context5.v;
-              console.error('Error loading words:', _t5);
-              console.error('Error stack:', _t5.stack);
+              _context7.p = 4;
+              _t7 = _context7.v;
+              console.error('Error loading words:', _t7);
+              console.error('Error stack:', _t7.stack);
               this.showError('Failed to load words');
             case 5:
-              _context5.p = 5;
+              _context7.p = 5;
               console.log('Setting loading to false...');
               this.showLoading(false);
-              return _context5.f(5);
+              return _context7.f(5);
             case 6:
-              return _context5.a(2);
+              return _context7.a(2);
           }
-        }, _callee5, this, [[0, 4, 5, 6]]);
+        }, _callee7, this, [[0, 4, 5, 6]]);
       }));
       function loadWordsTab() {
         return _loadWordsTab.apply(this, arguments);
@@ -7868,17 +7981,17 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "loadBucketsForFilter",
     value: function () {
-      var _loadBucketsForFilter = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6() {
-        var _this3 = this;
-        var buckets, _t6;
-        return _regenerator().w(function (_context6) {
-          while (1) switch (_context6.p = _context6.n) {
+      var _loadBucketsForFilter = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8() {
+        var _this4 = this;
+        var buckets, _t8;
+        return _regenerator().w(function (_context8) {
+          while (1) switch (_context8.p = _context8.n) {
             case 0:
-              _context6.p = 0;
-              _context6.n = 1;
+              _context8.p = 0;
+              _context8.n = 1;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getAllBuckets();
             case 1:
-              buckets = _context6.v;
+              buckets = _context8.v;
               if (this.categoryFilter) {
                 // Clear existing options except the first one
                 while (this.categoryFilter.children.length > 1) {
@@ -7890,7 +8003,7 @@ var LexiconOptions = /*#__PURE__*/function () {
                   var option = document.createElement('option');
                   option.value = bucket.id;
                   option.textContent = bucket.name;
-                  _this3.categoryFilter.appendChild(option);
+                  _this4.categoryFilter.appendChild(option);
                 });
               }
 
@@ -7906,19 +8019,19 @@ var LexiconOptions = /*#__PURE__*/function () {
                   var option = document.createElement('option');
                   option.value = bucket.id;
                   option.textContent = bucket.name;
-                  _this3.quickBucketSelect.appendChild(option);
+                  _this4.quickBucketSelect.appendChild(option);
                 });
               }
-              _context6.n = 3;
+              _context8.n = 3;
               break;
             case 2:
-              _context6.p = 2;
-              _t6 = _context6.v;
-              console.error('Error loading buckets for filter:', _t6);
+              _context8.p = 2;
+              _t8 = _context8.v;
+              console.error('Error loading buckets for filter:', _t8);
             case 3:
-              return _context6.a(2);
+              return _context8.a(2);
           }
-        }, _callee6, this, [[0, 2]]);
+        }, _callee8, this, [[0, 2]]);
       }));
       function loadBucketsForFilter() {
         return _loadBucketsForFilter.apply(this, arguments);
@@ -7928,39 +8041,39 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "displayWords",
     value: function () {
-      var _displayWords = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7(words) {
+      var _displayWords = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee9(words) {
         var _this$emptyState2,
-          _this4 = this;
+          _this5 = this;
         var _this$emptyState, buckets, bucketMap, wordsWithBucketNames;
-        return _regenerator().w(function (_context7) {
-          while (1) switch (_context7.n) {
+        return _regenerator().w(function (_context9) {
+          while (1) switch (_context9.n) {
             case 0:
               console.log('displayWords called with:', words.length, 'words');
               console.log('wordsGrid element:', this.wordsGrid);
               if (this.wordsGrid) {
-                _context7.n = 1;
+                _context9.n = 1;
                 break;
               }
               console.error('wordsGrid element not found');
-              return _context7.a(2);
+              return _context9.a(2);
             case 1:
               if (!(words.length === 0)) {
-                _context7.n = 2;
+                _context9.n = 2;
                 break;
               }
               console.log('No words to display, showing empty state');
               this.wordsGrid.innerHTML = '';
               (_this$emptyState = this.emptyState) === null || _this$emptyState === void 0 || _this$emptyState.classList.remove('hidden');
-              return _context7.a(2);
+              return _context9.a(2);
             case 2:
               (_this$emptyState2 = this.emptyState) === null || _this$emptyState2 === void 0 || _this$emptyState2.classList.add('hidden');
               console.log('Creating word pills...');
 
               // Get buckets for name resolution
-              _context7.n = 3;
+              _context9.n = 3;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getAllBuckets();
             case 3:
-              buckets = _context7.v;
+              buckets = _context9.v;
               bucketMap = new Map(buckets.map(function (bucket) {
                 return [bucket.id, bucket.name];
               })); // Add bucket names to words
@@ -7970,7 +8083,7 @@ var LexiconOptions = /*#__PURE__*/function () {
                 });
               }); // Create word pills
               this.wordsGrid.innerHTML = wordsWithBucketNames.map(function (word) {
-                return _this4.createWordPill(word);
+                return _this5.createWordPill(word);
               }).join('');
 
               // Add click event listeners to word pills
@@ -7979,7 +8092,7 @@ var LexiconOptions = /*#__PURE__*/function () {
 
                 // Click to expand definition
                 pill.addEventListener('click', function () {
-                  _this4.toggleWordDefinition(pill);
+                  _this5.toggleWordDefinition(pill);
                 });
 
                 // Delete button event
@@ -7987,17 +8100,17 @@ var LexiconOptions = /*#__PURE__*/function () {
                 if (deleteBtn) {
                   deleteBtn.addEventListener('click', function (e) {
                     e.stopPropagation();
-                    _this4.deleteWord(wordId);
+                    _this5.deleteWord(wordId);
                   });
                 }
               });
               console.log('Word pills created and event listeners attached');
             case 4:
-              return _context7.a(2);
+              return _context9.a(2);
           }
-        }, _callee7, this);
+        }, _callee9, this);
       }));
-      function displayWords(_x) {
+      function displayWords(_x2) {
         return _displayWords.apply(this, arguments);
       }
       return displayWords;
@@ -8049,42 +8162,42 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "deleteWord",
     value: function () {
-      var _deleteWord = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8(wordId) {
-        var confirmed, _t7;
-        return _regenerator().w(function (_context8) {
-          while (1) switch (_context8.p = _context8.n) {
+      var _deleteWord = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0(wordId) {
+        var confirmed, _t9;
+        return _regenerator().w(function (_context0) {
+          while (1) switch (_context0.p = _context0.n) {
             case 0:
-              _context8.p = 0;
+              _context0.p = 0;
               confirmed = confirm('Are you sure you want to delete this word?');
               if (confirmed) {
-                _context8.n = 1;
+                _context0.n = 1;
                 break;
               }
-              return _context8.a(2);
+              return _context0.a(2);
             case 1:
-              _context8.n = 2;
+              _context0.n = 2;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].deleteWord(parseInt(wordId));
             case 2:
               this.showNotification('Word deleted successfully', 'success');
 
               // Reload data
-              _context8.n = 3;
+              _context0.n = 3;
               return this.loadInitialData();
             case 3:
               this.loadWordsTab();
-              _context8.n = 5;
+              _context0.n = 5;
               break;
             case 4:
-              _context8.p = 4;
-              _t7 = _context8.v;
-              console.error('Error deleting word:', _t7);
+              _context0.p = 4;
+              _t9 = _context0.v;
+              console.error('Error deleting word:', _t9);
               this.showNotification('Failed to delete word', 'error');
             case 5:
-              return _context8.a(2);
+              return _context0.a(2);
           }
-        }, _callee8, this, [[0, 4]]);
+        }, _callee0, this, [[0, 4]]);
       }));
-      function deleteWord(_x2) {
+      function deleteWord(_x3) {
         return _deleteWord.apply(this, arguments);
       }
       return deleteWord;
@@ -8092,7 +8205,7 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "updateWordCounts",
     value: function updateWordCounts(words) {
-      var _this5 = this;
+      var _this6 = this;
       var total = words.length;
       var recent = words.filter(function (word) {
         var daysSinceAdded = Math.floor((Date.now() - new Date(word.dateAdded)) / (1000 * 60 * 60 * 24));
@@ -8102,7 +8215,7 @@ var LexiconOptions = /*#__PURE__*/function () {
         return word.isBookmarked;
       }).length;
       var needReview = words.filter(function (word) {
-        return _this5.isDueForReview(word);
+        return _this6.isDueForReview(word);
       }).length;
       if (document.getElementById('allCount')) document.getElementById('allCount').textContent = total;
       if (document.getElementById('recentCount')) document.getElementById('recentCount').textContent = recent;
@@ -8136,34 +8249,34 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "handleQuickAddWord",
     value: function () {
-      var _handleQuickAddWord = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee9() {
-        var word, _this$quickBucketSele, normalizedWord, definition, wordData, addedWord, _t8, _t9;
-        return _regenerator().w(function (_context9) {
-          while (1) switch (_context9.p = _context9.n) {
+      var _handleQuickAddWord = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee1() {
+        var word, _this$quickBucketSele, normalizedWord, definition, wordData, addedWord, _t0, _t1;
+        return _regenerator().w(function (_context1) {
+          while (1) switch (_context1.p = _context1.n) {
             case 0:
               console.log('=== handleQuickAddWord called ===');
               if (!(!this.quickAddWordInput || !this.quickAddWordBtn)) {
-                _context9.n = 1;
+                _context1.n = 1;
                 break;
               }
               console.error('Quick add word elements not found');
-              return _context9.a(2);
+              return _context1.a(2);
             case 1:
               if (!this.isAddingWord) {
-                _context9.n = 2;
+                _context1.n = 2;
                 break;
               }
               console.log('Word addition already in progress, ignoring duplicate call');
               console.log('Current flag state:', this.isAddingWord);
-              return _context9.a(2);
+              return _context1.a(2);
             case 2:
               word = this.quickAddWordInput.value.trim();
               if (word) {
-                _context9.n = 3;
+                _context1.n = 3;
                 break;
               }
               console.log('No word entered');
-              return _context9.a(2);
+              return _context1.a(2);
             case 3:
               console.log("Attempting to add word: \"".concat(word, "\""));
 
@@ -8172,19 +8285,19 @@ var LexiconOptions = /*#__PURE__*/function () {
               this.quickAddWordBtn.disabled = true;
               this.quickAddWordBtn.textContent = 'Adding...';
               this.quickAddWordInput.blur(); // Remove focus to prevent Enter key issues
-              _context9.p = 4;
+              _context1.p = 4;
               console.log('=== WORD ADDITION PROCESS STARTED ===');
               console.log('Processing word...');
               normalizedWord = word.toLowerCase().trim();
               console.log('Normalized word:', normalizedWord);
               console.log('Fetching definition from dictionary API...');
               // Fetch definition from dictionary API
-              _context9.n = 5;
+              _context1.n = 5;
               return _core_services_DictionaryService_js__WEBPACK_IMPORTED_MODULE_1__["default"].fetchDefinition(word);
             case 5:
-              definition = _context9.v;
+              definition = _context1.v;
               if (definition) {
-                _context9.n = 6;
+                _context1.n = 6;
                 break;
               }
               throw new Error('Word not found in dictionary. Please check spelling.');
@@ -8204,10 +8317,10 @@ var LexiconOptions = /*#__PURE__*/function () {
               console.log('Final word data being added:', wordData);
 
               // Add word to database
-              _context9.n = 7;
+              _context1.n = 7;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].addWord(wordData);
             case 7:
-              addedWord = _context9.v;
+              addedWord = _context1.v;
               console.log('Word added to database successfully:', addedWord);
 
               // Clear input
@@ -8220,43 +8333,43 @@ var LexiconOptions = /*#__PURE__*/function () {
               console.log('Success notification shown');
               console.log('Reloading data...');
               // Reload data
-              _context9.p = 8;
-              _context9.n = 9;
+              _context1.p = 8;
+              _context1.n = 9;
               return this.loadInitialData();
             case 9:
               this.loadWordsTab();
               console.log('Data reloaded successfully');
-              _context9.n = 11;
+              _context1.n = 11;
               break;
             case 10:
-              _context9.p = 10;
-              _t8 = _context9.v;
-              console.error('Error reloading data after word addition:', _t8);
+              _context1.p = 10;
+              _t0 = _context1.v;
+              console.error('Error reloading data after word addition:', _t0);
               // Don't show error notification since word was added successfully
             case 11:
-              _context9.n = 13;
+              _context1.n = 13;
               break;
             case 12:
-              _context9.p = 12;
-              _t9 = _context9.v;
+              _context1.p = 12;
+              _t1 = _context1.v;
               console.error('=== ERROR IN WORD ADDITION ===');
-              console.error('Error details:', _t9);
-              console.error('Error message:', _t9.message);
+              console.error('Error details:', _t1);
+              console.error('Error message:', _t1.message);
               console.log('Showing error notification');
-              this.showNotification(_t9.message || 'Failed to add word. Please try again.', 'error');
+              this.showNotification(_t1.message || 'Failed to add word. Please try again.', 'error');
             case 13:
-              _context9.p = 13;
+              _context1.p = 13;
               console.log('=== WORD ADDITION PROCESS FINISHED ===');
               // Reset flag and re-enable button
               this.isAddingWord = false;
               this.quickAddWordBtn.disabled = false;
               this.quickAddWordBtn.textContent = 'Add';
               console.log('Button re-enabled and flag reset');
-              return _context9.f(13);
+              return _context1.f(13);
             case 14:
-              return _context9.a(2);
+              return _context1.a(2);
           }
-        }, _callee9, this, [[8, 10], [4, 12, 13, 14]]);
+        }, _callee1, this, [[8, 10], [4, 12, 13, 14]]);
       }));
       function handleQuickAddWord() {
         return _handleQuickAddWord.apply(this, arguments);
@@ -8289,16 +8402,16 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "filterWords",
     value: function () {
-      var _filterWords = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0() {
-        var allWords, filteredWords, searchTerm, bucketId, _t0;
-        return _regenerator().w(function (_context0) {
-          while (1) switch (_context0.p = _context0.n) {
+      var _filterWords = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee10() {
+        var allWords, filteredWords, searchTerm, bucketId, _t10;
+        return _regenerator().w(function (_context10) {
+          while (1) switch (_context10.p = _context10.n) {
             case 0:
-              _context0.p = 0;
-              _context0.n = 1;
+              _context10.p = 0;
+              _context10.n = 1;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getAllWords();
             case 1:
-              allWords = _context0.v;
+              allWords = _context10.v;
               filteredWords = allWords; // Apply search filter
               if (this.searchInput && this.searchInput.value.trim()) {
                 searchTerm = this.searchInput.value.toLowerCase().trim();
@@ -8316,19 +8429,19 @@ var LexiconOptions = /*#__PURE__*/function () {
                   return word.bucket === bucketId;
                 });
               }
-              _context0.n = 2;
+              _context10.n = 2;
               return this.displayWords(filteredWords);
             case 2:
-              _context0.n = 4;
+              _context10.n = 4;
               break;
             case 3:
-              _context0.p = 3;
-              _t0 = _context0.v;
-              console.error('Error filtering words:', _t0);
+              _context10.p = 3;
+              _t10 = _context10.v;
+              console.error('Error filtering words:', _t10);
             case 4:
-              return _context0.a(2);
+              return _context10.a(2);
           }
-        }, _callee0, this, [[0, 3]]);
+        }, _callee10, this, [[0, 3]]);
       }));
       function filterWords() {
         return _filterWords.apply(this, arguments);
@@ -8345,33 +8458,33 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "loadBucketsTab",
     value: function () {
-      var _loadBucketsTab = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee1() {
-        var _this6 = this;
-        var buckets, _t1;
-        return _regenerator().w(function (_context1) {
-          while (1) switch (_context1.p = _context1.n) {
+      var _loadBucketsTab = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee11() {
+        var _this7 = this;
+        var buckets, _t11;
+        return _regenerator().w(function (_context11) {
+          while (1) switch (_context11.p = _context11.n) {
             case 0:
-              _context1.p = 0;
-              _context1.n = 1;
+              _context11.p = 0;
+              _context11.n = 1;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getAllBuckets();
             case 1:
-              buckets = _context1.v;
+              buckets = _context11.v;
               if (this.categoriesGrid) {
-                _context1.n = 2;
+                _context11.n = 2;
                 break;
               }
-              return _context1.a(2);
+              return _context11.a(2);
             case 2:
               if (!(buckets.length === 0)) {
-                _context1.n = 3;
+                _context11.n = 3;
                 break;
               }
               this.categoriesGrid.innerHTML = "\n                    <div class=\"lexicon-empty-state\">\n                        <span class=\"material-icons\">folder</span>\n                        <h3 class=\"md-headline-6\">No buckets created yet</h3>\n                        <p class=\"md-body-2\">Create your first bucket to organize your vocabulary.</p>\n                    </div>\n                ";
-              return _context1.a(2);
+              return _context11.a(2);
             case 3:
               // Display buckets
               this.categoriesGrid.innerHTML = buckets.map(function (bucket) {
-                return "\n                <div class=\"lexicon-bucket-card\" data-bucket-id=\"".concat(bucket.id, "\">\n                    <div class=\"lexicon-bucket-header\">\n                        <h4 class=\"lexicon-bucket-name\">").concat(bucket.name, "</h4>\n                        <div class=\"lexicon-bucket-actions\">\n                            <button class=\"lexicon-bucket-edit\" data-bucket-id=\"").concat(bucket.id, "\" title=\"Edit bucket\">\n                                <span class=\"material-icons\">edit</span>\n                            </button>\n                            <button class=\"lexicon-bucket-delete\" data-bucket-id=\"").concat(bucket.id, "\" title=\"Delete bucket\">\n                                <span class=\"material-icons\">delete</span>\n                            </button>\n                        </div>\n                    </div>\n                    ").concat(bucket.description ? "<p class=\"lexicon-bucket-desc\">".concat(bucket.description, "</p>") : '', "\n                    <div class=\"lexicon-bucket-stats\">\n                        <span class=\"lexicon-bucket-count\" id=\"bucket-count-").concat(bucket.id, "\">Loading...</span>\n                        <span class=\"lexicon-bucket-date\">Created ").concat(_this6.formatDate(bucket.createdAt), "</span>\n                    </div>\n                </div>\n            ");
+                return "\n                <div class=\"lexicon-bucket-card\" data-bucket-id=\"".concat(bucket.id, "\">\n                    <div class=\"lexicon-bucket-header\">\n                        <h4 class=\"lexicon-bucket-name\">").concat(bucket.name, "</h4>\n                        <div class=\"lexicon-bucket-actions\">\n                            <button class=\"lexicon-bucket-edit\" data-bucket-id=\"").concat(bucket.id, "\" title=\"Edit bucket\">\n                                <span class=\"material-icons\">edit</span>\n                            </button>\n                            <button class=\"lexicon-bucket-delete\" data-bucket-id=\"").concat(bucket.id, "\" title=\"Delete bucket\">\n                                <span class=\"material-icons\">delete</span>\n                            </button>\n                        </div>\n                    </div>\n                    ").concat(bucket.description ? "<p class=\"lexicon-bucket-desc\">".concat(bucket.description, "</p>") : '', "\n                    <div class=\"lexicon-bucket-stats\">\n                        <span class=\"lexicon-bucket-count\" id=\"bucket-count-").concat(bucket.id, "\">Loading...</span>\n                        <span class=\"lexicon-bucket-date\">Created ").concat(_this7.formatDate(bucket.createdAt), "</span>\n                    </div>\n                </div>\n            ");
               }).join('');
 
               // Load word counts for each bucket
@@ -8382,14 +8495,14 @@ var LexiconOptions = /*#__PURE__*/function () {
                 btn.addEventListener('click', function (e) {
                   e.stopPropagation();
                   var bucketId = parseInt(btn.dataset.bucketId);
-                  _this6.editBucket(bucketId);
+                  _this7.editBucket(bucketId);
                 });
               });
               this.categoriesGrid.querySelectorAll('.lexicon-bucket-delete').forEach(function (btn) {
                 btn.addEventListener('click', function (e) {
                   e.stopPropagation();
                   var bucketId = parseInt(btn.dataset.bucketId);
-                  _this6.deleteBucket(bucketId);
+                  _this7.deleteBucket(bucketId);
                 });
               });
 
@@ -8401,19 +8514,19 @@ var LexiconOptions = /*#__PURE__*/function () {
                     return;
                   }
                   var bucketId = parseInt(card.dataset.bucketId);
-                  _this6.showBucketWords(bucketId);
+                  _this7.showBucketWords(bucketId);
                 });
               });
-              _context1.n = 5;
+              _context11.n = 5;
               break;
             case 4:
-              _context1.p = 4;
-              _t1 = _context1.v;
-              console.error('Error loading buckets:', _t1);
+              _context11.p = 4;
+              _t11 = _context11.v;
+              console.error('Error loading buckets:', _t11);
             case 5:
-              return _context1.a(2);
+              return _context11.a(2);
           }
-        }, _callee1, this, [[0, 4]]);
+        }, _callee11, this, [[0, 4]]);
       }));
       function loadBucketsTab() {
         return _loadBucketsTab.apply(this, arguments);
@@ -8423,53 +8536,53 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "showBucketWords",
     value: function () {
-      var _showBucketWords = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee10(bucketId) {
-        var _this7 = this;
-        var bucket, words, wordsHeader, originalText, backBtn, _t10;
-        return _regenerator().w(function (_context10) {
-          while (1) switch (_context10.p = _context10.n) {
+      var _showBucketWords = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee12(bucketId) {
+        var _this8 = this;
+        var bucket, words, wordsHeader, originalText, backBtn, _t12;
+        return _regenerator().w(function (_context12) {
+          while (1) switch (_context12.p = _context12.n) {
             case 0:
-              _context10.p = 0;
+              _context12.p = 0;
               // Switch to words tab first
               this.switchTab('words');
 
               // Get the bucket and words
-              _context10.n = 1;
+              _context12.n = 1;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getBucket(bucketId);
             case 1:
-              bucket = _context10.v;
-              _context10.n = 2;
+              bucket = _context12.v;
+              _context12.n = 2;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getWordsByBucket(bucketId);
             case 2:
-              words = _context10.v;
+              words = _context12.v;
               if (this.wordsGrid) {
-                _context10.n = 3;
+                _context12.n = 3;
                 break;
               }
-              return _context10.a(2);
+              return _context12.a(2);
             case 3:
               if (!(words.length === 0)) {
-                _context10.n = 4;
+                _context12.n = 4;
                 break;
               }
               this.wordsGrid.innerHTML = "\n                    <div class=\"lexicon-empty-state\">\n                        <span class=\"material-icons\">folder_open</span>\n                        <h3 class=\"md-headline-6\">No words in \"".concat(bucket.name, "\" yet</h3>\n                        <p class=\"md-body-2\">Add words to this bucket to see them here.</p>\n                        <button class=\"lexicon-btn lexicon-btn--primary\" onclick=\"this.closest('.lexicon-empty-state').nextElementSibling?.querySelector('#quickAddWordInput')?.focus()\">\n                            Add First Word\n                        </button>\n                    </div>\n                ");
-              return _context10.a(2);
+              return _context12.a(2);
             case 4:
               // Create pills for bucket words
               this.wordsGrid.innerHTML = words.map(function (word) {
-                return _this7.createWordPill(word);
+                return _this8.createWordPill(word);
               }).join('');
 
               // Add event listeners for the word pills
               this.wordsGrid.querySelectorAll('.lexicon-word-pill').forEach(function (pill) {
                 pill.addEventListener('click', function () {
-                  return _this7.toggleWordDefinition(pill);
+                  return _this8.toggleWordDefinition(pill);
                 });
                 var deleteBtn = pill.querySelector('.lexicon-pill-delete');
                 if (deleteBtn) {
                   deleteBtn.addEventListener('click', function (e) {
                     e.stopPropagation();
-                    _this7.deleteWord(parseInt(pill.dataset.wordId));
+                    _this8.deleteWord(parseInt(pill.dataset.wordId));
                   });
                 }
               });
@@ -8484,26 +8597,26 @@ var LexiconOptions = /*#__PURE__*/function () {
                 backBtn = wordsHeader.querySelector('.lexicon-back-btn');
                 if (backBtn) {
                   backBtn.addEventListener('click', function () {
-                    return _this7.showAllWords();
+                    return _this8.showAllWords();
                   });
                 }
               }
 
               // Show notification
               this.showNotification("Showing ".concat(words.length, " words from \"").concat(bucket.name, "\""), 'info');
-              _context10.n = 6;
+              _context12.n = 6;
               break;
             case 5:
-              _context10.p = 5;
-              _t10 = _context10.v;
-              console.error('Error showing bucket words:', _t10);
+              _context12.p = 5;
+              _t12 = _context12.v;
+              console.error('Error showing bucket words:', _t12);
               this.showNotification('Failed to load bucket words', 'error');
             case 6:
-              return _context10.a(2);
+              return _context12.a(2);
           }
-        }, _callee10, this, [[0, 5]]);
+        }, _callee12, this, [[0, 5]]);
       }));
-      function showBucketWords(_x3) {
+      function showBucketWords(_x4) {
         return _showBucketWords.apply(this, arguments);
       }
       return showBucketWords;
@@ -8511,10 +8624,10 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "showAllWords",
     value: function () {
-      var _showAllWords = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee11() {
+      var _showAllWords = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee13() {
         var wordsHeader;
-        return _regenerator().w(function (_context11) {
-          while (1) switch (_context11.n) {
+        return _regenerator().w(function (_context13) {
+          while (1) switch (_context13.n) {
             case 0:
               try {
                 // Switch to words tab if not already active
@@ -8536,9 +8649,9 @@ var LexiconOptions = /*#__PURE__*/function () {
                 this.showNotification('Failed to load all words', 'error');
               }
             case 1:
-              return _context11.a(2);
+              return _context13.a(2);
           }
-        }, _callee11, this);
+        }, _callee13, this);
       }));
       function showAllWords() {
         return _showAllWords.apply(this, arguments);
@@ -8548,55 +8661,55 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "loadBucketCounts",
     value: function () {
-      var _loadBucketCounts = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee12(buckets) {
-        var _iterator, _step, bucket, words, countElement, _t11, _t12;
-        return _regenerator().w(function (_context12) {
-          while (1) switch (_context12.p = _context12.n) {
+      var _loadBucketCounts = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee14(buckets) {
+        var _iterator, _step, bucket, words, countElement, _t13, _t14;
+        return _regenerator().w(function (_context14) {
+          while (1) switch (_context14.p = _context14.n) {
             case 0:
               _iterator = _createForOfIteratorHelper(buckets);
-              _context12.p = 1;
+              _context14.p = 1;
               _iterator.s();
             case 2:
               if ((_step = _iterator.n()).done) {
-                _context12.n = 7;
+                _context14.n = 7;
                 break;
               }
               bucket = _step.value;
-              _context12.p = 3;
-              _context12.n = 4;
+              _context14.p = 3;
+              _context14.n = 4;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getWordsByBucket(bucket.id);
             case 4:
-              words = _context12.v;
+              words = _context14.v;
               countElement = document.getElementById("bucket-count-".concat(bucket.id));
               if (countElement) {
                 countElement.textContent = "".concat(words.length, " word").concat(words.length !== 1 ? 's' : '');
               }
-              _context12.n = 6;
+              _context14.n = 6;
               break;
             case 5:
-              _context12.p = 5;
-              _t11 = _context12.v;
-              console.error('Error loading bucket count:', _t11);
+              _context14.p = 5;
+              _t13 = _context14.v;
+              console.error('Error loading bucket count:', _t13);
             case 6:
-              _context12.n = 2;
+              _context14.n = 2;
               break;
             case 7:
-              _context12.n = 9;
+              _context14.n = 9;
               break;
             case 8:
-              _context12.p = 8;
-              _t12 = _context12.v;
-              _iterator.e(_t12);
+              _context14.p = 8;
+              _t14 = _context14.v;
+              _iterator.e(_t14);
             case 9:
-              _context12.p = 9;
+              _context14.p = 9;
               _iterator.f();
-              return _context12.f(9);
+              return _context14.f(9);
             case 10:
-              return _context12.a(2);
+              return _context14.a(2);
           }
-        }, _callee12, null, [[3, 5], [1, 8, 9, 10]]);
+        }, _callee14, null, [[3, 5], [1, 8, 9, 10]]);
       }));
-      function loadBucketCounts(_x4) {
+      function loadBucketCounts(_x5) {
         return _loadBucketCounts.apply(this, arguments);
       }
       return loadBucketCounts;
@@ -8644,69 +8757,69 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "handleCreateBucket",
     value: function () {
-      var _handleCreateBucket = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee13(event) {
+      var _handleCreateBucket = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee15(event) {
         var _this$bucketNameInput2;
-        var submitButton, name, isEditing, _this$bucketDescInput, existing, _this$bucketDescInput2, _existing, _t13;
-        return _regenerator().w(function (_context13) {
-          while (1) switch (_context13.p = _context13.n) {
+        var submitButton, name, isEditing, _this$bucketDescInput, existing, _this$bucketDescInput2, _existing, _t15;
+        return _regenerator().w(function (_context15) {
+          while (1) switch (_context15.p = _context15.n) {
             case 0:
               event.preventDefault();
 
               // Prevent duplicate submissions
               submitButton = document.getElementById('submitCreateBucket');
               if (!(submitButton !== null && submitButton !== void 0 && submitButton.disabled)) {
-                _context13.n = 1;
+                _context15.n = 1;
                 break;
               }
-              return _context13.a(2);
+              return _context15.a(2);
             case 1:
               name = (_this$bucketNameInput2 = this.bucketNameInput) === null || _this$bucketNameInput2 === void 0 || (_this$bucketNameInput2 = _this$bucketNameInput2.value) === null || _this$bucketNameInput2 === void 0 ? void 0 : _this$bucketNameInput2.trim();
               if (name) {
-                _context13.n = 2;
+                _context15.n = 2;
                 break;
               }
               this.showBucketError('Please enter a bucket name');
-              return _context13.a(2);
+              return _context15.a(2);
             case 2:
               this.setBucketLoading(true);
               this.clearBucketError();
-              _context13.p = 3;
+              _context15.p = 3;
               isEditing = !!this.editingBucketId;
               if (isEditing) {
-                _context13.n = 7;
+                _context15.n = 7;
                 break;
               }
-              _context13.n = 4;
+              _context15.n = 4;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getBucketByName(name);
             case 4:
-              existing = _context13.v;
+              existing = _context15.v;
               if (!existing) {
-                _context13.n = 5;
+                _context15.n = 5;
                 break;
               }
               throw new Error('A bucket with this name already exists');
             case 5:
-              _context13.n = 6;
+              _context15.n = 6;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].createBucket({
                 name: name,
                 description: ((_this$bucketDescInput = this.bucketDescInput) === null || _this$bucketDescInput === void 0 || (_this$bucketDescInput = _this$bucketDescInput.value) === null || _this$bucketDescInput === void 0 ? void 0 : _this$bucketDescInput.trim()) || ''
               });
             case 6:
               this.showNotification('Bucket created successfully!', 'success');
-              _context13.n = 11;
+              _context15.n = 11;
               break;
             case 7:
-              _context13.n = 8;
+              _context15.n = 8;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getBucketByName(name);
             case 8:
-              _existing = _context13.v;
+              _existing = _context15.v;
               if (!(_existing && _existing.id !== this.editingBucketId)) {
-                _context13.n = 9;
+                _context15.n = 9;
                 break;
               }
               throw new Error('A bucket with this name already exists');
             case 9:
-              _context13.n = 10;
+              _context15.n = 10;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].updateBucket(this.editingBucketId, {
                 name: name,
                 description: ((_this$bucketDescInput2 = this.bucketDescInput) === null || _this$bucketDescInput2 === void 0 || (_this$bucketDescInput2 = _this$bucketDescInput2.value) === null || _this$bucketDescInput2 === void 0 ? void 0 : _this$bucketDescInput2.trim()) || ''
@@ -8717,29 +8830,29 @@ var LexiconOptions = /*#__PURE__*/function () {
               this.hideCreateBucketModal();
 
               // Reload data
-              _context13.n = 12;
+              _context15.n = 12;
               return this.loadInitialData();
             case 12:
               // Refresh context menus with updated buckets
               this.refreshContextMenus();
               this.loadBucketsTab();
-              _context13.n = 14;
+              _context15.n = 14;
               break;
             case 13:
-              _context13.p = 13;
-              _t13 = _context13.v;
-              console.error('Error saving bucket:', _t13);
-              this.showBucketError(_t13.message || 'Failed to save bucket. Please try again.');
+              _context15.p = 13;
+              _t15 = _context15.v;
+              console.error('Error saving bucket:', _t15);
+              this.showBucketError(_t15.message || 'Failed to save bucket. Please try again.');
             case 14:
-              _context13.p = 14;
+              _context15.p = 14;
               this.setBucketLoading(false);
-              return _context13.f(14);
+              return _context15.f(14);
             case 15:
-              return _context13.a(2);
+              return _context15.a(2);
           }
-        }, _callee13, this, [[3, 13, 14, 15]]);
+        }, _callee15, this, [[3, 13, 14, 15]]);
       }));
-      function handleCreateBucket(_x5) {
+      function handleCreateBucket(_x6) {
         return _handleCreateBucket.apply(this, arguments);
       }
       return handleCreateBucket;
@@ -8766,22 +8879,22 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "editBucket",
     value: function () {
-      var _editBucket = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee14(bucketId) {
-        var bucket, modalTitle, submitBtn, submitText, _t14;
-        return _regenerator().w(function (_context14) {
-          while (1) switch (_context14.p = _context14.n) {
+      var _editBucket = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee16(bucketId) {
+        var bucket, modalTitle, submitBtn, submitText, _t16;
+        return _regenerator().w(function (_context16) {
+          while (1) switch (_context16.p = _context16.n) {
             case 0:
-              _context14.p = 0;
-              _context14.n = 1;
+              _context16.p = 0;
+              _context16.n = 1;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getBucket(bucketId);
             case 1:
-              bucket = _context14.v;
+              bucket = _context16.v;
               if (bucket) {
-                _context14.n = 2;
+                _context16.n = 2;
                 break;
               }
               this.showNotification('Bucket not found', 'error');
-              return _context14.a(2);
+              return _context16.a(2);
             case 2:
               // Populate the form with existing data
               if (this.bucketNameInput) this.bucketNameInput.value = bucket.name;
@@ -8797,19 +8910,19 @@ var LexiconOptions = /*#__PURE__*/function () {
               submitText = document.getElementById('bucketCreateText');
               if (submitText) submitText.textContent = 'Update Bucket';
               this.showCreateBucketModal();
-              _context14.n = 4;
+              _context16.n = 4;
               break;
             case 3:
-              _context14.p = 3;
-              _t14 = _context14.v;
-              console.error('Error loading bucket for edit:', _t14);
+              _context16.p = 3;
+              _t16 = _context16.v;
+              console.error('Error loading bucket for edit:', _t16);
               this.showNotification('Failed to load bucket details', 'error');
             case 4:
-              return _context14.a(2);
+              return _context16.a(2);
           }
-        }, _callee14, this, [[0, 3]]);
+        }, _callee16, this, [[0, 3]]);
       }));
-      function editBucket(_x6) {
+      function editBucket(_x7) {
         return _editBucket.apply(this, arguments);
       }
       return editBucket;
@@ -8817,40 +8930,40 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "deleteBucket",
     value: function () {
-      var _deleteBucket = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee15(bucketId) {
-        var bucket, words, hasWords, confirmMessage, _t15;
-        return _regenerator().w(function (_context15) {
-          while (1) switch (_context15.p = _context15.n) {
+      var _deleteBucket = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee17(bucketId) {
+        var bucket, words, hasWords, confirmMessage, _t17;
+        return _regenerator().w(function (_context17) {
+          while (1) switch (_context17.p = _context17.n) {
             case 0:
-              _context15.p = 0;
-              _context15.n = 1;
+              _context17.p = 0;
+              _context17.n = 1;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getBucket(bucketId);
             case 1:
-              bucket = _context15.v;
+              bucket = _context17.v;
               if (bucket) {
-                _context15.n = 2;
+                _context17.n = 2;
                 break;
               }
               this.showNotification('Bucket not found', 'error');
-              return _context15.a(2);
+              return _context17.a(2);
             case 2:
-              _context15.n = 3;
+              _context17.n = 3;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getWordsByBucket(bucketId);
             case 3:
-              words = _context15.v;
+              words = _context17.v;
               hasWords = words.length > 0;
               confirmMessage = hasWords ? "Delete \"".concat(bucket.name, "\"? This will remove the bucket from ").concat(words.length, " word(s), but won't delete the words.") : "Delete \"".concat(bucket.name, "\"? This action cannot be undone.");
               if (!confirm(confirmMessage)) {
-                _context15.n = 6;
+                _context17.n = 6;
                 break;
               }
-              _context15.n = 4;
+              _context17.n = 4;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].deleteBucket(bucketId);
             case 4:
               this.showNotification('Bucket deleted successfully', 'success');
 
               // Reload data
-              _context15.n = 5;
+              _context17.n = 5;
               return this.loadInitialData();
             case 5:
               this.loadBucketsTab();
@@ -8858,19 +8971,19 @@ var LexiconOptions = /*#__PURE__*/function () {
               // Refresh context menus with updated buckets
               this.refreshContextMenus();
             case 6:
-              _context15.n = 8;
+              _context17.n = 8;
               break;
             case 7:
-              _context15.p = 7;
-              _t15 = _context15.v;
-              console.error('Error deleting bucket:', _t15);
+              _context17.p = 7;
+              _t17 = _context17.v;
+              console.error('Error deleting bucket:', _t17);
               this.showNotification('Failed to delete bucket', 'error');
             case 8:
-              return _context15.a(2);
+              return _context17.a(2);
           }
-        }, _callee15, this, [[0, 7]]);
+        }, _callee17, this, [[0, 7]]);
       }));
-      function deleteBucket(_x7) {
+      function deleteBucket(_x8) {
         return _deleteBucket.apply(this, arguments);
       }
       return deleteBucket;
@@ -8887,21 +9000,21 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "exportData",
     value: function () {
-      var _exportData = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee16() {
-        var words, buckets, _exportData2, blob, url, a, _t16;
-        return _regenerator().w(function (_context16) {
-          while (1) switch (_context16.p = _context16.n) {
+      var _exportData = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee18() {
+        var words, buckets, _exportData2, blob, url, a, _t18;
+        return _regenerator().w(function (_context18) {
+          while (1) switch (_context18.p = _context18.n) {
             case 0:
-              _context16.p = 0;
+              _context18.p = 0;
               this.showButtonLoading(this.exportDataBtn, true);
-              _context16.n = 1;
+              _context18.n = 1;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getAllWords();
             case 1:
-              words = _context16.v;
-              _context16.n = 2;
+              words = _context18.v;
+              _context18.n = 2;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getAllBuckets();
             case 2:
-              buckets = _context16.v;
+              buckets = _context18.v;
               _exportData2 = {
                 metadata: {
                   exportDate: new Date().toISOString(),
@@ -8924,21 +9037,21 @@ var LexiconOptions = /*#__PURE__*/function () {
               document.body.removeChild(a);
               URL.revokeObjectURL(url);
               this.showNotification('Data exported successfully!', 'success');
-              _context16.n = 4;
+              _context18.n = 4;
               break;
             case 3:
-              _context16.p = 3;
-              _t16 = _context16.v;
-              console.error('Export error:', _t16);
+              _context18.p = 3;
+              _t18 = _context18.v;
+              console.error('Export error:', _t18);
               this.showNotification('Export failed. Please try again.', 'error');
             case 4:
-              _context16.p = 4;
+              _context18.p = 4;
               this.showButtonLoading(this.exportDataBtn, false);
-              return _context16.f(4);
+              return _context18.f(4);
             case 5:
-              return _context16.a(2);
+              return _context18.a(2);
           }
-        }, _callee16, this, [[0, 3, 4, 5]]);
+        }, _callee18, this, [[0, 3, 4, 5]]);
       }));
       function exportData() {
         return _exportData.apply(this, arguments);
@@ -8953,27 +9066,27 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "importData",
     value: function () {
-      var _importData = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee17(event) {
-        var file, text, data, confirmMessage, importedWords, importedBuckets, _iterator2, _step2, bucket, existing, _iterator3, _step3, word, _existing2, _t17, _t18, _t19, _t20, _t21;
-        return _regenerator().w(function (_context17) {
-          while (1) switch (_context17.p = _context17.n) {
+      var _importData = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee19(event) {
+        var file, text, data, confirmMessage, importedWords, importedBuckets, _iterator2, _step2, bucket, existing, _iterator3, _step3, word, _existing2, _t19, _t20, _t21, _t22, _t23;
+        return _regenerator().w(function (_context19) {
+          while (1) switch (_context19.p = _context19.n) {
             case 0:
               file = event.target.files[0];
               if (file) {
-                _context17.n = 1;
+                _context19.n = 1;
                 break;
               }
-              return _context17.a(2);
+              return _context19.a(2);
             case 1:
-              _context17.p = 1;
+              _context19.p = 1;
               this.showButtonLoading(this.importDataBtn, true);
-              _context17.n = 2;
+              _context19.n = 2;
               return file.text();
             case 2:
-              text = _context17.v;
+              text = _context19.v;
               data = JSON.parse(text); // Validate data structure
               if (!(!data.words || !Array.isArray(data.words))) {
-                _context17.n = 3;
+                _context19.n = 3;
                 break;
               }
               throw new Error('Invalid file format: missing words array');
@@ -8981,36 +9094,36 @@ var LexiconOptions = /*#__PURE__*/function () {
               // Confirm import
               confirmMessage = "Import ".concat(data.words.length, " words and ").concat((data.buckets || []).length, " categories?\n\nThis will merge with your existing data.");
               if (confirm(confirmMessage)) {
-                _context17.n = 4;
+                _context19.n = 4;
                 break;
               }
-              return _context17.a(2);
+              return _context19.a(2);
             case 4:
               importedWords = 0;
               importedBuckets = 0; // Import buckets first
               if (!(data.buckets && Array.isArray(data.buckets))) {
-                _context17.n = 16;
+                _context19.n = 16;
                 break;
               }
               _iterator2 = _createForOfIteratorHelper(data.buckets);
-              _context17.p = 5;
+              _context19.p = 5;
               _iterator2.s();
             case 6:
               if ((_step2 = _iterator2.n()).done) {
-                _context17.n = 13;
+                _context19.n = 13;
                 break;
               }
               bucket = _step2.value;
-              _context17.p = 7;
-              _context17.n = 8;
+              _context19.p = 7;
+              _context19.n = 8;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getBucketByName(bucket.name);
             case 8:
-              existing = _context17.v;
+              existing = _context19.v;
               if (existing) {
-                _context17.n = 10;
+                _context19.n = 10;
                 break;
               }
-              _context17.n = 9;
+              _context19.n = 9;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].addBucket({
                 name: bucket.name,
                 description: bucket.description || '',
@@ -9019,47 +9132,47 @@ var LexiconOptions = /*#__PURE__*/function () {
             case 9:
               importedBuckets++;
             case 10:
-              _context17.n = 12;
+              _context19.n = 12;
               break;
             case 11:
-              _context17.p = 11;
-              _t17 = _context17.v;
-              console.warn('Error importing bucket:', bucket.name, _t17);
+              _context19.p = 11;
+              _t19 = _context19.v;
+              console.warn('Error importing bucket:', bucket.name, _t19);
             case 12:
-              _context17.n = 6;
+              _context19.n = 6;
               break;
             case 13:
-              _context17.n = 15;
+              _context19.n = 15;
               break;
             case 14:
-              _context17.p = 14;
-              _t18 = _context17.v;
-              _iterator2.e(_t18);
+              _context19.p = 14;
+              _t20 = _context19.v;
+              _iterator2.e(_t20);
             case 15:
-              _context17.p = 15;
+              _context19.p = 15;
               _iterator2.f();
-              return _context17.f(15);
+              return _context19.f(15);
             case 16:
               // Import words
               _iterator3 = _createForOfIteratorHelper(data.words);
-              _context17.p = 17;
+              _context19.p = 17;
               _iterator3.s();
             case 18:
               if ((_step3 = _iterator3.n()).done) {
-                _context17.n = 25;
+                _context19.n = 25;
                 break;
               }
               word = _step3.value;
-              _context17.p = 19;
-              _context17.n = 20;
+              _context19.p = 19;
+              _context19.n = 20;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getWordByTerm(word.term);
             case 20:
-              _existing2 = _context17.v;
+              _existing2 = _context19.v;
               if (_existing2) {
-                _context17.n = 22;
+                _context19.n = 22;
                 break;
               }
-              _context17.n = 21;
+              _context19.n = 21;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].addWord({
                 term: word.term,
                 definitions: word.definitions || [],
@@ -9074,51 +9187,51 @@ var LexiconOptions = /*#__PURE__*/function () {
             case 21:
               importedWords++;
             case 22:
-              _context17.n = 24;
+              _context19.n = 24;
               break;
             case 23:
-              _context17.p = 23;
-              _t19 = _context17.v;
-              console.warn('Error importing word:', word.term, _t19);
+              _context19.p = 23;
+              _t21 = _context19.v;
+              console.warn('Error importing word:', word.term, _t21);
             case 24:
-              _context17.n = 18;
+              _context19.n = 18;
               break;
             case 25:
-              _context17.n = 27;
+              _context19.n = 27;
               break;
             case 26:
-              _context17.p = 26;
-              _t20 = _context17.v;
-              _iterator3.e(_t20);
+              _context19.p = 26;
+              _t22 = _context19.v;
+              _iterator3.e(_t22);
             case 27:
-              _context17.p = 27;
+              _context19.p = 27;
               _iterator3.f();
-              return _context17.f(27);
+              return _context19.f(27);
             case 28:
               this.showNotification("Import complete! Added ".concat(importedWords, " words and ").concat(importedBuckets, " categories."), 'success');
 
               // Refresh data
-              _context17.n = 29;
+              _context19.n = 29;
               return this.loadInitialData();
             case 29:
-              _context17.n = 31;
+              _context19.n = 31;
               break;
             case 30:
-              _context17.p = 30;
-              _t21 = _context17.v;
-              console.error('Import error:', _t21);
+              _context19.p = 30;
+              _t23 = _context19.v;
+              console.error('Import error:', _t23);
               this.showNotification('Import failed. Please check the file format.', 'error');
             case 31:
-              _context17.p = 31;
+              _context19.p = 31;
               this.showButtonLoading(this.importDataBtn, false);
               this.fileInput.value = ''; // Clear file input
-              return _context17.f(31);
+              return _context19.f(31);
             case 32:
-              return _context17.a(2);
+              return _context19.a(2);
           }
-        }, _callee17, this, [[19, 23], [17, 26, 27, 28], [7, 11], [5, 14, 15, 16], [1, 30, 31, 32]]);
+        }, _callee19, this, [[19, 23], [17, 26, 27, 28], [7, 11], [5, 14, 15, 16], [1, 30, 31, 32]]);
       }));
-      function importData(_x8) {
+      function importData(_x9) {
         return _importData.apply(this, arguments);
       }
       return importData;
@@ -9126,50 +9239,50 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "clearAllData",
     value: function () {
-      var _clearAllData = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee18() {
-        var confirmMessage, doubleConfirm, userInput, _t22;
-        return _regenerator().w(function (_context18) {
-          while (1) switch (_context18.p = _context18.n) {
+      var _clearAllData = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee20() {
+        var confirmMessage, doubleConfirm, userInput, _t24;
+        return _regenerator().w(function (_context20) {
+          while (1) switch (_context20.p = _context20.n) {
             case 0:
               confirmMessage = 'Are you sure you want to delete ALL your vocabulary data?\n\nThis action cannot be undone!';
               if (confirm(confirmMessage)) {
-                _context18.n = 1;
+                _context20.n = 1;
                 break;
               }
-              return _context18.a(2);
+              return _context20.a(2);
             case 1:
               doubleConfirm = 'This will permanently delete all your words and categories.\n\nType "DELETE" to confirm:';
               userInput = prompt(doubleConfirm);
               if (!(userInput !== 'DELETE')) {
-                _context18.n = 2;
+                _context20.n = 2;
                 break;
               }
-              return _context18.a(2);
+              return _context20.a(2);
             case 2:
-              _context18.p = 2;
+              _context20.p = 2;
               this.showButtonLoading(this.clearDataBtn, true);
-              _context18.n = 3;
+              _context20.n = 3;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].clearAllData();
             case 3:
               this.showNotification('All data cleared successfully.', 'success');
-              _context18.n = 4;
+              _context20.n = 4;
               return this.loadInitialData();
             case 4:
-              _context18.n = 6;
+              _context20.n = 6;
               break;
             case 5:
-              _context18.p = 5;
-              _t22 = _context18.v;
-              console.error('Clear data error:', _t22);
+              _context20.p = 5;
+              _t24 = _context20.v;
+              console.error('Clear data error:', _t24);
               this.showNotification('Failed to clear data. Please try again.', 'error');
             case 6:
-              _context18.p = 6;
+              _context20.p = 6;
               this.showButtonLoading(this.clearDataBtn, false);
-              return _context18.f(6);
+              return _context20.f(6);
             case 7:
-              return _context18.a(2);
+              return _context20.a(2);
           }
-        }, _callee18, this, [[2, 5, 6, 7]]);
+        }, _callee20, this, [[2, 5, 6, 7]]);
       }));
       function clearAllData() {
         return _clearAllData.apply(this, arguments);
@@ -9179,54 +9292,54 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "setupAutoBackup",
     value: function setupAutoBackup() {
-      var _this8 = this;
+      var _this9 = this;
       // Create backup every time a word is added (in the background)
       this.enableAutoBackup = true; // Could be a user setting
 
       if (this.enableAutoBackup) {
         // Set up periodic backup check
         setInterval(function () {
-          return _this8.performAutoBackup();
+          return _this9.performAutoBackup();
         }, 5 * 60 * 1000); // Every 5 minutes
       }
     }
   }, {
     key: "performAutoBackup",
     value: function () {
-      var _performAutoBackup = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee19() {
-        var lastBackup, now, oneHour, _t23;
-        return _regenerator().w(function (_context19) {
-          while (1) switch (_context19.p = _context19.n) {
+      var _performAutoBackup = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee21() {
+        var lastBackup, now, oneHour, _t25;
+        return _regenerator().w(function (_context21) {
+          while (1) switch (_context21.p = _context21.n) {
             case 0:
-              _context19.p = 0;
-              _context19.n = 1;
+              _context21.p = 0;
+              _context21.n = 1;
               return chrome.storage.local.get(['lastAutoBackup']);
             case 1:
-              lastBackup = _context19.v;
+              lastBackup = _context21.v;
               now = Date.now();
               oneHour = 60 * 60 * 1000; // Only backup if more than 1 hour since last backup
               if (!(!lastBackup.lastAutoBackup || now - lastBackup.lastAutoBackup > oneHour)) {
-                _context19.n = 3;
+                _context21.n = 3;
                 break;
               }
-              _context19.n = 2;
+              _context21.n = 2;
               return this.createAutoBackup();
             case 2:
-              _context19.n = 3;
+              _context21.n = 3;
               return chrome.storage.local.set({
                 lastAutoBackup: now
               });
             case 3:
-              _context19.n = 5;
+              _context21.n = 5;
               break;
             case 4:
-              _context19.p = 4;
-              _t23 = _context19.v;
-              console.warn('Auto-backup failed:', _t23);
+              _context21.p = 4;
+              _t25 = _context21.v;
+              console.warn('Auto-backup failed:', _t25);
             case 5:
-              return _context19.a(2);
+              return _context21.a(2);
           }
-        }, _callee19, this, [[0, 4]]);
+        }, _callee21, this, [[0, 4]]);
       }));
       function performAutoBackup() {
         return _performAutoBackup.apply(this, arguments);
@@ -9236,41 +9349,41 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "createAutoBackup",
     value: function () {
-      var _createAutoBackup = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee20() {
-        var words, buckets, backupData, _t24;
-        return _regenerator().w(function (_context20) {
-          while (1) switch (_context20.p = _context20.n) {
+      var _createAutoBackup = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee22() {
+        var words, buckets, backupData, _t26;
+        return _regenerator().w(function (_context22) {
+          while (1) switch (_context22.p = _context22.n) {
             case 0:
-              _context20.p = 0;
-              _context20.n = 1;
+              _context22.p = 0;
+              _context22.n = 1;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getAllWords();
             case 1:
-              words = _context20.v;
-              _context20.n = 2;
+              words = _context22.v;
+              _context22.n = 2;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getAllBuckets();
             case 2:
-              buckets = _context20.v;
+              buckets = _context22.v;
               backupData = {
                 timestamp: new Date().toISOString(),
                 words: words,
                 buckets: buckets
               }; // Store in Chrome storage (limited to 5MB for local storage)
-              _context20.n = 3;
+              _context22.n = 3;
               return chrome.storage.local.set({
                 lexiconAutoBackup: backupData
               });
             case 3:
               console.log('Auto-backup created:', words.length, 'words');
-              _context20.n = 5;
+              _context22.n = 5;
               break;
             case 4:
-              _context20.p = 4;
-              _t24 = _context20.v;
-              console.warn('Auto-backup creation failed:', _t24);
+              _context22.p = 4;
+              _t26 = _context22.v;
+              console.warn('Auto-backup creation failed:', _t26);
             case 5:
-              return _context20.a(2);
+              return _context22.a(2);
           }
-        }, _callee20, null, [[0, 4]]);
+        }, _callee22, null, [[0, 4]]);
       }));
       function createAutoBackup() {
         return _createAutoBackup.apply(this, arguments);
@@ -9335,24 +9448,24 @@ var LexiconOptions = /*#__PURE__*/function () {
   }, {
     key: "handleContextMenuSearch",
     value: function () {
-      var _handleContextMenuSearch = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee21() {
-        var result, now, _t25;
-        return _regenerator().w(function (_context21) {
-          while (1) switch (_context21.p = _context21.n) {
+      var _handleContextMenuSearch = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee23() {
+        var result, now, _t27;
+        return _regenerator().w(function (_context23) {
+          while (1) switch (_context23.p = _context23.n) {
             case 0:
-              _context21.p = 0;
-              _context21.n = 1;
+              _context23.p = 0;
+              _context23.n = 1;
               return chrome.storage.local.get(['lexiconSearchTerm', 'lexiconOpenTimestamp']);
             case 1:
-              result = _context21.v;
+              result = _context23.v;
               if (!(result.lexiconSearchTerm && result.lexiconOpenTimestamp)) {
-                _context21.n = 2;
+                _context23.n = 2;
                 break;
               }
               // Check if this is a recent search (within last 5 seconds)
               now = Date.now();
               if (!(now - result.lexiconOpenTimestamp < 5000)) {
-                _context21.n = 2;
+                _context23.n = 2;
                 break;
               }
               console.log('Setting search term from context menu:', result.lexiconSearchTerm);
@@ -9369,19 +9482,19 @@ var LexiconOptions = /*#__PURE__*/function () {
               }
 
               // Clear the search term from storage
-              _context21.n = 2;
+              _context23.n = 2;
               return chrome.storage.local.remove(['lexiconSearchTerm', 'lexiconOpenTimestamp']);
             case 2:
-              _context21.n = 4;
+              _context23.n = 4;
               break;
             case 3:
-              _context21.p = 3;
-              _t25 = _context21.v;
-              console.error('Error handling context menu search:', _t25);
+              _context23.p = 3;
+              _t27 = _context23.v;
+              console.error('Error handling context menu search:', _t27);
             case 4:
-              return _context21.a(2);
+              return _context23.a(2);
           }
-        }, _callee21, this, [[0, 3]]);
+        }, _callee23, this, [[0, 3]]);
       }));
       function handleContextMenuSearch() {
         return _handleContextMenuSearch.apply(this, arguments);

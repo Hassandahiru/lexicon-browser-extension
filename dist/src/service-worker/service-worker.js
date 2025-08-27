@@ -7692,6 +7692,9 @@ var LexiconServiceWorker = /*#__PURE__*/function () {
 
               // Refresh context menus in case buckets have changed
               this.createContextMenus();
+
+              // Notify all open extension pages about the word addition
+              this.broadcastWordAddition(newWord);
               _context4.n = 10;
               break;
             case 9:
@@ -7802,6 +7805,64 @@ var LexiconServiceWorker = /*#__PURE__*/function () {
       return openLexiconApp;
     }()
   }, {
+    key: "broadcastWordAddition",
+    value: function () {
+      var _broadcastWordAddition = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7(word) {
+        return _regenerator().w(function (_context7) {
+          while (1) switch (_context7.n) {
+            case 0:
+              try {
+                // Use runtime messaging to notify all extension contexts
+                chrome.runtime.sendMessage({
+                  action: 'wordAdded',
+                  word: word
+                })["catch"](function () {
+                  // Ignore if no receivers (normal if no extension pages are open)
+                });
+              } catch (error) {
+                console.error('Error broadcasting word addition:', error);
+              }
+            case 1:
+              return _context7.a(2);
+          }
+        }, _callee7);
+      }));
+      function broadcastWordAddition(_x5) {
+        return _broadcastWordAddition.apply(this, arguments);
+      }
+      return broadcastWordAddition;
+    }()
+  }, {
+    key: "broadcastBucketUpdate",
+    value: function () {
+      var _broadcastBucketUpdate = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8() {
+        return _regenerator().w(function (_context8) {
+          while (1) switch (_context8.n) {
+            case 0:
+              try {
+                // Update context menus first
+                this.createContextMenus();
+
+                // Use runtime messaging to notify all extension contexts
+                chrome.runtime.sendMessage({
+                  action: 'bucketsUpdated'
+                })["catch"](function () {
+                  // Ignore if no receivers (normal if no extension pages are open)
+                });
+              } catch (error) {
+                console.error('Error broadcasting bucket update:', error);
+              }
+            case 1:
+              return _context8.a(2);
+          }
+        }, _callee8, this);
+      }));
+      function broadcastBucketUpdate() {
+        return _broadcastBucketUpdate.apply(this, arguments);
+      }
+      return broadcastBucketUpdate;
+    }()
+  }, {
     key: "handleMessage",
     value: function handleMessage(message, sender, sendResponse) {
       switch (message.action) {
@@ -7813,6 +7874,7 @@ var LexiconServiceWorker = /*#__PURE__*/function () {
           break;
         case 'refreshContextMenus':
           this.createContextMenus();
+          this.broadcastBucketUpdate();
           sendResponse({
             success: true
           });
@@ -7830,34 +7892,34 @@ var LexiconServiceWorker = /*#__PURE__*/function () {
   }, {
     key: "handleAddWordFromContentScript",
     value: function () {
-      var _handleAddWordFromContentScript = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7(message, sender, sendResponse) {
+      var _handleAddWordFromContentScript = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee9(message, sender, sendResponse) {
         var word, bucketId, _t5;
-        return _regenerator().w(function (_context7) {
-          while (1) switch (_context7.p = _context7.n) {
+        return _regenerator().w(function (_context9) {
+          while (1) switch (_context9.p = _context9.n) {
             case 0:
-              _context7.p = 0;
+              _context9.p = 0;
               word = message.word, bucketId = message.bucketId;
-              _context7.n = 1;
+              _context9.n = 1;
               return this.addWordFromContextMenu(word, sender.tab, bucketId);
             case 1:
               sendResponse({
                 success: true
               });
-              _context7.n = 3;
+              _context9.n = 3;
               break;
             case 2:
-              _context7.p = 2;
-              _t5 = _context7.v;
+              _context9.p = 2;
+              _t5 = _context9.v;
               console.error('Error handling add word from content script:', _t5);
               sendResponse({
                 error: _t5.message
               });
             case 3:
-              return _context7.a(2);
+              return _context9.a(2);
           }
-        }, _callee7, this, [[0, 2]]);
+        }, _callee9, this, [[0, 2]]);
       }));
-      function handleAddWordFromContentScript(_x5, _x6, _x7) {
+      function handleAddWordFromContentScript(_x6, _x7, _x8) {
         return _handleAddWordFromContentScript.apply(this, arguments);
       }
       return handleAddWordFromContentScript;
@@ -7865,10 +7927,10 @@ var LexiconServiceWorker = /*#__PURE__*/function () {
   }, {
     key: "handleAddWordRequest",
     value: function () {
-      var _handleAddWordRequest = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8(message, sender, sendResponse) {
+      var _handleAddWordRequest = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0(message, sender, sendResponse) {
         var word;
-        return _regenerator().w(function (_context8) {
-          while (1) switch (_context8.n) {
+        return _regenerator().w(function (_context0) {
+          while (1) switch (_context0.n) {
             case 0:
               try {
                 word = message.word;
@@ -7887,11 +7949,11 @@ var LexiconServiceWorker = /*#__PURE__*/function () {
                 });
               }
             case 1:
-              return _context8.a(2);
+              return _context0.a(2);
           }
-        }, _callee8);
+        }, _callee0);
       }));
-      function handleAddWordRequest(_x8, _x9, _x0) {
+      function handleAddWordRequest(_x9, _x0, _x1) {
         return _handleAddWordRequest.apply(this, arguments);
       }
       return handleAddWordRequest;

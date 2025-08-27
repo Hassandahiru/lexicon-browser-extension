@@ -7,6 +7,7 @@ class LexiconPopup {
     constructor() {
         this.initializeElements();
         this.attachEventListeners();
+        this.setupMessageListeners();
         this.loadInitialData();
     }
 
@@ -60,6 +61,31 @@ class LexiconPopup {
                 this.hideSuccessModal();
             }
         });
+    }
+
+    setupMessageListeners() {
+        // Listen for messages from service worker about words added via context menu
+        chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+            if (message.action === 'wordAdded') {
+                this.handleWordAdded(message.word);
+                sendResponse({ success: true });
+            }
+        });
+    }
+
+    async handleWordAdded(word) {
+        try {
+            console.log('Word added via context menu, refreshing popup:', word);
+            
+            // Refresh all data to show updated counts and recent words
+            await Promise.all([
+                this.loadStats(),
+                this.loadRecentWords()
+            ]);
+            
+        } catch (error) {
+            console.error('Error handling word addition in popup:', error);
+        }
     }
 
     async loadInitialData() {

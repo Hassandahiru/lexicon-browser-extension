@@ -7931,6 +7931,7 @@ var LexiconPopup = /*#__PURE__*/function () {
     _classCallCheck(this, LexiconPopup);
     this.initializeElements();
     this.attachEventListeners();
+    this.setupMessageListeners();
     this.loadInitialData();
   }
   return _createClass(LexiconPopup, [{
@@ -7998,33 +7999,78 @@ var LexiconPopup = /*#__PURE__*/function () {
       });
     }
   }, {
-    key: "loadInitialData",
+    key: "setupMessageListeners",
+    value: function setupMessageListeners() {
+      var _this2 = this;
+      // Listen for messages from service worker about words added via context menu
+      chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
+        if (message.action === 'wordAdded') {
+          _this2.handleWordAdded(message.word);
+          sendResponse({
+            success: true
+          });
+        }
+      });
+    }
+  }, {
+    key: "handleWordAdded",
     value: function () {
-      var _loadInitialData = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+      var _handleWordAdded = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(word) {
         var _t;
         return _regenerator().w(function (_context) {
           while (1) switch (_context.p = _context.n) {
             case 0:
               _context.p = 0;
-              this.showLoading(true);
+              console.log('Word added via context menu, refreshing popup:', word);
+
+              // Refresh all data to show updated counts and recent words
               _context.n = 1;
-              return Promise.all([this.loadStats(), this.loadBuckets(), this.loadRecentWords()]);
+              return Promise.all([this.loadStats(), this.loadRecentWords()]);
             case 1:
               _context.n = 3;
               break;
             case 2:
               _context.p = 2;
               _t = _context.v;
-              console.error('Error loading initial data:', _t);
-              this.showError('Failed to load data. Please try refreshing.');
+              console.error('Error handling word addition in popup:', _t);
             case 3:
-              _context.p = 3;
-              this.showLoading(false);
-              return _context.f(3);
-            case 4:
               return _context.a(2);
           }
-        }, _callee, this, [[0, 2, 3, 4]]);
+        }, _callee, this, [[0, 2]]);
+      }));
+      function handleWordAdded(_x) {
+        return _handleWordAdded.apply(this, arguments);
+      }
+      return handleWordAdded;
+    }()
+  }, {
+    key: "loadInitialData",
+    value: function () {
+      var _loadInitialData = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
+        var _t2;
+        return _regenerator().w(function (_context2) {
+          while (1) switch (_context2.p = _context2.n) {
+            case 0:
+              _context2.p = 0;
+              this.showLoading(true);
+              _context2.n = 1;
+              return Promise.all([this.loadStats(), this.loadBuckets(), this.loadRecentWords()]);
+            case 1:
+              _context2.n = 3;
+              break;
+            case 2:
+              _context2.p = 2;
+              _t2 = _context2.v;
+              console.error('Error loading initial data:', _t2);
+              this.showError('Failed to load data. Please try refreshing.');
+            case 3:
+              _context2.p = 3;
+              this.showLoading(false);
+              return _context2.f(3);
+            case 4:
+              return _context2.a(2);
+          }
+        }, _callee2, this, [[0, 2, 3, 4]]);
       }));
       function loadInitialData() {
         return _loadInitialData.apply(this, arguments);
@@ -8034,16 +8080,16 @@ var LexiconPopup = /*#__PURE__*/function () {
   }, {
     key: "loadStats",
     value: function () {
-      var _loadStats = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
-        var allWords, total, today, todayStart, todayCount, weekStart, weekCount, _t2;
-        return _regenerator().w(function (_context2) {
-          while (1) switch (_context2.p = _context2.n) {
+      var _loadStats = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
+        var allWords, total, today, todayStart, todayCount, weekStart, weekCount, _t3;
+        return _regenerator().w(function (_context3) {
+          while (1) switch (_context3.p = _context3.n) {
             case 0:
-              _context2.p = 0;
-              _context2.n = 1;
+              _context3.p = 0;
+              _context3.n = 1;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getAllWords();
             case 1:
-              allWords = _context2.v;
+              allWords = _context3.v;
               total = allWords.length; // Count words added today
               today = new Date();
               todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
@@ -8057,16 +8103,16 @@ var LexiconPopup = /*#__PURE__*/function () {
               if (this.totalWords) this.totalWords.textContent = total;
               if (this.todayWords) this.todayWords.textContent = todayCount;
               if (this.thisWeek) this.thisWeek.textContent = weekCount;
-              _context2.n = 3;
+              _context3.n = 3;
               break;
             case 2:
-              _context2.p = 2;
-              _t2 = _context2.v;
-              console.error('Error loading stats:', _t2);
+              _context3.p = 2;
+              _t3 = _context3.v;
+              console.error('Error loading stats:', _t3);
             case 3:
-              return _context2.a(2);
+              return _context3.a(2);
           }
-        }, _callee2, this, [[0, 2]]);
+        }, _callee3, this, [[0, 2]]);
       }));
       function loadStats() {
         return _loadStats.apply(this, arguments);
@@ -8076,17 +8122,17 @@ var LexiconPopup = /*#__PURE__*/function () {
   }, {
     key: "loadBuckets",
     value: function () {
-      var _loadBuckets = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
-        var _this2 = this;
-        var buckets, _t3;
-        return _regenerator().w(function (_context3) {
-          while (1) switch (_context3.p = _context3.n) {
+      var _loadBuckets = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
+        var _this3 = this;
+        var buckets, _t4;
+        return _regenerator().w(function (_context4) {
+          while (1) switch (_context4.p = _context4.n) {
             case 0:
-              _context3.p = 0;
-              _context3.n = 1;
+              _context4.p = 0;
+              _context4.n = 1;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getAllBuckets();
             case 1:
-              buckets = _context3.v;
+              buckets = _context4.v;
               if (this.bucketSelect) {
                 // Clear existing options except first
                 while (this.bucketSelect.children.length > 1) {
@@ -8098,19 +8144,19 @@ var LexiconPopup = /*#__PURE__*/function () {
                   var option = document.createElement('option');
                   option.value = bucket.id;
                   option.textContent = bucket.name;
-                  _this2.bucketSelect.appendChild(option);
+                  _this3.bucketSelect.appendChild(option);
                 });
               }
-              _context3.n = 3;
+              _context4.n = 3;
               break;
             case 2:
-              _context3.p = 2;
-              _t3 = _context3.v;
-              console.error('Error loading buckets:', _t3);
+              _context4.p = 2;
+              _t4 = _context4.v;
+              console.error('Error loading buckets:', _t4);
             case 3:
-              return _context3.a(2);
+              return _context4.a(2);
           }
-        }, _callee3, this, [[0, 2]]);
+        }, _callee4, this, [[0, 2]]);
       }));
       function loadBuckets() {
         return _loadBuckets.apply(this, arguments);
@@ -8120,34 +8166,34 @@ var LexiconPopup = /*#__PURE__*/function () {
   }, {
     key: "loadRecentWords",
     value: function () {
-      var _loadRecentWords = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
-        var _this3 = this;
-        var _this$recentSection2, _this$emptyRecent2, allWords, recentWords, _this$recentSection, _this$emptyRecent, _t4;
-        return _regenerator().w(function (_context4) {
-          while (1) switch (_context4.p = _context4.n) {
+      var _loadRecentWords = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5() {
+        var _this4 = this;
+        var _this$recentSection2, _this$emptyRecent2, allWords, recentWords, _this$recentSection, _this$emptyRecent, _t5;
+        return _regenerator().w(function (_context5) {
+          while (1) switch (_context5.p = _context5.n) {
             case 0:
-              _context4.p = 0;
-              _context4.n = 1;
+              _context5.p = 0;
+              _context5.n = 1;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].getAllWords();
             case 1:
-              allWords = _context4.v;
+              allWords = _context5.v;
               recentWords = allWords.sort(function (a, b) {
                 return new Date(b.dateAdded) - new Date(a.dateAdded);
               }).slice(0, 5);
               if (this.recentList) {
-                _context4.n = 2;
+                _context5.n = 2;
                 break;
               }
-              return _context4.a(2);
+              return _context5.a(2);
             case 2:
               this.recentList.innerHTML = '';
               if (!(recentWords.length === 0)) {
-                _context4.n = 3;
+                _context5.n = 3;
                 break;
               }
               (_this$recentSection = this.recentSection) === null || _this$recentSection === void 0 || _this$recentSection.classList.add('hidden');
               (_this$emptyRecent = this.emptyRecent) === null || _this$emptyRecent === void 0 || _this$emptyRecent.classList.remove('hidden');
-              return _context4.a(2);
+              return _context5.a(2);
             case 3:
               (_this$recentSection2 = this.recentSection) === null || _this$recentSection2 === void 0 || _this$recentSection2.classList.remove('hidden');
               (_this$emptyRecent2 = this.emptyRecent) === null || _this$emptyRecent2 === void 0 || _this$emptyRecent2.classList.add('hidden');
@@ -8156,29 +8202,29 @@ var LexiconPopup = /*#__PURE__*/function () {
                 item.className = 'lexicon-recent-item';
                 var wordSpan = document.createElement('span');
                 wordSpan.className = 'lexicon-recent-word';
-                wordSpan.textContent = _this3.capitalizeFirst(word.term);
+                wordSpan.textContent = _this4.capitalizeFirst(word.term);
                 var timeSpan = document.createElement('span');
                 timeSpan.className = 'lexicon-recent-time';
-                timeSpan.textContent = _this3.formatDate(word.dateAdded);
+                timeSpan.textContent = _this4.formatDate(word.dateAdded);
                 item.appendChild(wordSpan);
                 item.appendChild(timeSpan);
 
                 // Click to open full app with this word
                 item.addEventListener('click', function () {
-                  _this3.openFullApp_(word.term);
+                  _this4.openFullApp_(word.term);
                 });
-                _this3.recentList.appendChild(item);
+                _this4.recentList.appendChild(item);
               });
-              _context4.n = 5;
+              _context5.n = 5;
               break;
             case 4:
-              _context4.p = 4;
-              _t4 = _context4.v;
-              console.error('Error loading recent words:', _t4);
+              _context5.p = 4;
+              _t5 = _context5.v;
+              console.error('Error loading recent words:', _t5);
             case 5:
-              return _context4.a(2);
+              return _context5.a(2);
           }
-        }, _callee4, this, [[0, 4]]);
+        }, _callee5, this, [[0, 4]]);
       }));
       function loadRecentWords() {
         return _loadRecentWords.apply(this, arguments);
@@ -8188,39 +8234,39 @@ var LexiconPopup = /*#__PURE__*/function () {
   }, {
     key: "handleAddWord",
     value: function () {
-      var _handleAddWord = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5() {
+      var _handleAddWord = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6() {
         var _this$wordInput2;
-        var word, _this$wordInput3, _this$bucketSelect, normalizedWord, definition, wordData, newWord, _t5;
-        return _regenerator().w(function (_context5) {
-          while (1) switch (_context5.p = _context5.n) {
+        var word, _this$wordInput3, _this$bucketSelect, normalizedWord, definition, wordData, newWord, _t6;
+        return _regenerator().w(function (_context6) {
+          while (1) switch (_context6.p = _context6.n) {
             case 0:
               word = (_this$wordInput2 = this.wordInput) === null || _this$wordInput2 === void 0 || (_this$wordInput2 = _this$wordInput2.value) === null || _this$wordInput2 === void 0 ? void 0 : _this$wordInput2.trim().toLowerCase();
               if (word) {
-                _context5.n = 1;
+                _context6.n = 1;
                 break;
               }
               this.showError('Please enter a word');
               (_this$wordInput3 = this.wordInput) === null || _this$wordInput3 === void 0 || _this$wordInput3.focus();
-              return _context5.a(2);
+              return _context6.a(2);
             case 1:
               if (/^[a-zA-Z\s-']+$/.test(word)) {
-                _context5.n = 2;
+                _context6.n = 2;
                 break;
               }
               this.showError('Please enter a valid word (letters only)');
-              return _context5.a(2);
+              return _context6.a(2);
             case 2:
               this.setButtonLoading(true);
               this.clearError();
-              _context5.p = 3;
+              _context6.p = 3;
               console.log('Processing word for addition...');
               normalizedWord = word.toLowerCase().trim(); // Fetch definition from dictionary API
-              _context5.n = 4;
+              _context6.n = 4;
               return _core_services_DictionaryService_js__WEBPACK_IMPORTED_MODULE_1__["default"].fetchDefinition(word);
             case 4:
-              definition = _context5.v;
+              definition = _context6.v;
               if (definition) {
-                _context5.n = 5;
+                _context6.n = 5;
                 break;
               }
               throw new Error('Word not found in dictionary. Please check spelling.');
@@ -8236,10 +8282,10 @@ var LexiconPopup = /*#__PURE__*/function () {
               }
 
               // Add word to database
-              _context5.n = 6;
+              _context6.n = 6;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].addWord(wordData);
             case 6:
-              newWord = _context5.v;
+              newWord = _context6.v;
               // Generate AI sentence (async, don't wait)
               this.generateSentenceForWord(newWord.id, word);
 
@@ -8248,24 +8294,24 @@ var LexiconPopup = /*#__PURE__*/function () {
               this.clearForm();
 
               // Reload data
-              _context5.n = 7;
+              _context6.n = 7;
               return Promise.all([this.loadStats(), this.loadRecentWords()]);
             case 7:
-              _context5.n = 9;
+              _context6.n = 9;
               break;
             case 8:
-              _context5.p = 8;
-              _t5 = _context5.v;
-              console.error('Error adding word:', _t5);
-              this.showError(_t5.message || 'Failed to add word. Please try again.');
+              _context6.p = 8;
+              _t6 = _context6.v;
+              console.error('Error adding word:', _t6);
+              this.showError(_t6.message || 'Failed to add word. Please try again.');
             case 9:
-              _context5.p = 9;
+              _context6.p = 9;
               this.setButtonLoading(false);
-              return _context5.f(9);
+              return _context6.f(9);
             case 10:
-              return _context5.a(2);
+              return _context6.a(2);
           }
-        }, _callee5, this, [[3, 8, 9, 10]]);
+        }, _callee6, this, [[3, 8, 9, 10]]);
       }));
       function handleAddWord() {
         return _handleAddWord.apply(this, arguments);
@@ -8275,21 +8321,21 @@ var LexiconPopup = /*#__PURE__*/function () {
   }, {
     key: "generateSentenceForWord",
     value: function () {
-      var _generateSentenceForWord = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6(wordId, term) {
-        var sentence, _t6;
-        return _regenerator().w(function (_context6) {
-          while (1) switch (_context6.p = _context6.n) {
+      var _generateSentenceForWord = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7(wordId, term) {
+        var sentence, _t7;
+        return _regenerator().w(function (_context7) {
+          while (1) switch (_context7.p = _context7.n) {
             case 0:
-              _context6.p = 0;
-              _context6.n = 1;
+              _context7.p = 0;
+              _context7.n = 1;
               return _core_services_AIService_js__WEBPACK_IMPORTED_MODULE_2__["default"].generateSentence(term);
             case 1:
-              sentence = _context6.v;
+              sentence = _context7.v;
               if (!sentence) {
-                _context6.n = 2;
+                _context7.n = 2;
                 break;
               }
-              _context6.n = 2;
+              _context7.n = 2;
               return _core_services_DatabaseService_js__WEBPACK_IMPORTED_MODULE_0__["default"].addSentence({
                 wordId: wordId,
                 sentence: sentence,
@@ -8297,18 +8343,18 @@ var LexiconPopup = /*#__PURE__*/function () {
                 dateAdded: new Date().toISOString()
               });
             case 2:
-              _context6.n = 4;
+              _context7.n = 4;
               break;
             case 3:
-              _context6.p = 3;
-              _t6 = _context6.v;
-              console.warn('Failed to generate AI sentence:', _t6);
+              _context7.p = 3;
+              _t7 = _context7.v;
+              console.warn('Failed to generate AI sentence:', _t7);
             case 4:
-              return _context6.a(2);
+              return _context7.a(2);
           }
-        }, _callee6, null, [[0, 3]]);
+        }, _callee7, null, [[0, 3]]);
       }));
-      function generateSentenceForWord(_x, _x2) {
+      function generateSentenceForWord(_x2, _x3) {
         return _generateSentenceForWord.apply(this, arguments);
       }
       return generateSentenceForWord;
@@ -8354,7 +8400,7 @@ var LexiconPopup = /*#__PURE__*/function () {
   }, {
     key: "showSuccessModal",
     value: function showSuccessModal(word) {
-      var _this4 = this;
+      var _this5 = this;
       if (this.successMessage) {
         this.successMessage.textContent = "\"".concat(word, "\" added successfully!");
       }
@@ -8363,7 +8409,7 @@ var LexiconPopup = /*#__PURE__*/function () {
 
         // Auto-hide after 2 seconds
         setTimeout(function () {
-          _this4.hideSuccessModal();
+          _this5.hideSuccessModal();
         }, 2000);
       }
     }

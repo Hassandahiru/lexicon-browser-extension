@@ -7,6 +7,7 @@ class LexiconOptions {
         console.log('=== LexiconOptions constructor called ===');
         this.initializeElements();
         this.attachEventListeners();
+        this.setupMessageListeners();
         this.loadInitialData();
         this.setupAutoBackup();
         
@@ -118,6 +119,67 @@ class LexiconOptions {
         this.categoryFilter?.addEventListener('change', () => this.filterWords());
         
         console.log('Options event listeners attached');
+    }
+
+    setupMessageListeners() {
+        // Listen for messages from service worker
+        chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+            this.handleRuntimeMessage(message, sender, sendResponse);
+        });
+
+        console.log('Message listeners set up');
+    }
+
+    handleRuntimeMessage(message, sender, sendResponse) {
+        switch (message.action) {
+            case 'wordAdded':
+                this.handleWordAdded(message.word);
+                sendResponse({ success: true });
+                break;
+            case 'bucketsUpdated':
+                this.handleBucketsUpdated();
+                sendResponse({ success: true });
+                break;
+        }
+    }
+
+    async handleWordAdded(word) {
+        try {
+            console.log('Word added via context menu:', word);
+            
+            // Refresh stats
+            await this.loadStats();
+            await this.loadTabCounts();
+            
+            // If we're on the words tab, refresh the word list
+            if (this.currentTab === 'words') {
+                await this.loadWordsTab();
+            }
+            
+            // Show a subtle notification
+            this.showNotification(`"${word.term}" added via context menu!`, 'success');
+            
+        } catch (error) {
+            console.error('Error handling word addition:', error);
+        }
+    }
+
+    async handleBucketsUpdated() {
+        try {
+            console.log('Buckets updated');
+            
+            // Refresh stats and tab counts
+            await this.loadStats();
+            await this.loadTabCounts();
+            
+            // If we're on the categories tab, refresh it
+            if (this.currentTab === 'categories') {
+                await this.loadBucketsTab();
+            }
+            
+        } catch (error) {
+            console.error('Error handling bucket updates:', error);
+        }
     }
 
     async loadInitialData() {
