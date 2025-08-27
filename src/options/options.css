@@ -317,6 +317,18 @@
   white-space: nowrap;
 }
 
+/* Apply small caps only to text nodes, not icons */
+.lexicon-nav-tab {
+  font-variant: small-caps;
+  letter-spacing: 0.5px;
+}
+
+.lexicon-nav-tab .material-icons {
+  font-variant: normal;
+  letter-spacing: normal;
+  font-family: 'Material Icons';
+}
+
 .lexicon-nav-tab:hover {
   background: var(--md-surface-2);
   color: var(--md-on-surface);
@@ -566,6 +578,12 @@
   width: 38px;
   height: 38px;
   flex-shrink: 0;
+}
+
+.lexicon-view-btn .material-icons {
+  font-variant: normal;
+  letter-spacing: normal;
+  font-family: 'Material Icons';
 }
 
 .lexicon-view-btn:hover {
@@ -859,6 +877,13 @@
   cursor: pointer;
   color: var(--md-on-surface-variant);
   transition: all 0.2s ease;
+}
+
+.lexicon-bucket-edit .material-icons,
+.lexicon-bucket-delete .material-icons {
+  font-variant: normal;
+  letter-spacing: normal;
+  font-family: 'Material Icons';
 }
 
 .lexicon-bucket-edit:hover {

@@ -794,10 +794,16 @@ class LexiconOptions {
                 wordsHeader.innerHTML = `
                     <span class="material-icons">book</span>
                     ${originalText} - ${bucket.name}
-                    <button class="lexicon-back-btn" onclick="window.lexiconOptions.showAllWords()" title="Back to all words">
+                    <button class="lexicon-back-btn" id="backToAllWordsBtn" title="Back to all words">
                         <span class="material-icons">arrow_back</span>
                     </button>
                 `;
+                
+                // Add event listener to the back button
+                const backBtn = wordsHeader.querySelector('.lexicon-back-btn');
+                if (backBtn) {
+                    backBtn.addEventListener('click', () => this.showAllWords());
+                }
             }
             
             // Show notification

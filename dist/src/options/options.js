@@ -8421,7 +8421,7 @@ var LexiconOptions = /*#__PURE__*/function () {
     value: function () {
       var _showBucketWords = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee10(bucketId) {
         var _this7 = this;
-        var bucket, words, wordsHeader, originalText, _t10;
+        var bucket, words, wordsHeader, originalText, backBtn, _t10;
         return _regenerator().w(function (_context10) {
           while (1) switch (_context10.p = _context10.n) {
             case 0:
@@ -8474,7 +8474,15 @@ var LexiconOptions = /*#__PURE__*/function () {
               wordsHeader = document.querySelector('[data-tab="words"]');
               if (wordsHeader) {
                 originalText = wordsHeader.textContent.replace(/ - .*$/, '').replace(/←.*$/, '').trim(); // Remove any existing bucket name or back button
-                wordsHeader.innerHTML = "\n                    <span class=\"material-icons\">book</span>\n                    ".concat(originalText, " - ").concat(bucket.name, "\n                    <button class=\"lexicon-back-btn\" onclick=\"window.lexiconOptions.showAllWords()\" title=\"Back to all words\">\n                        <span class=\"material-icons\">arrow_back</span>\n                    </button>\n                ");
+                wordsHeader.innerHTML = "\n                    <span class=\"material-icons\">book</span>\n                    ".concat(originalText, " - ").concat(bucket.name, "\n                    <button class=\"lexicon-back-btn\" id=\"backToAllWordsBtn\" title=\"Back to all words\">\n                        <span class=\"material-icons\">arrow_back</span>\n                    </button>\n                ");
+
+                // Add event listener to the back button
+                backBtn = wordsHeader.querySelector('.lexicon-back-btn');
+                if (backBtn) {
+                  backBtn.addEventListener('click', function () {
+                    return _this7.showAllWords();
+                  });
+                }
               }
 
               // Show notification
