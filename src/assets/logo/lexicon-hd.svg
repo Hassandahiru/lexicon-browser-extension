@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="300" viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+      .letter-text {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 600;
+        font-size: 140px;
+        dominant-baseline: middle;
+        text-anchor: start;
+      }
+      .teal { fill: #16C3A9; }
+      .coral { fill: #FF4757; }
+      .orange { fill: #FF8C42; }
+      .blue { fill: #3A86FF; }
+      .light-blue { fill: #4DB6DD; }
+      .navy { fill: #1A1A2E; }
+    </style>
+  </defs>
+  
+  <!-- Centered text baseline -->
+  <g transform="translate(50, 180)">
+    <!-- Letter 'l' - Teal -->
+    <text x="0" y="0" class="letter-text teal">l</text>
+    
+    <!-- Letter 'e' - Coral -->
+    <text x="80" y="0" class="letter-text coral">e</text>
+    
+    <!-- Letter 'x' - Orange -->
+    <text x="200" y="0" class="letter-text orange">x</text>
+    
+    <!-- Letter 'i' - Blue -->
+    <text x="320" y="0" class="letter-text blue">i</text>
+    
+    <!-- Letter 'c' - Light Blue -->
+    <text x="400" y="0" class="letter-text light-blue">c</text>
+    
+    <!-- Letter 'o' - Coral -->
+    <text x="520" y="0" class="letter-text coral">o</text>
+    
+    <!-- Letter 'n' - Navy -->
+    <text x="660" y="0" class="letter-text navy">n</text>
+  </g>
+</svg>

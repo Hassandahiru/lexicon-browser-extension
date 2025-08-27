@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="400" height="120" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Define the colors from the original logo -->
+    <style>
+      .teal { fill: #16C3A9; }
+      .coral { fill: #FF4757; }
+      .orange { fill: #FF8C42; }
+      .blue { fill: #3A86FF; }
+      .light-blue { fill: #4DB6DD; }
+      .navy { fill: #1A1A2E; }
+      .letter { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 600; font-size: 48px; }
+    </style>
+  </defs>
+  
+  <!-- Background (transparent) -->
+  
+  <!-- Letter 'l' - Teal -->
+  <text x="20" y="70" class="letter teal">l</text>
+  
+  <!-- Letter 'e' - Coral -->
+  <text x="45" y="70" class="letter coral">e</text>
+  
+  <!-- Letter 'x' - Orange -->
+  <text x="85" y="70" class="letter orange">x</text>
+  
+  <!-- Letter 'i' with dot - Blue -->
+  <text x="125" y="70" class="letter blue">i</text>
+  <circle cx="132" cy="32" r="6" class="blue"/>
+  
+  <!-- Letter 'c' - Light Blue -->
+  <text x="145" y="70" class="letter light-blue">c</text>
+  
+  <!-- Letter 'o' - Coral -->
+  <text x="185" y="70" class="letter coral">o</text>
+  
+  <!-- Letter 'n' - Navy -->
+  <text x="230" y="70" class="letter navy">n</text>
+</svg>

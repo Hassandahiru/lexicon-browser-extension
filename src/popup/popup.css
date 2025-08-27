@@ -28,10 +28,11 @@ body {
 
 /* Header */
 .lexicon-header {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  color: white;
-  padding: 20px;
+  background: var(--lexicon-cream, #F5F1EB);
+  color: var(--lexicon-navy, #1A1A2E);
+  padding: 18px 20px;
   position: relative;
+  border-bottom: 1px solid var(--md-surface-4, #E8E1D7);
 }
 
 .lexicon-header__content {
@@ -44,6 +45,13 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.lexicon-popup-logo {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  max-width: 156px;
 }
 
 .lexicon-icon {
@@ -64,7 +72,7 @@ body {
 .lexicon-header__action {
   background: none;
   border: none;
-  color: white;
+  color: var(--lexicon-navy, #1A1A2E);
   padding: 8px;
   border-radius: 8px;
   cursor: pointer;
@@ -79,7 +87,7 @@ body {
 
 .lexicon-header__action:hover {
   opacity: 1;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--md-surface-2, #F0EBE3);
 }
 
 .lexicon-header__action .lexicon-icon {
@@ -88,10 +96,10 @@ body {
 
 /* Main Content */
 .lexicon-main {
-  padding: 20px;
+  padding: 18px 20px 20px 20px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 /* Sections */

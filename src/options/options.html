@@ -13,27 +13,21 @@
     <header class="lexicon-app-header">
         <div class="lexicon-app-header__content">
             <div class="lexicon-app-header__title">
-                <img src="../assets/logo/lexicon.png" alt="Lexicon" class="lexicon-app-header__logo">
-                <h1 class="md-headline-4">Vocabulary Manager</h1>
+                <img src="../assets/logo/create_a_logo_from_the_word__lexicon__in_small_cases_in_a_slightly_playful_way.-removebg-preview.png" alt="Lexicon" class="lexicon-app-header__logo">
             </div>
             <div class="lexicon-app-header__actions">
-                <div class="lexicon-search-container">
-                    <span class="material-icons lexicon-search-icon">search</span>
+                <div class="lexicon-add-word-container">
                     <input 
                         type="text" 
-                        id="searchInput" 
-                        class="lexicon-search-input" 
-                        placeholder="Search words..."
+                        id="quickAddWordInput" 
+                        class="lexicon-add-word-input" 
+                        placeholder="Add a new word..."
                         autocomplete="off"
                     >
-                    <button class="lexicon-search-clear" id="clearSearch" title="Clear search">
-                        <span class="material-icons">close</span>
+                    <button class="lexicon-add-word-btn" id="quickAddWordBtn">
+                        Add
                     </button>
                 </div>
-                <button class="md-btn md-btn--filled" id="addWordBtn">
-                    <span class="material-icons">add</span>
-                    Add Word
-                </button>
             </div>
         </div>
     </header>
@@ -134,6 +128,16 @@
                 </div>
                 
                 <div class="lexicon-view-controls">
+                    <div class="lexicon-search-box">
+                        <span class="material-icons lexicon-search-icon">search</span>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            class="lexicon-search-input" 
+                            placeholder="Search words..."
+                            autocomplete="off"
+                        >
+                    </div>
                     <select class="md-input lexicon-category-filter" id="categoryFilter">
                         <option value="">All Buckets</option>
                     </select>
@@ -267,50 +271,6 @@
         </div>
     </main>
 
-    <!-- Add Word Modal -->
-    <div class="lexicon-modal" id="addWordModal">
-        <div class="lexicon-modal__backdrop"></div>
-        <div class="lexicon-modal__content">
-            <div class="lexicon-modal__header">
-                <h2 class="md-headline-5">Add New Word</h2>
-                <button class="lexicon-modal__close" id="closeAddWordModal">
-                    <span class="material-icons">close</span>
-                </button>
-            </div>
-            
-            <form class="lexicon-modal__form" id="addWordForm">
-                <div class="md-text-field">
-                    <label class="md-text-field__label" for="modalWordInput">Word</label>
-                    <input 
-                        type="text" 
-                        id="modalWordInput" 
-                        class="md-input" 
-                        placeholder="Enter word..."
-                        required
-                        autocomplete="off"
-                    >
-                    <div class="md-text-field__error" id="modalWordError"></div>
-                </div>
-
-                <div class="md-text-field">
-                    <label class="md-text-field__label" for="modalBucketInput">Category (Optional)</label>
-                    <select id="modalBucketInput" class="md-input">
-                        <option value="">General</option>
-                    </select>
-                </div>
-
-                <div class="lexicon-modal__actions">
-                    <button type="button" class="md-btn md-btn--text" id="cancelAddWord">
-                        Cancel
-                    </button>
-                    <button type="submit" class="md-btn md-btn--filled" id="submitAddWord">
-                        <span class="loading-spinner hidden" id="modalAddWordLoader"></span>
-                        <span id="modalAddWordText">Add Word</span>
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
 
     <!-- Word Detail Modal -->
     <div class="lexicon-modal lexicon-modal--large" id="wordDetailModal">
