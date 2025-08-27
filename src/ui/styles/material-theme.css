@@ -4,40 +4,48 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
 @import url('https://fonts.googleapis.com/icon?family=Material+Icons');
 
-/* CSS Custom Properties for Material Design Tokens */
+/* CSS Custom Properties for Material Design Tokens - Lexicon Brand Colors */
 :root {
-  /* Primary Colors */
-  --md-primary-50: #E3F2FD;
-  --md-primary-100: #BBDEFB;
-  --md-primary-200: #90CAF9;
-  --md-primary-300: #64B5F6;
-  --md-primary-400: #42A5F5;
-  --md-primary-500: #2196F3;
-  --md-primary-600: #1E88E5;
-  --md-primary-700: #1976D2;
-  --md-primary-800: #1565C0;
-  --md-primary-900: #0D47A1;
+  /* Lexicon Brand Colors */
+  --lexicon-cream: #F5F1EB;
+  --lexicon-teal: #16C3A9;
+  --lexicon-coral: #FF4757;
+  --lexicon-orange: #FF8C42;
+  --lexicon-blue: #3A86FF;
+  --lexicon-navy: #1A1A2E;
 
-  /* Secondary Colors (Teal) */
-  --md-secondary-50: #E0F2F1;
-  --md-secondary-100: #B2DFDB;
-  --md-secondary-200: #80CBC4;
-  --md-secondary-300: #4DB6AC;
-  --md-secondary-400: #26A69A;
-  --md-secondary-500: #009688;
-  --md-secondary-600: #00897B;
-  --md-secondary-700: #00695C;
-  --md-secondary-800: #00564B;
-  --md-secondary-900: #004D40;
+  /* Primary Colors (Blue from logo) */
+  --md-primary-50: #EBF4FF;
+  --md-primary-100: #D1E7FF;
+  --md-primary-200: #A6D4FF;
+  --md-primary-300: #7CC1FF;
+  --md-primary-400: #5CA9FF;
+  --md-primary-500: #3A86FF;
+  --md-primary-600: #2E6BDB;
+  --md-primary-700: #2354B7;
+  --md-primary-800: #1A3F93;
+  --md-primary-900: #122E7A;
 
-  /* Surface Colors */
+  /* Secondary Colors (Teal from logo) */
+  --md-secondary-50: #E6FAF7;
+  --md-secondary-100: #C0F2EA;
+  --md-secondary-200: #99E9DD;
+  --md-secondary-300: #73E0D0;
+  --md-secondary-400: #56D7C4;
+  --md-secondary-500: #16C3A9;
+  --md-secondary-600: #12A691;
+  --md-secondary-700: #0E8978;
+  --md-secondary-800: #0A6C60;
+  --md-secondary-900: #07564D;
+
+  /* Surface Colors (Cream-based) */
   --md-surface: #FFFFFF;
-  --md-surface-variant: #F5F5F5;
-  --md-surface-1: #FAFAFA;
-  --md-surface-2: #F5F5F5;
-  --md-surface-3: #EEEEEE;
-  --md-surface-4: #E0E0E0;
-  --md-surface-5: #BDBDBD;
+  --md-surface-variant: #F9F7F3;
+  --md-surface-1: #F8F6F2;
+  --md-surface-2: #F5F1EB;
+  --md-surface-3: #F0EBE3;
+  --md-surface-4: #E8E1D7;
+  --md-surface-5: #DDD4C7;
 
   /* On Colors */
   --md-on-primary: #FFFFFF;
@@ -46,8 +54,33 @@
   --md-on-surface-variant: #757575;
   --md-on-background: #212121;
 
+  /* Accent Colors */
+  --md-coral-50: #FFEFF1;
+  --md-coral-100: #FFD7DC;
+  --md-coral-200: #FFADB8;
+  --md-coral-300: #FF8394;
+  --md-coral-400: #FF6B7A;
+  --md-coral-500: #FF4757;
+  --md-coral-600: #E03E4F;
+  --md-coral-700: #C03546;
+  --md-coral-800: #A02C3D;
+  --md-coral-900: #8A2030;
+
+  --md-orange-50: #FFF7ED;
+  --md-orange-100: #FFEBCC;
+  --md-orange-200: #FFD699;
+  --md-orange-300: #FFC166;
+  --md-orange-400: #FFAC3F;
+  --md-orange-500: #FF8C42;
+  --md-orange-600: #E0762E;
+  --md-orange-700: #C0611D;
+  --md-orange-800: #A04D0F;
+  --md-orange-900: #8A3D06;
+
   /* State Colors */
-  --md-error: #F44336;
+  --md-error: #FF4757;
+  --md-error-100: #FFD7DC;
+  --md-error-600: #E03E4F;
   --md-on-error: #FFFFFF;
   --md-success: #4CAF50;
   --md-warning: #FF9800;

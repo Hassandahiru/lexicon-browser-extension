@@ -32,6 +32,16 @@ class LexiconOptions {
         this.navTabs = document.querySelectorAll('.lexicon-nav-tab');
         this.tabContents = document.querySelectorAll('.lexicon-tab-content');
         
+        // Words tab elements
+        this.addWordBtn = document.getElementById('addWordBtn');
+        this.wordsGrid = document.getElementById('wordsGrid');
+        this.emptyState = document.getElementById('emptyState');
+        this.loadingState = document.getElementById('loadingState');
+        this.searchInput = document.getElementById('searchInput');
+        this.clearSearch = document.getElementById('clearSearch');
+        this.categoryFilter = document.getElementById('categoryFilter');
+        this.addFirstWord = document.getElementById('addFirstWord');
+        
         // Bucket creation elements
         this.createBucketBtn = document.getElementById('createBucketBtn');
         this.createBucketModal = document.getElementById('createBucketModal');
@@ -82,6 +92,13 @@ class LexiconOptions {
                 this.hideCreateBucketModal();
             }
         });
+        
+        // Words functionality
+        this.addWordBtn?.addEventListener('click', () => this.showAddWordModal());
+        this.addFirstWord?.addEventListener('click', () => this.showAddWordModal());
+        this.searchInput?.addEventListener('input', () => this.handleSearch());
+        this.clearSearch?.addEventListener('click', () => this.clearSearchInput());
+        this.categoryFilter?.addEventListener('change', () => this.filterWords());
         
         console.log('Options event listeners attached');
     }
@@ -161,7 +178,9 @@ class LexiconOptions {
         });
         
         // Load specific tab content
-        if (tabId === 'sentences') {
+        if (tabId === 'words') {
+            this.loadWordsTab();
+        } else if (tabId === 'sentences') {
             this.loadSentencesTab();
         } else if (tabId === 'categories') {
             this.loadBucketsTab();
@@ -214,6 +233,188 @@ class LexiconOptions {
         }
     }
 
+    async loadWordsTab() {
+        try {
+            this.showLoading(true);
+            const words = await dbService.getAllWords();
+            await this.loadBucketsForFilter();
+            await this.displayWords(words);
+            this.updateWordCounts(words);
+        } catch (error) {
+            console.error('Error loading words:', error);
+            this.showError('Failed to load words');
+        } finally {
+            this.showLoading(false);
+        }
+    }
+
+    async loadBucketsForFilter() {
+        try {
+            const buckets = await dbService.getAllBuckets();
+            if (this.categoryFilter) {
+                // Clear existing options except the first one
+                while (this.categoryFilter.children.length > 1) {
+                    this.categoryFilter.removeChild(this.categoryFilter.lastChild);
+                }
+                
+                // Add bucket options
+                buckets.forEach(bucket => {
+                    const option = document.createElement('option');
+                    option.value = bucket.id;
+                    option.textContent = bucket.name;
+                    this.categoryFilter.appendChild(option);
+                });
+            }
+        } catch (error) {
+            console.error('Error loading buckets for filter:', error);
+        }
+    }
+
+    async displayWords(words) {
+        if (!this.wordsGrid) return;
+
+        if (words.length === 0) {
+            this.wordsGrid.innerHTML = '';
+            this.emptyState?.classList.remove('hidden');
+            return;
+        }
+
+        this.emptyState?.classList.add('hidden');
+
+        // Create word cards
+        this.wordsGrid.innerHTML = words.map(word => this.createWordCard(word)).join('');
+
+        // Add click event listeners to word cards
+        this.wordsGrid.querySelectorAll('.lexicon-word-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const wordId = card.dataset.wordId;
+                this.openWordDetail(wordId);
+            });
+        });
+    }
+
+    createWordCard(word) {
+        const bucket = word.bucket ? `<span class="lexicon-word-bucket">${word.bucketName || 'Bucket'}</span>` : '';
+        const definitions = word.definitions || [];
+        const primaryDef = definitions[0] ? definitions[0].definition : 'No definition available';
+        const phoneticText = word.phonetic ? `<span class="lexicon-word-phonetic">${word.phonetic}</span>` : '';
+        
+        return `
+            <div class="lexicon-word-card" data-word-id="${word.id}">
+                <div class="lexicon-word-header">
+                    <div class="lexicon-word-title">
+                        <h3 class="lexicon-word-term">${word.term}</h3>
+                        ${phoneticText}
+                    </div>
+                    <div class="lexicon-word-actions">
+                        ${word.isBookmarked ? '<span class="material-icons lexicon-word-bookmark active">bookmark</span>' : '<span class="material-icons lexicon-word-bookmark">bookmark_border</span>'}
+                        <button class="lexicon-word-menu" data-word-id="${word.id}">
+                            <span class="material-icons">more_vert</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="lexicon-word-definition">
+                    ${primaryDef}
+                </div>
+                <div class="lexicon-word-footer">
+                    ${bucket}
+                    <div class="lexicon-word-stats">
+                        <span class="lexicon-word-date">${this.formatDate(word.dateAdded)}</span>
+                        <span class="lexicon-word-reviews">${word.reviewCount || 0} reviews</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    updateWordCounts(words) {
+        const total = words.length;
+        const recent = words.filter(word => {
+            const daysSinceAdded = Math.floor((Date.now() - new Date(word.dateAdded)) / (1000 * 60 * 60 * 24));
+            return daysSinceAdded <= 7;
+        }).length;
+        const bookmarked = words.filter(word => word.isBookmarked).length;
+        const needReview = words.filter(word => this.isDueForReview(word)).length;
+
+        if (document.getElementById('allCount')) document.getElementById('allCount').textContent = total;
+        if (document.getElementById('recentCount')) document.getElementById('recentCount').textContent = recent;
+        if (document.getElementById('bookmarksCount')) document.getElementById('bookmarksCount').textContent = bookmarked;
+        if (document.getElementById('needReviewCount')) document.getElementById('needReviewCount').textContent = needReview;
+    }
+
+    showLoading(show) {
+        if (this.loadingState) {
+            this.loadingState.classList.toggle('hidden', !show);
+        }
+        if (this.wordsGrid) {
+            this.wordsGrid.style.opacity = show ? '0.5' : '1';
+        }
+    }
+
+    showError(message) {
+        // Simple error display - could be enhanced with proper notifications
+        console.error(message);
+    }
+
+    showAddWordModal() {
+        // We'll implement this - for now just show the existing add word modal
+        if (document.getElementById('addWordModal')) {
+            document.getElementById('addWordModal').classList.add('show');
+        }
+    }
+
+    handleSearch() {
+        if (!this.searchInput) return;
+        
+        const searchTerm = this.searchInput.value.toLowerCase().trim();
+        this.clearSearch.style.display = searchTerm ? 'block' : 'none';
+        
+        // Filter words based on search term
+        this.filterWords();
+    }
+
+    clearSearchInput() {
+        if (this.searchInput) {
+            this.searchInput.value = '';
+            this.clearSearch.style.display = 'none';
+            this.filterWords();
+        }
+    }
+
+    async filterWords() {
+        try {
+            const allWords = await dbService.getAllWords();
+            let filteredWords = allWords;
+
+            // Apply search filter
+            if (this.searchInput && this.searchInput.value.trim()) {
+                const searchTerm = this.searchInput.value.toLowerCase().trim();
+                filteredWords = filteredWords.filter(word => 
+                    word.term.toLowerCase().includes(searchTerm) ||
+                    (word.definitions && word.definitions.some(def => 
+                        def.definition.toLowerCase().includes(searchTerm)
+                    ))
+                );
+            }
+
+            // Apply category filter
+            if (this.categoryFilter && this.categoryFilter.value) {
+                const bucketId = parseInt(this.categoryFilter.value);
+                filteredWords = filteredWords.filter(word => word.bucket === bucketId);
+            }
+
+            await this.displayWords(filteredWords);
+        } catch (error) {
+            console.error('Error filtering words:', error);
+        }
+    }
+
+    openWordDetail(wordId) {
+        // We'll implement this to show word details in a modal
+        console.log('Opening word detail for:', wordId);
+        // For now, just log - we'll implement the detail modal later
+    }
+
     async loadBucketsTab() {
         try {
             const buckets = await dbService.getAllBuckets();
@@ -256,6 +457,23 @@ class LexiconOptions {
             // Load word counts for each bucket
             this.loadBucketCounts(buckets);
             
+            // Add event listeners for bucket actions
+            this.categoriesGrid.querySelectorAll('.lexicon-bucket-edit').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const bucketId = parseInt(btn.dataset.bucketId);
+                    this.editBucket(bucketId);
+                });
+            });
+            
+            this.categoriesGrid.querySelectorAll('.lexicon-bucket-delete').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const bucketId = parseInt(btn.dataset.bucketId);
+                    this.deleteBucket(bucketId);
+                });
+            });
+            
         } catch (error) {
             console.error('Error loading buckets:', error);
         }
@@ -286,6 +504,14 @@ class LexiconOptions {
         if (this.createBucketModal) {
             this.createBucketModal.classList.remove('show');
             this.clearBucketForm();
+            
+            // Reset modal to create mode
+            this.editingBucketId = null;
+            const modalTitle = this.createBucketModal.querySelector('.md-headline-5');
+            if (modalTitle) modalTitle.textContent = 'Create New Bucket';
+            
+            const submitText = document.getElementById('bucketCreateText');
+            if (submitText) submitText.textContent = 'Create Bucket';
         }
     }
 
@@ -313,19 +539,37 @@ class LexiconOptions {
         this.clearBucketError();
 
         try {
-            // Check if bucket name already exists
-            const existing = await dbService.getBucketByName(name);
-            if (existing) {
-                throw new Error('A bucket with this name already exists');
+            const isEditing = !!this.editingBucketId;
+            
+            if (!isEditing) {
+                // Check if bucket name already exists for new buckets
+                const existing = await dbService.getBucketByName(name);
+                if (existing) {
+                    throw new Error('A bucket with this name already exists');
+                }
+
+                // Create the bucket
+                await dbService.createBucket({
+                    name: name,
+                    description: this.bucketDescInput?.value?.trim() || ''
+                });
+
+                this.showNotification('Bucket created successfully!', 'success');
+            } else {
+                // Update existing bucket
+                const existing = await dbService.getBucketByName(name);
+                if (existing && existing.id !== this.editingBucketId) {
+                    throw new Error('A bucket with this name already exists');
+                }
+
+                await dbService.updateBucket(this.editingBucketId, {
+                    name: name,
+                    description: this.bucketDescInput?.value?.trim() || ''
+                });
+
+                this.showNotification('Bucket updated successfully!', 'success');
             }
 
-            // Create the bucket
-            await dbService.createBucket({
-                name: name,
-                description: this.bucketDescInput?.value?.trim() || ''
-            });
-
-            this.showNotification('Bucket created successfully!', 'success');
             this.hideCreateBucketModal();
             
             // Reload data
@@ -333,8 +577,8 @@ class LexiconOptions {
             this.loadBucketsTab();
 
         } catch (error) {
-            console.error('Error creating bucket:', error);
-            this.showBucketError(error.message || 'Failed to create bucket. Please try again.');
+            console.error('Error saving bucket:', error);
+            this.showBucketError(error.message || 'Failed to save bucket. Please try again.');
         } finally {
             this.setBucketLoading(false);
         }
@@ -356,6 +600,68 @@ class LexiconOptions {
         const errorElement = document.getElementById('bucketNameError');
         if (errorElement) {
             errorElement.textContent = message;
+        }
+    }
+
+    async editBucket(bucketId) {
+        try {
+            const bucket = await dbService.getBucket(bucketId);
+            if (!bucket) {
+                this.showNotification('Bucket not found', 'error');
+                return;
+            }
+            
+            // Populate the form with existing data
+            if (this.bucketNameInput) this.bucketNameInput.value = bucket.name;
+            if (this.bucketDescInput) this.bucketDescInput.value = bucket.description || '';
+            
+            // Store bucket ID for update
+            this.editingBucketId = bucketId;
+            
+            // Change modal title and button text
+            const modalTitle = this.createBucketModal.querySelector('.md-headline-5');
+            if (modalTitle) modalTitle.textContent = 'Edit Bucket';
+            
+            const submitBtn = document.getElementById('submitCreateBucket');
+            const submitText = document.getElementById('bucketCreateText');
+            if (submitText) submitText.textContent = 'Update Bucket';
+            
+            this.showCreateBucketModal();
+            
+        } catch (error) {
+            console.error('Error loading bucket for edit:', error);
+            this.showNotification('Failed to load bucket details', 'error');
+        }
+    }
+
+    async deleteBucket(bucketId) {
+        try {
+            const bucket = await dbService.getBucket(bucketId);
+            if (!bucket) {
+                this.showNotification('Bucket not found', 'error');
+                return;
+            }
+            
+            // Check if bucket has words
+            const words = await dbService.getWordsByBucket(bucketId);
+            const hasWords = words.length > 0;
+            
+            const confirmMessage = hasWords 
+                ? `Delete "${bucket.name}"? This will remove the bucket from ${words.length} word(s), but won't delete the words.`
+                : `Delete "${bucket.name}"? This action cannot be undone.`;
+                
+            if (confirm(confirmMessage)) {
+                await dbService.deleteBucket(bucketId);
+                this.showNotification('Bucket deleted successfully', 'success');
+                
+                // Reload data
+                await this.loadInitialData();
+                this.loadBucketsTab();
+            }
+            
+        } catch (error) {
+            console.error('Error deleting bucket:', error);
+            this.showNotification('Failed to delete bucket', 'error');
         }
     }
 

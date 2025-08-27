@@ -13,8 +13,8 @@
     <header class="lexicon-app-header">
         <div class="lexicon-app-header__content">
             <div class="lexicon-app-header__title">
-                <span class="material-icons lexicon-app-header__icon">auto_stories</span>
-                <h1 class="md-headline-4">Lexicon Vocabulary Manager</h1>
+                <img src="../assets/logo/lexicon.png" alt="Lexicon" class="lexicon-app-header__logo">
+                <h1 class="md-headline-4">Vocabulary Manager</h1>
             </div>
             <div class="lexicon-app-header__actions">
                 <div class="lexicon-search-container">
@@ -390,6 +390,59 @@
                     </button>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Add Word Modal -->
+    <div class="lexicon-modal" id="addWordModal">
+        <div class="lexicon-modal__backdrop"></div>
+        <div class="lexicon-modal__content lexicon-modal__content--large">
+            <div class="lexicon-modal__header">
+                <h2 class="md-headline-5">Add New Word</h2>
+                <button class="lexicon-modal__close" id="closeAddWordModal">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            
+            <form class="lexicon-modal__form" id="addWordForm">
+                <div class="md-text-field">
+                    <label class="md-text-field__label" for="wordTermInput">Word</label>
+                    <input 
+                        type="text" 
+                        id="wordTermInput" 
+                        class="md-input" 
+                        placeholder="Enter word to add..."
+                        required
+                        autocomplete="off"
+                    >
+                    <div class="md-text-field__error" id="wordTermError"></div>
+                </div>
+
+                <div class="md-text-field">
+                    <label class="md-text-field__label" for="wordBucketSelect">Bucket (Optional)</label>
+                    <select id="wordBucketSelect" class="md-input">
+                        <option value="">No bucket</option>
+                    </select>
+                </div>
+
+                <div class="lexicon-word-definitions" id="wordDefinitionsContainer">
+                    <!-- Definitions will be loaded here -->
+                </div>
+
+                <div class="lexicon-modal__actions">
+                    <button type="button" class="md-btn md-btn--text" id="cancelAddWord">
+                        Cancel
+                    </button>
+                    <button type="button" class="md-btn md-btn--outlined" id="fetchDefinitionsBtn">
+                        <span class="loading-spinner hidden" id="definitionLoader"></span>
+                        <span id="fetchDefinitionsText">Get Definitions</span>
+                    </button>
+                    <button type="submit" class="md-btn md-btn--filled" id="submitAddWord" disabled>
+                        <span class="loading-spinner hidden" id="addWordLoader"></span>
+                        <span id="addWordText">Add Word</span>
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
