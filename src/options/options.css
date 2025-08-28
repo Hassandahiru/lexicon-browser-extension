@@ -36,7 +36,7 @@
 .lexicon-app-header__content {
   max-width: 1200px;
   margin: 0 auto;
-  padding: var(--md-spacing-4) var(--md-spacing-6);
+  padding: var(--md-spacing-2) var(--md-spacing-6);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -439,6 +439,7 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: var(--md-spacing-6);
+  padding-bottom: calc(var(--md-spacing-6) + 80px); /* Add space for fixed footer */
 }
 
 /* --- Tab Content --- */
@@ -1126,7 +1127,7 @@
 }
 
 .lexicon-modal__body {
-  padding: var(--md-spacing-5) var(--md-spacing-6) var(--md-spacing-6);
+  padding: var(--md-spacing-4) var(--md-spacing-5);
 }
 
 .lexicon-modal__form {
@@ -1143,6 +1144,240 @@
   justify-content: flex-end;
   padding: var(--md-spacing-6);
   border-top: 1px solid var(--md-surface-3);
+}
+
+/* --- Bitcoin Donation Modal --- */
+.lexicon-bitcoin-modal .lexicon-modal__header {
+  background: linear-gradient(135deg, 
+    #f97316 0%,
+    #ea580c 25%,
+    #dc2626 50%,
+    #ea580c 75%,
+    #f97316 100%
+  );
+  color: white;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.lexicon-bitcoin-modal .lexicon-modal__header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(255, 255, 255, 0.05) 50%, 
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+.lexicon-bitcoin-modal .lexicon-modal__header h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-2);
+  margin: 0;
+  font-weight: 600;
+  z-index: 1;
+  position: relative;
+}
+
+.lexicon-bitcoin-modal .lexicon-modal__close {
+  color: white;
+  z-index: 1;
+  position: relative;
+}
+
+.lexicon-bitcoin-modal .lexicon-modal__close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.lexicon-bitcoin-address-container {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border: 2px solid #93c5fd;
+  border-radius: var(--md-radius-lg);
+  padding: var(--md-spacing-3);
+  margin: var(--md-spacing-3) 0;
+}
+
+.lexicon-bitcoin-address-container h4 {
+  margin: 0 0 var(--md-spacing-2) 0;
+  color: #2563eb;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-1);
+}
+
+.lexicon-bitcoin-address {
+  width: 100%;
+  padding: var(--md-spacing-2);
+  border: 1px solid #93c5fd;
+  border-radius: var(--md-radius-md);
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  background: white;
+  color: #1e40af;
+  word-break: break-all;
+  user-select: all;
+}
+
+.lexicon-bitcoin-qr-container {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border: 2px solid #93c5fd;
+  border-radius: var(--md-radius-lg);
+  padding: var(--md-spacing-3);
+  text-align: center;
+  margin: var(--md-spacing-3) 0;
+}
+
+.lexicon-bitcoin-qr-placeholder {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+  border: 2px dashed #94a3b8;
+  border-radius: var(--md-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--md-spacing-2) auto;
+  color: #475569;
+  font-size: 12px;
+}
+
+.lexicon-bitcoin-instructions {
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  border: 1px solid #cbd5e1;
+  border-radius: var(--md-radius-md);
+  padding: var(--md-spacing-3);
+  margin: var(--md-spacing-3) 0;
+}
+
+.lexicon-bitcoin-instructions h4 {
+  margin: 0 0 var(--md-spacing-2) 0;
+  color: #1e40af;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.lexicon-bitcoin-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lexicon-bitcoin-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--md-spacing-2);
+  margin-bottom: var(--md-spacing-1);
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.lexicon-bitcoin-steps .step-number {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-top: 1px;
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+}
+
+.lexicon-copy-btn {
+  background: linear-gradient(135deg, 
+    #3b82f6 0%,
+    #2563eb 25%,
+    #1d4ed8 50%,
+    #2563eb 75%,
+    #3b82f6 100%
+  );
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 
+    0 3px 10px rgba(59, 130, 246, 0.25),
+    0 1px 3px rgba(59, 130, 246, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  margin-top: var(--md-spacing-1);
+  position: relative;
+  overflow: hidden;
+  min-height: 32px;
+  letter-spacing: 0.3px;
+}
+
+.lexicon-copy-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.2), 
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.lexicon-copy-btn:hover::before {
+  left: 100%;
+}
+
+.lexicon-copy-btn:hover {
+  background: linear-gradient(135deg, 
+    #2563eb 0%,
+    #1d4ed8 25%,
+    #1e40af 50%,
+    #1d4ed8 75%,
+    #2563eb 100%
+  );
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 
+    0 6px 20px rgba(59, 130, 246, 0.35),
+    0 3px 8px rgba(59, 130, 246, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.lexicon-copy-btn:active {
+  transform: translateY(0);
+}
+
+.lexicon-copy-btn--copied {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  pointer-events: none;
+}
+
+.lexicon-copy-btn--copied::before {
+  content: "✓ ";
 }
 
 /* --- Notifications --- */
@@ -1249,6 +1484,430 @@
 /* --- Utility Classes --- */
 .hidden {
   display: none !important;
+}
+
+/* --- Pill-Inspired Modal Styles --- */
+.lexicon-modal__content--pill {
+  border-radius: 24px;
+  background: var(--md-surface);
+  border: 2px solid var(--md-surface-3);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    0 8px 16px rgba(0, 0, 0, 0.1);
+  padding: 0;
+  overflow: hidden;
+}
+
+.lexicon-modal__pill-header {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-3);
+  padding: var(--md-spacing-5) var(--md-spacing-6);
+  background: linear-gradient(135deg, 
+    var(--lexicon-blue) 0%,
+    rgba(59, 130, 246, 0.9) 100%
+  );
+  color: white;
+  position: relative;
+}
+
+.lexicon-modal__pill-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 20%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0.2) 80%,
+    transparent 100%
+  );
+}
+
+.lexicon-modal__pill-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+}
+
+.lexicon-modal__pill-icon .material-icons {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.lexicon-modal__pill-title {
+  flex: 1;
+}
+
+.lexicon-modal__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 var(--md-spacing-1) 0;
+  color: white;
+}
+
+.lexicon-modal__subtitle {
+  font-size: 0.875rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 400;
+}
+
+.lexicon-modal__close--pill {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+}
+
+.lexicon-modal__close--pill:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.lexicon-modal__pill-form {
+  padding: var(--md-spacing-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-5);
+}
+
+.lexicon-pill-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.lexicon-pill-field__wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-spacing-2);
+}
+
+.lexicon-pill-field__label {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-2);
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--md-on-surface);
+  margin-bottom: var(--md-spacing-1);
+}
+
+.lexicon-pill-field__label .material-icons {
+  font-size: 18px;
+  color: var(--lexicon-blue);
+}
+
+.lexicon-pill-field__optional {
+  color: var(--md-on-surface-variant);
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
+
+.lexicon-pill-field__input {
+  padding: var(--md-spacing-3) var(--md-spacing-4);
+  border: 2px solid var(--md-surface-3);
+  border-radius: 16px;
+  background: var(--md-surface);
+  font-size: 0.9375rem;
+  color: var(--md-on-surface);
+  transition: all 0.2s ease;
+  resize: none;
+}
+
+.lexicon-pill-field__input:focus {
+  outline: none;
+  border-color: var(--lexicon-blue);
+  background: rgba(var(--md-primary-rgb), 0.02);
+  box-shadow: 0 0 0 4px rgba(var(--md-primary-rgb), 0.1);
+}
+
+.lexicon-pill-field__input--textarea {
+  min-height: 80px;
+  font-family: inherit;
+}
+
+.lexicon-pill-field__error {
+  color: var(--md-error);
+  font-size: 0.8125rem;
+  margin-top: var(--md-spacing-1);
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-1);
+}
+
+.lexicon-pill-field__error:empty {
+  display: none;
+}
+
+.lexicon-modal__pill-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--md-spacing-3);
+  padding-top: var(--md-spacing-3);
+  border-top: 1px solid var(--md-surface-3);
+}
+
+.lexicon-btn--primary {
+  background: linear-gradient(135deg, 
+    var(--lexicon-blue) 0%,
+    rgba(59, 130, 246, 0.9) 100%
+  );
+  color: white;
+  border: none;
+  padding: var(--md-spacing-3) var(--md-spacing-5);
+  border-radius: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lexicon-btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
+}
+
+.lexicon-btn--primary:active {
+  transform: translateY(0);
+}
+
+.lexicon-btn--ghost {
+  background: white;
+  color: var(--md-on-surface-variant);
+  border: 2px solid var(--md-surface-3);
+  padding: var(--md-spacing-3) var(--md-spacing-5);
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.lexicon-btn--ghost:hover {
+  background: var(--md-surface-1);
+  color: var(--md-on-surface);
+  border-color: var(--lexicon-blue);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.lexicon-btn--ghost:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.lexicon-btn--pill {
+  border-radius: 20px;
+  font-weight: 600;
+  padding: var(--md-spacing-3) var(--md-spacing-5);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.lexicon-btn--pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.3);
+}
+
+/* Success Modal Pill Design */
+.lexicon-modal__content--success {
+  background: linear-gradient(145deg, 
+    rgba(34, 197, 94, 0.02) 0%,
+    rgba(34, 197, 94, 0.05) 100%
+  );
+  border: 2px solid rgba(34, 197, 94, 0.1);
+  padding: 0;
+}
+
+.lexicon-success-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-4);
+  padding: var(--md-spacing-5);
+  position: relative;
+}
+
+.lexicon-success-pill__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-radius: 20px;
+  color: white;
+  box-shadow: 0 8px 16px rgba(34, 197, 94, 0.3);
+}
+
+.lexicon-success-pill__icon .material-icons {
+  font-size: 28px;
+}
+
+.lexicon-success-pill__content {
+  flex: 1;
+}
+
+.lexicon-success-pill__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--md-on-surface);
+  margin: 0 0 var(--md-spacing-1) 0;
+}
+
+.lexicon-success-pill__message {
+  font-size: 0.9375rem;
+  color: var(--md-on-surface-variant);
+  margin: 0;
+}
+
+.lexicon-success-pill__sparkle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #fbbf24;
+  animation: sparkle 2s infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+  50% { transform: scale(1.1) rotate(180deg); opacity: 1; }
+}
+
+/* --- Compact Donation Footer --- */
+.lexicon-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--md-spacing-4) var(--md-spacing-4);
+  background: linear-gradient(135deg, 
+    var(--lexicon-cream) 0%, 
+    rgba(254, 247, 237, 0.9) 25%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(254, 247, 237, 0.9) 75%,
+    var(--lexicon-cream) 100%
+  );
+  backdrop-filter: blur(10px);
+  z-index: 50;
+}
+
+.lexicon-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%,
+    var(--lexicon-blue) 20%,
+    rgba(59, 130, 246, 0.6) 50%,
+    var(--lexicon-blue) 80%,
+    transparent 100%
+  );
+}
+
+.lexicon-footer__content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lexicon-footer__donation {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-4);
+}
+
+.lexicon-footer__donation-text {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--lexicon-navy);
+}
+
+.lexicon-footer__donation-text .material-icons {
+  color: #ef4444;
+  font-size: 16px;
+  animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+}
+
+.lexicon-footer__donation-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--md-spacing-3);
+}
+
+.lexicon-donation-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--lexicon-blue);
+  transition: all 0.2s ease;
+  border-radius: 8px;
+  background: rgba(59, 130, 246, 0.1);
+  backdrop-filter: blur(10px);
+  text-decoration: none;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.lexicon-donation-logo:hover {
+  color: white;
+  background: var(--lexicon-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.lexicon-paypal-logo,
+.lexicon-bitcoin-logo {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s ease;
+}
+
+.lexicon-donation-logo:hover .lexicon-paypal-logo,
+.lexicon-donation-logo:hover .lexicon-bitcoin-logo {
+  transform: scale(1.1);
+}
+
+/* Responsive Footer */
+@media (max-width: 640px) {
+  .lexicon-footer__donation {
+    flex-direction: column;
+    gap: var(--md-spacing-2);
+  }
+  
+  .lexicon-footer__donation-text {
+    font-size: 0.8125rem;
+  }
 }
 
 /* --- Responsive Design --- */

@@ -406,49 +406,246 @@
     <!-- Create Bucket Modal -->
     <div class="lexicon-modal" id="createBucketModal">
         <div class="lexicon-modal__backdrop"></div>
-        <div class="lexicon-modal__content">
-            <div class="lexicon-modal__header">
-                <h2 class="md-headline-5">Create New Bucket</h2>
-                <button class="lexicon-modal__close" id="closeBucketModal">
+        <div class="lexicon-modal__content lexicon-modal__content--pill">
+            <div class="lexicon-modal__pill-header">
+                <div class="lexicon-modal__pill-icon">
+                    <span class="material-icons">folder_open</span>
+                </div>
+                <div class="lexicon-modal__pill-title">
+                    <h2 class="lexicon-modal__title">Create New Bucket</h2>
+                    <p class="lexicon-modal__subtitle">Organize your vocabulary into themed collections</p>
+                </div>
+                <button class="lexicon-modal__close lexicon-modal__close--pill" id="closeBucketModal">
                     <span class="material-icons">close</span>
                 </button>
             </div>
             
-            <form class="lexicon-modal__form" id="createBucketForm">
-                <div class="md-text-field">
-                    <label class="md-text-field__label" for="bucketNameInput">Bucket Name</label>
-                    <input 
-                        type="text" 
-                        id="bucketNameInput" 
-                        class="md-input" 
-                        placeholder="Enter bucket name..."
-                        required
-                        maxlength="50"
-                    >
-                    <div class="md-text-field__error" id="bucketNameError"></div>
+            <form class="lexicon-modal__pill-form" id="createBucketForm">
+                <div class="lexicon-pill-field">
+                    <div class="lexicon-pill-field__wrapper">
+                        <label class="lexicon-pill-field__label" for="bucketNameInput">
+                            <span class="material-icons">drive_file_rename_outline</span>
+                            Bucket Name
+                        </label>
+                        <input 
+                            type="text" 
+                            id="bucketNameInput" 
+                            class="lexicon-pill-field__input" 
+                            placeholder="e.g., Academic, Business, Travel..."
+                            required
+                            maxlength="50"
+                        >
+                        <div class="lexicon-pill-field__error" id="bucketNameError"></div>
+                    </div>
                 </div>
 
-                <div class="md-text-field">
-                    <label class="md-text-field__label" for="bucketDescInput">Description (Optional)</label>
-                    <textarea 
-                        id="bucketDescInput" 
-                        class="md-input" 
-                        placeholder="Brief description of this bucket..."
-                        rows="3"
-                        maxlength="200"
-                    ></textarea>
+                <div class="lexicon-pill-field">
+                    <div class="lexicon-pill-field__wrapper">
+                        <label class="lexicon-pill-field__label" for="bucketDescInput">
+                            <span class="material-icons">description</span>
+                            Description <span class="lexicon-pill-field__optional">(Optional)</span>
+                        </label>
+                        <textarea 
+                            id="bucketDescInput" 
+                            class="lexicon-pill-field__input lexicon-pill-field__input--textarea" 
+                            placeholder="Brief description to help you remember what this bucket is for..."
+                            rows="3"
+                            maxlength="200"
+                        ></textarea>
+                    </div>
                 </div>
 
-                <div class="lexicon-modal__actions">
-                    <button type="button" class="md-btn md-btn--text" id="cancelCreateBucket">
+                <div class="lexicon-modal__pill-actions">
+                    <button type="button" class="lexicon-btn lexicon-btn--ghost" id="cancelCreateBucket">
                         Cancel
                     </button>
-                    <button type="submit" class="md-btn md-btn--filled" id="submitCreateBucket">
+                    <button type="submit" class="lexicon-btn lexicon-btn--primary lexicon-btn--pill" id="submitCreateBucket">
                         <span class="loading-spinner hidden" id="bucketCreateLoader"></span>
+                        <span class="material-icons">add</span>
                         <span id="bucketCreateText">Create Bucket</span>
                     </button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- Bitcoin Donation Modal -->
+    <div class="lexicon-modal lexicon-bitcoin-modal" id="bitcoinModal">
+        <div class="lexicon-modal__backdrop"></div>
+        <div class="lexicon-modal__content">
+            <div class="lexicon-modal__header">
+                <h2>
+                    <span class="material-icons">currency_bitcoin</span>
+                    Bitcoin Donation
+                </h2>
+                <button class="lexicon-modal__close" id="closeBitcoinModal">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            
+            <div class="lexicon-modal__body">
+                <div class="lexicon-bitcoin-address-container">
+                    <h4>
+                        <span class="material-icons">account_balance_wallet</span>
+                        Bitcoin Wallet Address
+                    </h4>
+                    <input 
+                        type="text" 
+                        id="bitcoinAddress" 
+                        class="lexicon-bitcoin-address" 
+                        value="bc1q40j20k96cyl3zmvvatwwc8740r0ezz96lt6uh0"
+                        readonly
+                    >
+                    <button class="lexicon-copy-btn" id="copyAddressBtn">
+                        <span class="material-icons">content_copy</span>
+                        Copy Address
+                    </button>
+                </div>
+
+                <div class="lexicon-bitcoin-qr-container">
+                    <div class="lexicon-bitcoin-qr-placeholder">
+                        QR Code
+                    </div>
+                    <p style="color: #6b7280; font-size: 11px; margin: 0;">
+                        Scan in wallet app
+                    </p>
+                </div>
+
+                <div class="lexicon-bitcoin-instructions">
+                    <h4>Quick Steps</h4>
+                    <ol class="lexicon-bitcoin-steps">
+                        <li>
+                            <span class="step-number">1</span>
+                            <span>Copy address above</span>
+                        </li>
+                        <li>
+                            <span class="step-number">2</span>
+                            <span>Open Bitcoin wallet</span>
+                        </li>
+                        <li>
+                            <span class="step-number">3</span>
+                            <span>Send any amount</span>
+                        </li>
+                        <li>
+                            <span class="step-number">4</span>
+                            <span>Thank you! 🙏</span>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Compact Donation Footer -->
+    <footer class="lexicon-footer">
+        <div class="lexicon-footer__content">
+            <div class="lexicon-footer__donation">
+                <span class="lexicon-footer__donation-text">
+                    <span class="material-icons">favorite</span>
+                    Support Lexicon
+                </span>
+                <div class="lexicon-footer__donation-buttons">
+                    <a href="https://www.paypal.com/paypalme/Abbadee01" 
+                       target="_blank" 
+                       class="lexicon-donation-logo"
+                       title="Donate via PayPal">
+                        <svg class="lexicon-paypal-logo" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.26-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-.318 2.02-.453 2.88-.047.295a.641.641 0 0 0 .633.74h3.47a.75.75 0 0 0 .743-.64l.131-.832 1.63-10.31a.489.489 0 0 1 .484-.426h.304c3.823 0 6.82-1.544 7.687-6.009.362-1.858.072-3.442-.729-4.632z"/>
+                        </svg>
+                    </a>
+                    <button class="lexicon-donation-logo" 
+                            id="bitcoinDonateBtn"
+                            title="Donate Bitcoin">
+                        <svg class="lexicon-bitcoin-logo" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 32C7.163 32 0 24.837 0 16S7.163 0 16 0s16 7.163 16 16-7.163 16-16 16z"/>
+                            <path fill="#fff" d="M23.189 14.02c.314-2.096-1.283-3.223-3.465-3.975l.708-2.84-1.728-.43-.69 2.765c-.454-.113-.92-.22-1.385-.326l.695-2.783L15.596 6l-.708 2.839c-.376-.086-.746-.17-1.104-.26l.002-.009-2.384-.595-.46 1.846s1.283.294 1.256.312c.7.175.826.638.805 1.006l-.806 3.235c.048.012.11.03.18.057l-.183-.045-1.13 4.532c-.086.212-.303.531-.793.41.018.025-1.256-.313-1.256-.313l-.858 1.978 2.25.561c.418.105.828.215 1.231.318l-.715 2.872 1.727.43.708-2.84c.472.127.93.245 1.378.357l-.706 2.828 1.728.43.715-2.866c2.948.558 5.164.333 6.097-2.333.752-2.146-.037-3.385-1.588-4.192 1.13-.26 1.98-1.003 2.207-2.538zm-3.95 5.538c-.533 2.147-4.148.986-5.32.695l.95-3.805c1.172.293 5.072.874 4.37 3.11zm.535-5.569c-.487 1.953-3.495.96-4.47.717l.86-3.45c.975.243 4.118.696 3.61 2.733z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bitcoin Donation Modal -->
+    <div class="lexicon-modal" id="bitcoinDonationModal">
+        <div class="lexicon-modal__backdrop"></div>
+        <div class="lexicon-modal__content lexicon-modal__content--pill">
+            <div class="lexicon-modal__pill-header lexicon-modal__pill-header--bitcoin">
+                <div class="lexicon-modal__pill-icon">
+                    <svg viewBox="0 0 32 32" fill="currentColor" style="width: 24px; height: 24px;">
+                        <path d="M16 32C7.163 32 0 24.837 0 16S7.163 0 16 0s16 7.163 16 16-7.163 16-16 16z"/>
+                        <path fill="#fff" d="M23.189 14.02c.314-2.096-1.283-3.223-3.465-3.975l.708-2.84-1.728-.43-.69 2.765c-.454-.113-.92-.22-1.385-.326l.695-2.783L15.596 6l-.708 2.839c-.376-.086-.746-.17-1.104-.26l.002-.009-2.384-.595-.46 1.846s1.283.294 1.256.312c.7.175.826.638.805 1.006l-.806 3.235c.048.012.11.03.18.057l-.183-.045-1.13 4.532c-.086.212-.303.531-.793.41.018.025-1.256-.313-1.256-.313l-.858 1.978 2.25.561c.418.105.828.215 1.231.318l-.715 2.872 1.727.43.708-2.84c.472.127.93.245 1.378.357l-.706 2.828 1.728.43.715-2.866c2.948.558 5.164.333 6.097-2.333.752-2.146-.037-3.385-1.588-4.192 1.13-.26 1.98-1.003 2.207-2.538zm-3.95 5.538c-.533 2.147-4.148.986-5.32.695l.95-3.805c1.172.293 5.072.874 4.37 3.11zm.535-5.569c-.487 1.953-3.495.96-4.47.717l.86-3.45c.975.243 4.118.696 3.61 2.733z"/>
+                    </svg>
+                </div>
+                <div class="lexicon-modal__pill-title">
+                    <h2 class="lexicon-modal__title">Bitcoin Donation</h2>
+                    <p class="lexicon-modal__subtitle">Support Lexicon development with Bitcoin</p>
+                </div>
+                <button class="lexicon-modal__close lexicon-modal__close--pill" id="closeBitcoinModal">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            
+            <div class="lexicon-bitcoin-modal__body">
+                <div class="lexicon-bitcoin-address">
+                    <label class="lexicon-bitcoin-label">
+                        <span class="material-icons">account_balance_wallet</span>
+                        Bitcoin Wallet Address
+                    </label>
+                    <div class="lexicon-bitcoin-address-container">
+                        <input 
+                            type="text" 
+                            id="bitcoinAddress"
+                            class="lexicon-bitcoin-address-input" 
+                            value="bc1q40j20k96cyl3zmvvatwwc8740r0ezz96lt6uh0"
+                            readonly
+                        >
+                        <button class="lexicon-copy-btn" id="copyAddressBtn" title="Copy address">
+                            <span class="material-icons">content_copy</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lexicon-bitcoin-qr">
+                    <div class="lexicon-qr-container" id="qrContainer">
+                        <div class="lexicon-qr-placeholder">
+                            <span class="material-icons">qr_code</span>
+                            <p>QR Code will appear here</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lexicon-bitcoin-instructions">
+                    <div class="lexicon-instruction-item">
+                        <span class="lexicon-instruction-number">1</span>
+                        <div class="lexicon-instruction-text">
+                            <strong>Copy the address</strong> above or scan the QR code
+                        </div>
+                    </div>
+                    <div class="lexicon-instruction-item">
+                        <span class="lexicon-instruction-number">2</span>
+                        <div class="lexicon-instruction-text">
+                            <strong>Send any amount</strong> from your Bitcoin wallet
+                        </div>
+                    </div>
+                    <div class="lexicon-instruction-item">
+                        <span class="lexicon-instruction-number">3</span>
+                        <div class="lexicon-instruction-text">
+                            <strong>Thank you!</strong> Your support helps improve Lexicon
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lexicon-modal__pill-actions">
+                    <button type="button" class="lexicon-btn lexicon-btn--ghost" id="closeBitcoinModalBtn">
+                        Close
+                    </button>
+                    <button type="button" class="lexicon-btn lexicon-btn--primary lexicon-btn--pill" id="copyAndCloseBtn">
+                        <span class="material-icons">content_copy</span>
+                        Copy & Close
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 

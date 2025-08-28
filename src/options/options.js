@@ -61,6 +61,13 @@ class LexiconOptions {
         this.bucketDescInput = document.getElementById('bucketDescInput');
         this.categoriesGrid = document.getElementById('categoriesGrid');
         
+        // Bitcoin donation modal elements
+        this.bitcoinDonateBtn = document.getElementById('bitcoinDonateBtn');
+        this.bitcoinModal = document.getElementById('bitcoinModal');
+        this.closeBitcoinModal = document.getElementById('closeBitcoinModal');
+        this.copyAddressBtn = document.getElementById('copyAddressBtn');
+        this.bitcoinAddress = document.getElementById('bitcoinAddress');
+        
         // Hidden file input for import
         this.createFileInput();
         
@@ -102,6 +109,18 @@ class LexiconOptions {
         this.createBucketModal?.addEventListener('click', (e) => {
             if (e.target === this.createBucketModal) {
                 this.hideCreateBucketModal();
+            }
+        });
+        
+        // Bitcoin donation modal
+        this.bitcoinDonateBtn?.addEventListener('click', () => this.showBitcoinModal());
+        this.closeBitcoinModal?.addEventListener('click', () => this.hideBitcoinModal());
+        this.copyAddressBtn?.addEventListener('click', () => this.copyBitcoinAddress());
+        
+        // Close Bitcoin modal on backdrop click
+        this.bitcoinModal?.addEventListener('click', (e) => {
+            if (e.target === this.bitcoinModal) {
+                this.hideBitcoinModal();
             }
         });
         
@@ -338,6 +357,22 @@ class LexiconOptions {
         }
     }
 
+    switchTabWithoutLoading(tabId) {
+        console.log('=== switchTabWithoutLoading() called with tabId:', tabId);
+        
+        // Update active tab
+        this.navTabs.forEach(tab => {
+            tab.classList.toggle('active', tab.dataset.tab === tabId);
+        });
+        
+        // Update active content
+        this.tabContents.forEach(content => {
+            content.classList.toggle('active', content.id === `${tabId}Tab`);
+        });
+        
+        console.log('Tab switched to', tabId, 'without loading data');
+    }
+
     async loadWordsTab() {
         try {
             console.log('=== loadWordsTab() called ===');
@@ -461,10 +496,16 @@ class LexiconOptions {
     }
 
     createWordPill(word) {
+        console.log('createWordPill received word:', { id: word.id, term: word.term, bucket: word.bucket, bucketName: word.bucketName });
+        
         const definitions = word.definitions || [];
         const primaryDef = definitions[0] ? definitions[0].definition : 'No definition available';
         const phoneticText = word.phonetic ? ` /${word.phonetic}/` : '';
-        const bucket = word.bucket ? `<span class="lexicon-pill-bucket">${word.bucketName || 'Bucket'}</span>` : '';
+        const bucketName = word.bucketName || (word.bucket ? 'Unknown Bucket' : '');
+        const bucket = word.bucket ? `<span class="lexicon-pill-bucket">${bucketName}</span>` : '';
+        
+        console.log('Bucket HTML being generated:', bucket);
+        console.log('bucketName used:', bucketName);
         
         // Get all definitions for the expanded view
         const allDefinitions = definitions.map((def) => `
@@ -812,12 +853,27 @@ class LexiconOptions {
 
     async showBucketWords(bucketId) {
         try {
-            // Switch to words tab first
-            this.switchTab('words');
+            console.log('=== showBucketWords() called with bucketId:', bucketId);
+            
+            // Switch to words tab without loading all words
+            this.switchTabWithoutLoading('words');
+            
+            // Show loading state
+            this.showLoading(true);
             
             // Get the bucket and words
             const bucket = await dbService.getBucket(bucketId);
             const words = await dbService.getWordsByBucket(bucketId);
+            
+            console.log('Bucket:', bucket);
+            console.log('Words in bucket:', words.length);
+            console.log('First word sample:', words[0]);
+            
+            if (!bucket) {
+                console.error('Bucket not found for ID:', bucketId);
+                this.showNotification('Bucket not found', 'error');
+                return;
+            }
             
             // Update the words tab to show only bucket words
             if (!this.wordsGrid) return;
@@ -836,8 +892,17 @@ class LexiconOptions {
                 return;
             }
             
+            // Add bucket name to words for display
+            const wordsWithBucketNames = words.map(word => ({
+                ...word,
+                bucketName: bucket.name
+            }));
+
+            console.log('Words with bucket names sample:', wordsWithBucketNames[0]);
+            console.log('Bucket name being set:', bucket.name);
+
             // Create pills for bucket words
-            this.wordsGrid.innerHTML = words.map(word => this.createWordPill(word)).join('');
+            this.wordsGrid.innerHTML = wordsWithBucketNames.map(word => this.createWordPill(word)).join('');
             
             // Add event listeners for the word pills
             this.wordsGrid.querySelectorAll('.lexicon-word-pill').forEach(pill => {
@@ -877,6 +942,8 @@ class LexiconOptions {
         } catch (error) {
             console.error('Error showing bucket words:', error);
             this.showNotification('Failed to load bucket words', 'error');
+        } finally {
+            this.showLoading(false);
         }
     }
 
@@ -946,6 +1013,50 @@ class LexiconOptions {
         if (this.bucketNameInput) this.bucketNameInput.value = '';
         if (this.bucketDescInput) this.bucketDescInput.value = '';
         this.clearBucketError();
+    }
+
+    // Bitcoin donation modal methods
+    showBitcoinModal() {
+        if (this.bitcoinModal) {
+            this.bitcoinModal.classList.add('show');
+        }
+    }
+
+    hideBitcoinModal() {
+        if (this.bitcoinModal) {
+            this.bitcoinModal.classList.remove('show');
+        }
+    }
+
+    async copyBitcoinAddress() {
+        if (!this.bitcoinAddress || !this.copyAddressBtn) return;
+        
+        try {
+            await navigator.clipboard.writeText(this.bitcoinAddress.value);
+            
+            // Visual feedback
+            this.copyAddressBtn.classList.add('lexicon-copy-btn--copied');
+            this.copyAddressBtn.textContent = 'Copied!';
+            
+            // Reset after 2 seconds
+            setTimeout(() => {
+                this.copyAddressBtn.classList.remove('lexicon-copy-btn--copied');
+                this.copyAddressBtn.innerHTML = '<span class="material-icons">content_copy</span> Copy Address';
+            }, 2000);
+            
+        } catch (err) {
+            console.error('Failed to copy Bitcoin address:', err);
+            
+            // Fallback: select the text
+            this.bitcoinAddress.select();
+            this.bitcoinAddress.setSelectionRange(0, 99999); // For mobile devices
+            
+            // Show different feedback
+            this.copyAddressBtn.textContent = 'Address selected - Ctrl+C to copy';
+            setTimeout(() => {
+                this.copyAddressBtn.innerHTML = '<span class="material-icons">content_copy</span> Copy Address';
+            }, 3000);
+        }
     }
 
     clearBucketError() {

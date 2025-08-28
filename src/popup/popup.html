@@ -90,11 +90,18 @@
 
         <!-- Success Modal -->
         <div class="lexicon-modal hidden" id="successModal">
-            <div class="lexicon-modal__content">
-                <div class="lexicon-success">
-                    <span class="lexicon-icon lexicon-success-icon">✓</span>
-                    <h3>Word Added!</h3>
-                    <p id="successMessage">Successfully added to your vocabulary</p>
+            <div class="lexicon-modal__content lexicon-modal__content--pill lexicon-modal__content--success">
+                <div class="lexicon-success-pill">
+                    <div class="lexicon-success-pill__icon">
+                        <span class="material-icons">check_circle</span>
+                    </div>
+                    <div class="lexicon-success-pill__content">
+                        <h3 class="lexicon-success-pill__title">Word Added!</h3>
+                        <p class="lexicon-success-pill__message" id="successMessage">Successfully added to your vocabulary</p>
+                    </div>
+                    <div class="lexicon-success-pill__sparkle">
+                        <span class="material-icons">auto_awesome</span>
+                    </div>
                 </div>
             </div>
         </div>

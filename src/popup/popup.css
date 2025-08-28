@@ -406,6 +406,129 @@ body {
   display: none !important;
 }
 
+/* --- Pill-Inspired Success Modal --- */
+.lexicon-modal__content--pill {
+  border-radius: 20px;
+  background: linear-gradient(145deg, 
+    #ffffff 0%,
+    #f8fafc 100%
+  );
+  border: 2px solid #e2e8f0;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    0 8px 16px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  padding: 0;
+  overflow: hidden;
+}
+
+.lexicon-modal__content--success {
+  background: linear-gradient(145deg, 
+    rgba(34, 197, 94, 0.02) 0%,
+    rgba(34, 197, 94, 0.05) 100%
+  );
+  border: 2px solid rgba(34, 197, 94, 0.2);
+  animation: successPulse 0.6s ease-out;
+}
+
+@keyframes successPulse {
+  0% { transform: scale(0.8) rotate(-5deg); opacity: 0; }
+  50% { transform: scale(1.05) rotate(2deg); opacity: 0.8; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.lexicon-success-pill {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  position: relative;
+}
+
+.lexicon-success-pill__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-radius: 20px;
+  color: white;
+  box-shadow: 
+    0 8px 16px rgba(34, 197, 94, 0.3),
+    0 0 0 4px rgba(34, 197, 94, 0.1);
+  animation: iconBounce 0.8s ease-out 0.2s both;
+}
+
+@keyframes iconBounce {
+  0% { transform: scale(0) rotate(-180deg); }
+  50% { transform: scale(1.2) rotate(-5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.lexicon-success-pill__icon .material-icons {
+  font-size: 28px;
+  animation: checkmark 0.6s ease-out 0.5s both;
+}
+
+@keyframes checkmark {
+  0% { opacity: 0; transform: scale(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.lexicon-success-pill__content {
+  flex: 1;
+  animation: slideInContent 0.5s ease-out 0.3s both;
+}
+
+@keyframes slideInContent {
+  0% { opacity: 0; transform: translateX(-20px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+.lexicon-success-pill__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 4px 0;
+}
+
+.lexicon-success-pill__message {
+  font-size: 0.9375rem;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.lexicon-success-pill__sparkle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #fbbf24;
+  animation: sparkleFloat 2s infinite 0.8s;
+}
+
+@keyframes sparkleFloat {
+  0%, 100% { 
+    transform: translateY(0) scale(1) rotate(0deg); 
+    opacity: 0.7; 
+  }
+  25% { 
+    transform: translateY(-4px) scale(1.1) rotate(90deg); 
+    opacity: 1; 
+  }
+  50% { 
+    transform: translateY(-2px) scale(1.05) rotate(180deg); 
+    opacity: 0.8; 
+  }
+  75% { 
+    transform: translateY(-6px) scale(1.15) rotate(270deg); 
+    opacity: 1; 
+  }
+}
+
 /* Scrollbar */
 .lexicon-recent-list::-webkit-scrollbar {
   width: 4px;
